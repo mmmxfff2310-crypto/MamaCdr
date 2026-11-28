@@ -505,6 +505,228 @@
 
     <script>
         /**
+         * 1. ГЛОБАЛЬНОЕ СОСТОЯНИЕ И ЗАЩИТА ОТ ДУБЛИРОВАНИЯ ЗВУКА В ПРЕДПРОСМОТРЕ
+         */
+        let celebrationStarted = false;
+        let fireworksIntervalId = null;
+        let slideshowIntervalId = null;
+        let isAudioPlaying = false;
+        let isAudioLoading = false;
+
+        const instanceId = `${Date.now()}_${Math.random()}`;
+        const bgMusic = document.getElementById('bgMusic');
+
+        function stopAudioCompletely() {
+            isAudioPlaying = false;
+            try {
+                bgMusic.pause();
+            } catch (e) {}
+        }
+
+        // Останавливаем фоновую вкладку/фрейм при открытии полноэкранного режима
+        let syncChannel = null;
+        try {
+            syncChannel = new BroadcastChannel('mom_birthday_audio_sync');
+            syncChannel.onmessage = (e) => {
+                if (e.data && e.data.type === 'CLAIM_AUDIO' && e.data.sender !== instanceId) {
+                    stopAudioCompletely();
+                }
+            };
+        } catch (e) {}
+
+        window.addEventListener('storage', (e) => {
+            if (e.key === 'mom_birthday_active_audio' && e.newValue && e.newValue !== instanceId) {
+                stopAudioCompletely();
+            }
+        });
+
+        function claimExclusiveAudio() {
+            try {
+                localStorage.setItem('mom_birthday_active_audio', instanceId);
+            } catch (e) {}
+            if (syncChannel) {
+                try {
+                    syncChannel.postMessage({ type: 'CLAIM_AUDIO', sender: instanceId });
+                } catch (e) {}
+            }
+        }
+
+        /**
+         * 2. ЧАСЫ РЕАЛЬНОГО ВРЕМЕНИ И АВТОСКРЫТИЕ КУРСОРА НА ТВ
+         */
+        const liveClockEl = document.getElementById('liveClock');
+        const liveDateTextEl = document.getElementById('liveDateText');
+        const monthsGenitive = [
+            'января', 'февраля', 'марта', 'апреля', 'мая', 'июня',
+            'июля', 'августа', 'сентября', 'октября', 'ноября', 'декабря'
+        ];
+
+        function updateLiveClock() {
+            const now = new Date();
+            const hh = String(now.getHours()).padStart(2, '0');
+            const mm = String(now.getMinutes()).padStart(2, '0');
+            const ss = String(now.getSeconds()).padStart(2, '0');
+            liveClockEl.textContent = `${hh}:${mm}:${ss}`;
+            liveDateTextEl.textContent = `${now.getDate()} ${monthsGenitive[now.getMonth()]}`;
+        }
+        updateLiveClock();
+        setInterval(updateLiveClock, 1000);
+
+        let idleCursorTimer = null;
+        function resetCursorIdle() {
+            document.body.classList.remove('tv-idle');
+            clearTimeout(idleCursorTimer);
+            idleCursorTimer = setTimeout(() => {
+                document.body.classList.add('tv-idle');
+            }, 2500);
+        }
+        resetCursorIdle();
+        ['mousemove', 'keydown', 'touchstart', 'click'].forEach((evt) => {
+            window.addEventListener(evt, resetCursorIdle, { passive: true });
+        });
+
+        /**
+         * 3. ПОРТРЕТНОЕ СЛАЙД-ШОУ ИЗ 7 ФОТОГРАФИЙ
+         */
+        const userPhotoUrls = [
+            'https://i.oneme.ru/i?r=B09HQN0Qr3SEKX3_pN1n4RHYKqg9IS_Nqqwz3NBmBc_f76aqA3neCd-KhVxifRGflhsO18qKN9J1n2h-XLBRNzC9RQVpRlMWxvJk1syF2BU&expires=1795955878091&fn=w_320',
+            'https://i.oneme.ru/i?r=B09HQN0Qr3SEKX3_pN1QQE24uICiODfxB_myLIJXjlcs5zO_QygqGMZp7BaoIoGvkgotCAuvAII6VgsYjjQ_Y_8ICVzcsRsIKCpDEXlWYaQ&expires=1795953990956&fn=w_320',
+            'https://i.oneme.ru/i?r=B09HQN0Qr3SEKX3_pN2prRaOe5gBE8Lhb8FWMiqrY6s_ABaIH6aI3petTYLbCQaW--jQxZWUMBNpY8mEFQqdwVxmS7l3pN_DX1XmHgOq6z0&expires=1795951343401&fn=w_320',
+            'https://i.oneme.ru/i?r=B09HQN0Qr3SEKX3_pN1FabjL4VsDKPYok5qcJBFDpQJ9_rbXxyxFoMEaxPgXez4UF1CYo9Etw5j-C8X5_GBXK9zyZImQwKB7ZyOsq568Cfc&expires=1795949341638&fn=w_320',
+            'https://i.oneme.ru/i?r=B09HQN0Qr3SEKX3_pN0wZNS4CTadKf0fc8n8tovPftpHrWtZZ8UGRZ7yjfYB-FoVaRiZS8d7sAsJXHYFFosn0Smvkg1MORzSw1UNrmYeiak&expires=1795948900142&fn=w_320',
+            'https://i.oneme.ru/i?r=B09HQN0Qr3SEKX3_pN03b4DJ-Uyy64yHSN7gB71bVaIBZK7pGEdiSGPel38bFHtVT53-8XC4sLAX7hcfM7HozS3QjNwAP68nHLty0-gaHFg&expires=1795962325894&fn=w_320',
+            'https://i.oneme.ru/i?r=B09HQN0Qr3SEKX3_pN3UUCUvh_i7OEcVsfX0Wlm1iHNvH-TI1IrQJALW2Uf4F_frrYX-2kROiYRC034O9qHG22SFcz-WaWYEensuuT7b_d0&expires=1795964347838&fn=w_320'
+        ];
+
+        const photoCaptions = [
+            'Самая нежная и прекрасная Мама ❤️',
+            'Твоя улыбка согревает сильнее солнца ✨',
+            'Пусть каждый день дарит радость и вдохновение 🌸',
+            'Бесконечного счастья, здоровья и гармонии 💐',
+            'Самая любимая, добрая и родная 💖',
+            'Пусть сбываются все самые светлые мечты 🌟',
+            'С Днём Рождения, дорогая Мамочка! 🎉'
+        ];
+
+        const cinemaCard = document.getElementById('cinemaCard');
+        const cinemaCaptionEl = document.getElementById('cinemaCaption');
+        const cinemaDotsEl = document.getElementById('cinemaDots');
+        const slideElements = [];
+        const dotElements = [];
+        let currentSlideIndex = 0;
+
+        userPhotoUrls.forEach((url, index) => {
+            const slide = document.createElement('div');
+            slide.className = 'cinema-slide' + (index === 0 ? ' active' : '');
+
+            const bgImg = document.createElement('img');
+            bgImg.className = 'slide-ambient-bg';
+            bgImg.src = url;
+            bgImg.alt = '';
+            bgImg.referrerPolicy = 'no-referrer';
+
+            const mainImg = document.createElement('img');
+            mainImg.className = 'slide-main-photo';
+            mainImg.src = url;
+            mainImg.alt = `Фото ${index + 1}`;
+            mainImg.referrerPolicy = 'no-referrer';
+
+            slide.appendChild(bgImg);
+            slide.appendChild(mainImg);
+            cinemaCard.insertBefore(slide, cinemaCard.firstChild);
+            slideElements.push(slide);
+
+            const dot = document.createElement('span');
+            dot.className = 'cinema-dot' + (index === 0 ? ' active' : '');
+            cinemaDotsEl.appendChild(dot);
+            dotElements.push(dot);
+        });
+
+        function showSlide(nextIndex) {
+            if (!slideElements.length) return;
+            slideElements[currentSlideIndex].classList.remove('active');
+            dotElements[currentSlideIndex].classList.remove('active');
+            currentSlideIndex = nextIndex % slideElements.length;
+            slideElements[currentSlideIndex].classList.add('active');
+            dotElements[currentSlideIndex].classList.add('active');
+            cinemaCaptionEl.textContent = photoCaptions[currentSlideIndex % photoCaptions.length];
+        }
+
+        function startSlideshow() {
+            if (slideshowIntervalId) return;
+            slideshowIntervalId = setInterval(() => {
+                showSlide(currentSlideIndex + 1);
+            }, 4600);
+        }
+
+        /**
+         * 4. АУДИОПЛЕЕР ПЕСНИ «БАРБАРИКИ — С ДНЁМ РОЖДЕНИЯ» (ПЛЮС С ВОКАЛОМ)
+         */
+        function detachUnlockListeners() {
+            ['click', 'touchstart', 'keydown'].forEach((evt) => {
+                window.removeEventListener(evt, unlockAudioOnInteraction);
+            });
+        }
+
+        function unlockAudioOnInteraction() {
+            if (celebrationStarted && !isAudioPlaying) {
+                tryPlayBgMusic();
+            }
+        }
+
+        ['click', 'touchstart', 'keydown'].forEach((evt) => {
+            window.addEventListener(evt, unlockAudioOnInteraction, { passive: true });
+        });
+
+        async function resolveBarbarikiTrackUrl() {
+            try {
+                const localResp = await fetch('barbariki.mp3', { method: 'HEAD' });
+                if (localResp.ok) return 'barbariki.mp3';
+            } catch (e) {}
+
+            try {
+                const query = encodeURIComponent('Барбарики С днем рождения');
+                const resp = await fetch(`https://itunes.apple.com/search?term=${query}&entity=song&limit=10`);
+                const data = await resp.json();
+                if (data && Array.isArray(data.results)) {
+                    const vocalTrack = data.results.find((item) => {
+                        const title = (item.trackName || '').toLowerCase();
+                        return item.previewUrl &&
+                            !title.includes('минус') &&
+                            !title.includes('караоке') &&
+                            !title.includes('instrumental');
+                    }) || data.results.find((item) => Boolean(item.previewUrl));
+
+                    if (vocalTrack && vocalTrack.previewUrl) {
+                        return vocalTrack.previewUrl;
+                    }
+                }
+            } catch (e) {}
+
+            return 'barbariki.mp3';
+        }
+
+        async function tryPlayBgMusic() {
+            if (isAudioPlaying || isAudioLoading) return;
+            isAudioLoading = true;
+            try {
+                claimExclusiveAudio();
+                if (!bgMusic.src) {
+                    const trackUrl = await resolveBarbarikiTrackUrl();
+                    bgMusic.src = trackUrl;
+                }
+                bgMusic.volume = 0.9;
+                await bgMusic.play();
+                isAudioPlaying = true;
+                detachUnlockListeners();
+            } catch (e) {
+                // Если браузер ТВ ждёт нажатия на пульт, звук запустится при первом взаимодействии
+            } finally {
+                isAudioLoading = false;
+            }
+        }
+
+        /**
          * 5. ПРАЗДНИЧНЫЕ САЛЮТЫ И ЗОЛОТОЕ БОКЕ НА CANVAS (ОПТИМИЗИРОВАНО ДЛЯ SMART TV)
          */
         const canvas = document.getElementById('fireworksCanvas');
