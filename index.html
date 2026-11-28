@@ -1,3083 +1,1052 @@
 <!DOCTYPE html>
 <html lang="ru">
 <head>
-<meta name="yandex-verification" content="1f747132c40e4739" />
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width,initial-scale=1.0">
-<title>MaxFlomShop</title>
-
-<style>
-*{box-sizing:border-box;margin:0;padding:0}
-
-html{
-  scroll-behavior:smooth;
-}
-
-body{
-  min-height:100vh;
-  font-family:Arial,sans-serif;
-  color:#fff;
-  background:
-  radial-gradient(circle at 20% 10%,rgba(0,140,255,.25),transparent 30%),
-  radial-gradient(circle at 80% 20%,rgba(0,60,255,.18),transparent 30%),
-  linear-gradient(135deg,#020713,#06152d,#020713);
-}
-
-button,input,textarea,select{
-  font:inherit;
-}
-
-button{
-  cursor:pointer;
-}
-
-.hidden{
-  display:none!important;
-}
-
-header{
-  position:sticky;
-  top:0;
-  z-index:100;
-  background:rgba(2,8,22,.82);
-  backdrop-filter:blur(18px);
-  border-bottom:1px solid rgba(0,153,255,.2);
-}
-
-.header-inner{
-  max-width:1250px;
-  margin:auto;
-  padding:15px 20px;
-  display:flex;
-  align-items:center;
-  justify-content:space-between;
-  gap:15px;
-}
-
-.logo{
-  font-size:25px;
-  font-weight:900;
-  letter-spacing:1px;
-  color:#fff;
-  text-shadow:0 0 20px rgba(0,153,255,.8);
-}
-
-.logo span,
-.hero h1 span{
-  color:#00aaff;
-}
-
-.header-right{
-  display:flex;
-  align-items:center;
-  gap:10px;
-  flex-wrap:wrap;
-  justify-content:flex-end;
-}
-
-.balance{
-  padding:10px 15px;
-  border-radius:14px;
-  background:rgba(0,130,255,.12);
-  border:1px solid rgba(0,170,255,.3);
-  color:#6dccff;
-  font-weight:bold;
-}
-
-.btn{
-  border:0;
-  border-radius:12px;
-  padding:11px 16px;
-  color:#fff;
-  background:linear-gradient(135deg,#008cff,#0055ff);
-  box-shadow:0 0 20px rgba(0,120,255,.2);
-  transition:.2s;
-}
-
-.btn:hover{
-  transform:translateY(-2px);
-  box-shadow:0 0 25px rgba(0,140,255,.45);
-}
-
-.btn.secondary{
-  background:rgba(255,255,255,.07);
-  border:1px solid rgba(255,255,255,.12);
-}
-
-.btn.danger{
-  background:linear-gradient(135deg,#ff3b55,#b90022);
-}
-
-.btn.green{
-  background:linear-gradient(135deg,#00c878,#009b5b);
-}
-
-.hero{
-  max-width:1250px;
-  margin:30px auto 10px;
-  padding:35px 25px;
-}
-
-.hero-box{
-  position:relative;
-  overflow:hidden;
-  border-radius:28px;
-  padding:45px 35px;
-  background:
-  radial-gradient(circle at 80% 20%,rgba(0,157,255,.35),transparent 35%),
-  linear-gradient(135deg,rgba(0,102,255,.18),rgba(0,15,40,.75));
-  border:1px solid rgba(0,153,255,.25);
-  box-shadow:0 20px 60px rgba(0,0,0,.3);
-}
-
-.hero-box:before{
-  content:"";
-  position:absolute;
-  width:250px;
-  height:250px;
-  right:-100px;
-  bottom:-130px;
-  background:#008cff;
-  filter:blur(100px);
-  opacity:.25;
-}
-
-.hero h1{
-  position:relative;
-  font-size:clamp(35px,7vw,70px);
-  margin-bottom:12px;
-}
-
-.hero p{
-  position:relative;
-  color:#a9c4e6;
-  font-size:17px;
-}
-
-.search-wrap{
-  max-width:1250px;
-  margin:0 auto 20px;
-  padding:0 20px;
-}
-
-.search{
-  width:100%;
-  padding:15px 18px;
-  border-radius:16px;
-  border:1px solid rgba(0,150,255,.25);
-  outline:none;
-  color:white;
-  background:rgba(255,255,255,.055);
-}
-
-.search:focus{
-  border-color:#009cff;
-  box-shadow:0 0 20px rgba(0,145,255,.15);
-}
-
-.search::placeholder{
-  color:#7590af;
-}
-
-.nav{
-  max-width:1250px;
-  margin:auto;
-  padding:0 20px 20px;
-  display:flex;
-  gap:9px;
-  overflow-x:auto;
-}
-
-.nav button{
-  white-space:nowrap;
-  padding:11px 17px;
-  border:1px solid rgba(255,255,255,.1);
-  border-radius:13px;
-  color:#b8d3f0;
-  background:rgba(255,255,255,.045);
-}
-
-.nav button.active,
-.nav button:hover{
-  color:#fff;
-  border-color:#008cff;
-  background:rgba(0,130,255,.18);
-}
-
-main{
-  max-width:1250px;
-  margin:auto;
-  padding:0 20px 60px;
-}
-
-.section{
-  display:none;
-}
-
-.section.active{
-  display:block;
-}
-
-.section-title{
-  margin:15px 0 20px;
-  font-size:28px;
-}
-
-.products{
-  display:grid;
-  grid-template-columns:repeat(auto-fill,minmax(230px,1fr));
-  gap:18px;
-}
-
-.product{
-  overflow:hidden;
-  border-radius:20px;
-  background:linear-gradient(145deg,rgba(12,31,59,.9),rgba(4,13,30,.95));
-  border:1px solid rgba(0,153,255,.16);
-  box-shadow:0 15px 40px rgba(0,0,0,.25);
-  transition:.25s;
-}
-
-.product:hover{
-  transform:translateY(-5px);
-  border-color:rgba(0,160,255,.55);
-  box-shadow:0 20px 50px rgba(0,100,255,.15);
-}
-
-.product-img{
-  width:100%;
-  height:190px;
-  object-fit:cover;
-  display:block;
-  background:#071327;
-}
-
-.product-body{
-  padding:17px;
-}
-
-.product-title{
-  font-size:19px;
-  font-weight:bold;
-  margin-bottom:8px;
-}
-
-.product-description{
-  color:#8fa9c6;
-  min-height:40px;
-  line-height:1.4;
-  font-size:14px;
-  margin-bottom:13px;
-}
-
-.product-bottom{
-  display:flex;
-  align-items:center;
-  justify-content:space-between;
-  gap:10px;
-}
-
-.price{
-  font-size:20px;
-  font-weight:900;
-  color:#5dc5ff;
-}
-
-.buy-btn{
-  border:0;
-  border-radius:11px;
-  padding:10px 13px;
-  color:#fff;
-  background:#087ee8;
-}
-
-.empty{
-  padding:40px;
-  text-align:center;
-  color:#718ba8;
-  border:1px dashed rgba(255,255,255,.12);
-  border-radius:20px;
-}
-
-.admin{
-  margin-top:35px;
-  padding:25px;
-  border-radius:24px;
-  background:rgba(0,20,48,.72);
-  border:1px solid rgba(0,150,255,.28);
-  box-shadow:0 20px 50px rgba(0,0,0,.3);
-}
-
-.admin h2{
-  margin-bottom:8px;
-}
-
-.admin-subtitle{
-  color:#7796b7;
-  margin-bottom:25px;
-}
-
-.admin-form{
-  display:grid;
-  gap:13px;
-}
-
-.field{
-  display:flex;
-  flex-direction:column;
-  gap:7px;
-}
-
-.field label{
-  color:#91afd0;
-  font-size:14px;
-}
-
-.field input,
-.field textarea,
-.field select{
-  width:100%;
-  border:1px solid rgba(0,150,255,.2);
-  outline:none;
-  border-radius:13px;
-  padding:13px;
-  color:#fff;
-  background:rgba(0,0,0,.25);
-}
-
-.field textarea{
-  min-height:90px;
-  resize:vertical;
-}
-
-.field input:focus,
-.field textarea:focus,
-.field select:focus{
-  border-color:#008cff;
-}
-
-.photo-preview{
-  width:180px;
-  height:130px;
-  object-fit:cover;
-  border-radius:15px;
-  border:1px solid rgba(0,150,255,.3);
-  display:none;
-  margin-top:5px;
-}
-
-.admin-buttons{
-  display:flex;
-  flex-wrap:wrap;
-  gap:10px;
-  margin-top:5px;
-}
-
-.admin-products{
-  margin-top:30px;
-}
-
-.admin-product{
-  display:flex;
-  align-items:center;
-  gap:15px;
-  padding:13px;
-  margin-top:10px;
-  border-radius:15px;
-  background:rgba(255,255,255,.04);
-  border:1px solid rgba(255,255,255,.08);
-}
-
-.admin-product img{
-  width:70px;
-  height:60px;
-  object-fit:cover;
-  border-radius:10px;
-}
-
-.admin-product-info{
-  flex:1;
-}
-
-.admin-product-info strong{
-  display:block;
-  margin-bottom:5px;
-}
-
-.admin-product-info span{
-  color:#70c7ff;
-}
-
-.admin-product-actions{
-  display:flex;
-  gap:7px;
-  flex-wrap:wrap;
-}
-
-.admin-tabs{
-  display:flex;
-  flex-wrap:wrap;
-  gap:8px;
-  margin:20px 0;
-}
-
-.admin-tab{
-  padding:10px 14px;
-  border:1px solid rgba(255,255,255,.1);
-  border-radius:12px;
-  color:#aac8e8;
-  background:rgba(255,255,255,.05);
-}
-
-.admin-tab.active{
-  background:#087ee8;
-  color:white;
-  border-color:#087ee8;
-}
-
-.admin-panel{
-  display:none;
-}
-
-.admin-panel.active{
-  display:block;
-}
-
-.admin-card{
-  padding:15px;
-  margin-top:10px;
-  border-radius:16px;
-  background:rgba(255,255,255,.04);
-  border:1px solid rgba(255,255,255,.08);
-}
-
-.admin-card-top{
-  display:flex;
-  justify-content:space-between;
-  gap:15px;
-  flex-wrap:wrap;
-}
-
-.admin-card strong{
-  color:#fff;
-}
-
-.admin-card small{
-  color:#7995b4;
-  display:block;
-  margin-top:5px;
-}
-
-.status{
-  display:inline-block;
-  padding:6px 10px;
-  border-radius:9px;
-  font-size:12px;
-  background:rgba(0,140,255,.15);
-  color:#78cbff;
-}
-
-.status.green{
-  background:rgba(0,200,120,.15);
-  color:#70ffc1;
-}
-
-.status.red{
-  background:rgba(255,50,80,.15);
-  color:#ff8998;
-}
-
-.admin-card-actions{
-  display:flex;
-  gap:8px;
-  flex-wrap:wrap;
-  margin-top:12px;
-}
-
-.chat-box{
-  padding:15px;
-  border-radius:16px;
-  background:rgba(0,0,0,.18);
-  margin-top:10px;
-}
-
-.chat-message{
-  padding:10px;
-  margin:7px 0;
-  border-radius:12px;
-  background:rgba(255,255,255,.05);
-}
-
-.chat-message.admin-message{
-  border-left:3px solid #00aaff;
-}
-
-.chat-message.user-message{
-  border-left:3px solid #00d878;
-}
-
-.chat-input{
-  display:flex;
-  gap:8px;
-  margin-top:10px;
-}
-
-.chat-input textarea{
-  flex:1;
-  min-height:45px;
-  max-height:120px;
-  resize:vertical;
-}
-
-.modal{
-  position:fixed;
-  inset:0;
-  z-index:1000;
-  display:none;
-  align-items:center;
-  justify-content:center;
-  padding:20px;
-  background:rgba(0,0,0,.7);
-  backdrop-filter:blur(8px);
-}
-
-.modal.show{
-  display:flex;
-}
-
-.modal-box{
-  width:min(480px,100%);
-  max-height:90vh;
-  overflow:auto;
-  padding:25px;
-  border-radius:24px;
-  background:linear-gradient(145deg,#081a36,#030b1b);
-  border:1px solid rgba(0,153,255,.3);
-  box-shadow:0 30px 80px rgba(0,0,0,.5);
-}
-
-.modal-title{
-  font-size:24px;
-  font-weight:bold;
-  margin-bottom:18px;
-}
-
-.close{
-  float:right;
-  border:0;
-  background:none;
-  color:#8ca6c3;
-  font-size:25px;
-}
-
-.modal form{
-  display:grid;
-  gap:13px;
-}
-
-.notice{
-  margin:12px 0;
-  padding:12px;
-  border-radius:12px;
-  background:rgba(0,140,255,.1);
-  color:#9bcfff;
-  display:none;
-}
-
-.notice.show{
-  display:block;
-}
-
-footer{
-  padding:30px 20px;
-  text-align:center;
-  color:#607b99;
-  border-top:1px solid rgba(255,255,255,.05);
-}
-
-/* ВЫЕЗЖАЮЩИЕ УВЕДОМЛЕНИЯ */
-#toastContainer{
-  position:fixed;
-  right:20px;
-  top:85px;
-  z-index:5000;
-  width:min(390px,calc(100vw - 30px));
-  display:flex;
-  flex-direction:column;
-  gap:10px;
-  pointer-events:none;
-}
-
-.toast{
-  pointer-events:auto;
-  padding:15px 17px;
-  border-radius:17px;
-  background:linear-gradient(135deg,rgba(9,34,69,.97),rgba(3,13,30,.97));
-  border:1px solid rgba(0,157,255,.35);
-  box-shadow:0 15px 45px rgba(0,0,0,.45),0 0 25px rgba(0,120,255,.15);
-  animation:toastIn .35s ease forwards;
-}
-
-.toast.hide{
-  animation:toastOut .35s ease forwards;
-}
-
-.toast-title{
-  font-weight:900;
-  font-size:16px;
-  margin-bottom:5px;
-}
-
-.toast-text{
-  color:#b5cae3;
-  line-height:1.35;
-  font-size:14px;
-}
-
-.toast-close{
-  float:right;
-  border:0;
-  background:none;
-  color:#8fa9c6;
-  font-size:19px;
-}
-
-@keyframes toastIn{
-  from{
-    opacity:0;
-    transform:translateX(120%);
-  }
-  to{
-    opacity:1;
-    transform:translateX(0);
-  }
-}
-
-@keyframes toastOut{
-  from{
-    opacity:1;
-    transform:translateX(0);
-  }
-  to{
-    opacity:0;
-    transform:translateX(120%);
-  }
-}
-
-@media(max-width:650px){
-  .header-inner{
-    padding:12px;
-  }
-
-  .logo{
-    font-size:19px;
-  }
-
-  .balance{
-    padding:8px 10px;
-    font-size:13px;
-  }
-
-  .hero{
-    padding:20px 12px 10px;
-  }
-
-  .hero-box{
-    padding:30px 22px;
-  }
-
-  main{
-    padding:0 12px 50px;
-  }
-
-  .search-wrap{
-    padding:0 12px;
-  }
-
-  .nav{
-    padding:0 12px 15px;
-  }
-
-  .products{
-    grid-template-columns:repeat(2,minmax(0,1fr));
-    gap:10px;
-  }
-
-  .product-img{
-    height:135px;
-  }
-
-  .product-body{
-    padding:12px;
-  }
-
-  .product-title{
-    font-size:15px;
-  }
-
-  .product-description{
-    font-size:12px;
-    min-height:35px;
-  }
-
-  .price{
-    font-size:16px;
-  }
-
-  .buy-btn{
-    padding:8px 10px;
-    font-size:12px;
-  }
-
-  .admin-product{
-    align-items:flex-start;
-    flex-wrap:wrap;
-  }
-
-  .admin-product-info{
-    min-width:150px;
-  }
-
-  #toastContainer{
-    right:10px;
-    top:70px;
-    width:calc(100vw - 20px);
-  }
-}
-</style>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="referrer" content="no-referrer">
+    <title>29 НОЯБРЯ • С Днём Рождения, Мама!</title>
+    <style>
+        /* Базовый сброс и настройка полноэкранного режима 16:9 для Smart TV */
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            user-select: none;
+            -webkit-user-select: none;
+        }
+
+        html, body {
+            width: 100%;
+            height: 100%;
+            overflow: hidden;
+            background: radial-gradient(circle at 22% 20%, #2c0b2e 0%, #140724 48%, #06030d 100%);
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+            color: #fffbeb;
+        }
+
+        /* Автоскрытие курсора на телевизоре при бездействии */
+        body.tv-idle,
+        body.tv-idle * {
+            cursor: none !important;
+        }
+
+        /* Атмосферные световые ауры */
+        .royal-aura {
+            position: fixed;
+            border-radius: 50%;
+            filter: blur(130px);
+            pointer-events: none;
+            z-index: 1;
+            opacity: 0.52;
+            animation: auraPulse 11s ease-in-out infinite alternate;
+        }
+
+        .aura-gold {
+            width: 50vw;
+            height: 50vw;
+            top: -15vh;
+            right: -4vw;
+            background: radial-gradient(circle, rgba(251, 191, 36, 0.36), transparent 70%);
+        }
+
+        .aura-rose {
+            width: 54vw;
+            height: 54vw;
+            bottom: -18vh;
+            left: -8vw;
+            background: radial-gradient(circle, rgba(236, 72, 153, 0.32), transparent 70%);
+            animation-delay: 5.5s;
+        }
+
+        @keyframes auraPulse {
+            0% { transform: scale(0.94); opacity: 0.42; }
+            100% { transform: scale(1.08); opacity: 0.65; }
+        }
+
+        /* Полноэкранный Canvas для салютов и золотого боке */
+        #fireworksCanvas {
+            position: fixed;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 2;
+            pointer-events: none;
+        }
+
+        /* Главная сцена 16:9 */
+        .tv-layout {
+            position: relative;
+            z-index: 10;
+            width: 100vw;
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            padding: 2.8vh 4.5vw 3.5vh;
+        }
+
+        /* Верхняя панель: бейдж 29 НОЯБРЯ слева и цифровые часы + дата справа */
+        .top-header {
+            width: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 2vw;
+            padding: 1.3vh 2.2vw;
+            background: linear-gradient(90deg, rgba(255, 255, 255, 0.08) 0%, rgba(251, 191, 36, 0.09) 50%, rgba(255, 255, 255, 0.08) 100%);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border: 1px solid rgba(253, 224, 71, 0.28);
+            border-radius: 999px;
+            box-shadow: 0 14px 40px rgba(0, 0, 0, 0.5), inset 0 1px 0 rgba(255, 255, 255, 0.16);
+        }
+
+        .date-glow-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.65vw;
+            padding: 0.85vh 2vw;
+            border-radius: 999px;
+            background: linear-gradient(135deg, rgba(251, 191, 36, 0.28), rgba(236, 72, 153, 0.26));
+            border: 1px solid rgba(253, 224, 71, 0.7);
+            box-shadow: 0 0 30px rgba(251, 191, 36, 0.36), inset 0 0 14px rgba(253, 224, 71, 0.2);
+            font-size: clamp(15px, 1.55vw, 27px);
+            font-weight: 800;
+            letter-spacing: 0.14em;
+            color: #fef08a;
+            text-shadow: 0 0 16px rgba(251, 191, 36, 0.65);
+            white-space: nowrap;
+        }
+
+        .clock-group {
+            display: flex;
+            align-items: baseline;
+            gap: 1.2vw;
+            white-space: nowrap;
+        }
+
+        .live-date-sub {
+            font-size: clamp(13px, 1.2vw, 21px);
+            font-weight: 600;
+            color: rgba(254, 243, 199, 0.78);
+            letter-spacing: 0.04em;
+        }
+
+        .live-clock {
+            font-variant-numeric: tabular-nums;
+            font-size: clamp(20px, 2.3vw, 40px);
+            font-weight: 800;
+            letter-spacing: 0.06em;
+            background: linear-gradient(180deg, #ffffff 0%, #fde68a 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            filter: drop-shadow(0 2px 12px rgba(251, 191, 36, 0.4));
+        }
+
+        /* Центральная сцена: слева поздравление, справа портретное кино-слайдшоу */
+        .main-stage {
+            flex: 1;
+            display: grid;
+            grid-template-columns: 1.08fr 0.92fr;
+            align-items: center;
+            gap: 4vw;
+            min-height: 0;
+            padding: 1.5vh 0.5vw;
+        }
+
+        .greeting-block {
+            display: flex;
+            flex-direction: column;
+            align-items: flex-start;
+            justify-content: center;
+            gap: 2.3vh;
+        }
+
+        .hero-kicker {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 6px 16px;
+            border-radius: 999px;
+            background: rgba(251, 191, 36, 0.14);
+            border: 1px solid rgba(253, 224, 71, 0.35);
+            font-size: clamp(13px, 1.15vw, 20px);
+            font-weight: 700;
+            letter-spacing: 0.12em;
+            text-transform: uppercase;
+            color: #fde68a;
+        }
+
+        .hero-main-heading {
+            font-family: Georgia, "Palatino Linotype", "Times New Roman", serif;
+            font-size: clamp(38px, 5.1vw, 88px);
+            font-weight: 700;
+            line-height: 1.06;
+            background: linear-gradient(115deg, #fffbeb 0%, #fde68a 30%, #f59e0b 58%, #fef3c7 82%, #fbbf24 100%);
+            background-size: 220% auto;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            filter: drop-shadow(0 10px 32px rgba(245, 158, 11, 0.36));
+            animation: foilShimmer 6s linear infinite;
+        }
+
+        @keyframes foilShimmer {
+            0% { background-position: 0% center; }
+            100% { background-position: 220% center; }
+        }
+
+        .gold-line {
+            width: 16vw;
+            min-width: 140px;
+            height: 2px;
+            background: linear-gradient(90deg, #fbbf24, rgba(251, 191, 36, 0));
+            border-radius: 2px;
+        }
+
+        .hero-subtext {
+            font-size: clamp(16px, 1.65vw, 28px);
+            line-height: 1.56;
+            color: rgba(255, 250, 240, 0.93);
+            max-width: 44ch;
+            text-shadow: 0 2px 14px rgba(0, 0, 0, 0.78);
+        }
+
+        .hero-subtext strong {
+            color: #fde68a;
+            font-weight: 600;
+        }
+
+        /* Портретная карточка слайд-шоу с золотым свечением и размытым фоном */
+        .cinema-stage-wrapper {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            height: 100%;
+            max-height: 76vh;
+        }
+
+        .cinema-card {
+            position: relative;
+            height: 73vh;
+            max-height: 760px;
+            aspect-ratio: 3 / 4;
+            border-radius: 30px;
+            overflow: hidden;
+            background: #13081c;
+            border: 1.5px solid rgba(253, 224, 71, 0.45);
+            box-shadow:
+                0 30px 85px rgba(0, 0, 0, 0.88),
+                0 0 65px rgba(251, 191, 36, 0.38),
+                0 0 115px rgba(236, 72, 153, 0.24),
+                inset 0 0 20px rgba(253, 224, 71, 0.22);
+            animation: gentleFloat 7s ease-in-out infinite alternate;
+        }
+
+        @keyframes gentleFloat {
+            0% { transform: translateY(0px); }
+            100% { transform: translateY(-9px); }
+        }
+
+        /* Слайд с плавным перекрёстным растворением (4.5 сек) */
+        .cinema-slide {
+            position: absolute;
+            inset: 0;
+            opacity: 0;
+            transition: opacity 1.15s ease-in-out;
+            will-change: opacity;
+            overflow: hidden;
+        }
+
+        .cinema-slide.active {
+            opacity: 1;
+            z-index: 2;
+        }
+
+        /* Размытое фоновое заполнение внутри карточки */
+        .slide-ambient-bg {
+            position: absolute;
+            inset: -14%;
+            width: 128%;
+            height: 128%;
+            object-fit: cover;
+            filter: blur(26px) brightness(0.55) saturate(1.3);
+            transform: scale(1.1);
+            z-index: 1;
+        }
+
+        /* Чёткий портрет с плавным эффектом приближения Ken Burns */
+        .slide-main-photo {
+            position: relative;
+            z-index: 2;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            object-position: center top;
+            display: block;
+            transform: scale(1.0) translate(0%, 0%);
+            transition: transform 5.2s ease-out;
+            will-change: transform;
+        }
+
+        .cinema-slide.active .slide-main-photo {
+            transform: scale(1.08) translate(-1%, -0.8%);
+        }
+
+        .cinema-slide.active:nth-child(even) .slide-main-photo {
+            transform: scale(1.08) translate(1%, -0.6%);
+        }
+
+        /* Нижняя виньетка на фото с подписью и точками прогресса */
+        .cinema-caption-bar {
+            position: absolute;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            padding: 6vh 1.6vw 2vh;
+            background: linear-gradient(180deg, rgba(8, 5, 16, 0) 0%, rgba(8, 5, 16, 0.88) 100%);
+            z-index: 5;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+            pointer-events: none;
+        }
+
+        .cinema-caption-text {
+            font-family: Georgia, "Times New Roman", serif;
+            font-style: italic;
+            font-size: clamp(14px, 1.3vw, 23px);
+            color: #fef3c7;
+            text-shadow: 0 2px 10px rgba(0, 0, 0, 0.92);
+        }
+
+        .cinema-dots {
+            display: flex;
+            gap: 8px;
+            margin-top: 1.1vh;
+        }
+
+        .cinema-dot {
+            width: 8px;
+            height: 8px;
+            border-radius: 999px;
+            background: rgba(254, 243, 199, 0.34);
+            transition: all 0.45s ease;
+        }
+
+        .cinema-dot.active {
+            width: 26px;
+            background: linear-gradient(90deg, #fde68a, #f59e0b);
+            box-shadow: 0 0 12px rgba(251, 191, 36, 0.9);
+        }
+
+        /* Экран обратного отсчёта до 00:00 29 ноября 2026 */
+        .countdown-screen {
+            position: fixed;
+            inset: 0;
+            z-index: 50;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            padding: 4vh 5vw;
+            background: radial-gradient(circle at 50% 42%, rgba(44, 11, 46, 0.85) 0%, rgba(10, 4, 22, 0.96) 100%);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            transition: opacity 1.2s ease, visibility 1.2s ease;
+        }
+
+        .countdown-screen.hidden {
+            opacity: 0;
+            visibility: hidden;
+            pointer-events: none;
+        }
+
+        .countdown-title {
+            font-family: Georgia, "Palatino Linotype", "Times New Roman", serif;
+            font-size: clamp(26px, 3.6vw, 62px);
+            font-weight: 700;
+            color: #fef3c7;
+            margin-bottom: 1.5vh;
+            text-shadow: 0 4px 24px rgba(251, 191, 36, 0.45);
+        }
+
+        .countdown-subtitle {
+            font-size: clamp(15px, 1.5vw, 26px);
+            letter-spacing: 0.16em;
+            text-transform: uppercase;
+            color: #fde68a;
+            margin-bottom: 4.5vh;
+            opacity: 0.9;
+        }
+
+        .countdown-boxes {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: clamp(12px, 2.2vw, 34px);
+        }
+
+        .countdown-box {
+            min-width: clamp(78px, 12vw, 195px);
+            padding: 2.6vh 1.8vw;
+            border-radius: 26px;
+            background: linear-gradient(160deg, rgba(255, 255, 255, 0.09), rgba(251, 191, 36, 0.12));
+            border: 1.5px solid rgba(253, 224, 71, 0.45);
+            box-shadow: 0 20px 55px rgba(0, 0, 0, 0.65), inset 0 1px 0 rgba(255, 255, 255, 0.2);
+        }
+
+        .countdown-num {
+            display: block;
+            font-variant-numeric: tabular-nums;
+            font-size: clamp(36px, 5.8vw, 96px);
+            font-weight: 800;
+            line-height: 1.05;
+            background: linear-gradient(180deg, #ffffff 0%, #fde68a 60%, #f59e0b 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            filter: drop-shadow(0 4px 18px rgba(251, 191, 36, 0.45));
+        }
+
+        .countdown-label {
+            display: block;
+            margin-top: 1vh;
+            font-size: clamp(11px, 1.1vw, 19px);
+            font-weight: 700;
+            letter-spacing: 0.15em;
+            text-transform: uppercase;
+            color: rgba(254, 243, 199, 0.78);
+        }
+
+        .tv-layout.locked {
+            opacity: 0;
+            pointer-events: none;
+        }
+
+        .tv-layout {
+            transition: opacity 1.2s ease;
+        }
+
+        @media (max-width: 900px) {
+            .top-header {
+                flex-wrap: wrap;
+                justify-content: center;
+                border-radius: 24px;
+                padding: 1vh 3vw;
+            }
+            .main-stage {
+                grid-template-columns: 1fr;
+                text-align: center;
+                gap: 2vh;
+            }
+            .greeting-block {
+                align-items: center;
+            }
+            .cinema-card {
+                height: 42vh;
+            }
+        }
+    </style>
 </head>
-
 <body>
 
-<header>
-<div class="header-inner">
-
-<div class="logo">
-Max<span>Flom</span>Shop
-</div>
-
-<div class="header-right">
-
-<div class="balance">
-💰 <span id="balance">0 ₽</span>
-</div>
-
-<button class="btn secondary" onclick="openDeposit()">
-Пополнить
-</button>
-
-<button class="btn secondary" onclick="openSupport()">
-💬 Чаты
-</button>
-
-<button id="adminButton"
-class="btn hidden"
-onclick="openAdmin()">
-👑 Админка
-</button>
-
-<button class="btn green" onclick="openSellerModal()">
-➕ Выставить
-</button>
-
-<button id="authButton"
-class="btn"
-onclick="openAuth()">
-Войти
-</button>
-
-</div>
-</div>
-</header>
-
-
-<section class="hero">
-<div class="hero-box">
-
-<h1>
-Max<span>Flom</span>Shop
-</h1>
-
-<p>
-Добро пожаловать в магазин. Выбирай товар и оформляй заказ.
-</p>
-
-</div>
-</section>
-
-
-<div class="search-wrap">
-<input
-id="searchInput"
-class="search"
-type="text"
-placeholder="🔎 Поиск товара..."
-oninput="searchProducts()">
-</div>
-
-
-<nav class="nav">
-
-<button class="active"
-onclick="showCategory('robux',this)">
-Robux
-</button>
-
-<button onclick="showCategory('services',this)">
-Услуги
-</button>
-
-<button onclick="showCategory('accounts',this)">
-Аккаунты
-</button>
-
-<button onclick="showCategory('items',this)">
-Предметы
-</button>
-
-<button onclick="showCategory('mm2',this)">
-MM2
-</button>
-
-</nav>
-
-
-<main>
-
-<section id="robux" class="section active">
-<h2 class="section-title">💎 Robux</h2>
-<div id="products-robux" class="products"></div>
-</section>
-
-<section id="services" class="section">
-<h2 class="section-title">🛠 Услуги</h2>
-<div id="products-services" class="products"></div>
-</section>
-
-<section id="accounts" class="section">
-<h2 class="section-title">👤 Аккаунты</h2>
-<div id="products-accounts" class="products"></div>
-</section>
-
-<section id="items" class="section">
-<h2 class="section-title">🎁 Предметы</h2>
-<div id="products-items" class="products"></div>
-</section>
-
-<section id="mm2" class="section">
-<h2 class="section-title">🔪 MM2</h2>
-<div id="products-mm2" class="products"></div>
-</section>
-
-
-<!-- ================= АДМИНКА ================= -->
-
-<section id="adminSection"
-class="section"
-style="display:none">
-
-<div class="admin">
-
-<h2>👑 Панель администратора</h2>
-
-<p class="admin-subtitle">
-Управление товарами, заказами, пополнениями и поддержкой.
-</p>
-
-
-<div class="admin-tabs">
-
-<button class="admin-tab active"
-onclick="showAdminPanel('adminProductsPanel',this)">
-📦 Товары
-</button>
-
-<button class="admin-tab"
-onclick="showAdminPanel('adminOrdersPanel',this)">
-🛒 Заказы
-</button>
-
-<button class="admin-tab"
-onclick="showAdminPanel('adminDepositsPanel',this)">
-💰 Пополнения
-</button>
-
-<button class="admin-tab"
-onclick="showAdminPanel('adminChatsPanel',this)">
-💬 Поддержка
-</button>
-
-<button class="admin-tab"
-onclick="showAdminPanel('adminUsersPanel',this)">
-👤 Пользователь
-</button>
-
-</div>
-
-
-<!-- ТОВАРЫ -->
-
-<div id="adminProductsPanel"
-class="admin-panel active">
-
-<div class="admin-form">
-
-<div class="field">
-<label>Название товара</label>
-<input id="productName"
-type="text"
-placeholder="Например: Robux 100">
-</div>
-
-<div class="field">
-<label>Описание</label>
-<textarea id="productDescription"
-placeholder="Описание товара..."></textarea>
-</div>
-
-<div class="field">
-<label>Цена, ₽</label>
-<input id="productPrice"
-type="number"
-min="0"
-placeholder="100">
-</div>
-
-<div class="field">
-
-<label>Категория</label>
-
-<select id="productCategory">
-
-<option value="robux">
-Robux
-</option>
-
-<option value="services">
-Услуги
-</option>
-
-<option value="accounts">
-Аккаунты
-</option>
-
-<option value="items">
-Предметы
-</option>
-
-<option value="mm2">
-MM2
-</option>
-
-</select>
-
-</div>
-
-<div class="field">
-
-<label>
-Фотография товара
-</label>
-
-<input
-id="productImage"
-type="file"
-accept="image/*"
-onchange="previewProductImage(event)">
-
-<img
-id="photoPreview"
-class="photo-preview"
-alt="Предпросмотр">
-
-</div>
-
-
-<div class="admin-buttons">
-
-<button
-id="saveProductButton"
-class="btn green"
-onclick="saveAdminProduct()">
-➕ Добавить товар
-</button>
-
-<button
-class="btn secondary"
-onclick="clearAdminProductForm()">
-Очистить
-</button>
-
-</div>
-
-<div id="adminNotice"
-class="notice"></div>
-
-</div>
-
-
-<div class="admin-products">
-
-<h3>
-📦 Товары магазина
-</h3>
-
-<div id="adminProductsList"></div>
-
-</div>
-
-</div>
-
-
-<!-- ЗАКАЗЫ -->
-
-<div id="adminOrdersPanel"
-class="admin-panel">
-
-<h3>
-🛒 Заказы пользователей
-</h3>
-
-<div id="adminOrdersList">
-Загрузка...
-</div>
-
-</div>
-
-
-<!-- ПОПОЛНЕНИЯ -->
-
-<div id="adminDepositsPanel"
-class="admin-panel">
-
-<h3>
-💰 Заявки на пополнение
-</h3>
-
-<div id="adminDepositsList">
-Загрузка...
-</div>
-
-</div>
-
-
-<!-- ЧАТЫ -->
-
-<div id="adminChatsPanel"
-class="admin-panel">
-
-<h3>
-💬 Поддержка пользователей
-</h3>
-
-<div id="adminChatsList">
-Загрузка...
-</div>
-
-</div>
-
-
-<!-- ПОЛЬЗОВАТЕЛЬ -->
-
-<div id="adminUsersPanel"
-class="admin-panel">
-
-<h3>
-👤 Найти пользователя
-</h3>
-
-<div class="field"
-style="margin-top:15px">
-
-<label>
-UID или Email
-</label>
-
-<input
-id="adminUserSearch"
-placeholder="Введите UID или email">
-
-</div>
-
-<button
-class="btn"
-style="margin-top:10px"
-onclick="adminFindUser()">
-🔎 Найти
-</button>
-
-<div id="adminUserResult"></div>
-
-</div>
-
-</div>
-
-</section>
-
-</main>
-
-
-<footer>
-© 2026 MaxFlomShop
-</footer>
-
-
-<!-- УВЕДОМЛЕНИЯ -->
-<div id="toastContainer"></div>
-
-
-<!-- ================= ВХОД ================= -->
-
-<div id="authModal"
-class="modal">
-
-<div class="modal-box">
-
-<button
-class="close"
-onclick="closeModal('authModal')">
-×
-</button>
-
-<div class="modal-title">
-🔐 Вход
-</div>
-
-<form onsubmit="loginUser(event)">
-
-<div class="field">
-
-<label>
-Email
-</label>
-
-<input
-id="loginEmail"
-type="email"
-required
-placeholder="example@mail.ru">
-
-</div>
-
-
-<div class="field">
-
-<label>
-Пароль
-</label>
-
-<input
-id="loginPassword"
-type="password"
-required
-placeholder="Пароль">
-
-</div>
-
-
-<button
-class="btn"
-type="submit">
-Войти
-</button>
-
-
-<button
-class="btn secondary"
-type="button"
-onclick="registerUser()">
-Создать аккаунт
-</button>
-
-
-<div id="authNotice"
-class="notice"></div>
-
-</form>
-
-</div>
-</div>
-
-
-<!-- ================= ПОКУПКА ================= -->
-
-<div id="buyModal"
-class="modal">
-
-<div class="modal-box">
-
-<button
-class="close"
-onclick="closeModal('buyModal')">
-×
-</button>
-
-<div class="modal-title">
-🛒 Покупка
-</div>
-
-<div id="buyProductInfo"></div>
-
-
-<form onsubmit="confirmPurchase(event)">
-
-<div
-id="nicknameField"
-class="field hidden">
-
-<label>
-Roblox ник
-</label>
-
-<input
-id="robloxNickname"
-type="text"
-placeholder="Введите ник Roblox">
-
-</div>
-
-
-<button
-class="btn green"
-type="submit">
-Подтвердить покупку
-</button>
-
-
-<div id="buyNotice"
-class="notice"></div>
-
-</form>
-
-</div>
-</div>
-
-
-<!-- ================= ПОПОЛНЕНИЕ ================= -->
-
-<div id="depositModal"
-class="modal">
-
-<div class="modal-box">
-
-<button
-class="close"
-onclick="closeModal('depositModal')">
-×
-</button>
-
-<div class="modal-title">
-💰 Пополнение
-</div>
-
-
-<p style="color:#91aac7;line-height:1.5;margin-bottom:15px">
-
-Переведи нужную сумму по реквизитам ниже,
-затем отправь заявку.
-
-Баланс будет пополнен только после
-одобрения администратора.
-
-</p>
-
-
-<div
-style="
-padding:15px;
-border-radius:14px;
-background:rgba(0,130,255,.1);
-margin-bottom:15px;
-line-height:1.8">
-
-<b>Банк:</b>
-Т-Банк
-
-<br>
-
-<b>Номер:</b>
-79996512682
-
-</div>
-
-
-<form onsubmit="createDeposit(event)">
-
-<div class="field">
-
-<label>
-Сумма
-</label>
-
-<input
-id="depositAmount"
-type="number"
-min="1"
-required
-placeholder="Например: 100">
-
-</div>
-
-
-<button
-class="btn green"
-type="submit">
-Отправить заявку
-</button>
-
-
-<div
-id="depositNotice"
-class="notice">
-</div>
-
-</form>
-
-</div>
-</div>
-
-
-<!-- ================= ЧАТ СДЕЛКИ ================= -->
-<div id="dealChatModal" class="modal">
-<div class="modal-box">
-<button class="close" onclick="closeModal('dealChatModal')">×</button>
-<div class="modal-title">🛒 Чат сделки</div>
-<div id="dealChatInfo" class="chat-box">Загрузка...</div>
-<form onsubmit="sendDealMessage(event)">
-<div class="field">
-<label>Сообщение</label>
-<textarea id="dealChatText" placeholder="Напишите продавцу..."></textarea>
-</div>
-<div class="field">
-<label>Фото</label>
-<input id="dealChatImage" type="file" accept="image/*">
-</div>
-<button class="btn green" type="submit">📨 Отправить</button>
-</form>
-</div>
-</div>
-
-
-<!-- ================= ПОДДЕРЖКА ================= -->
-
-<div id="supportModal"
-class="modal">
-
-<div class="modal-box">
-
-<button
-class="close"
-onclick="closeModal('supportModal')">
-×
-</button>
-
-<div class="modal-title">
-💬 Поддержка
-</div>
-
-
-<div
-id="supportMessages"
-class="chat-box">
-Загрузка...
-</div>
-
-
-<form
-onsubmit="sendSupportMessage(event)"
-style="margin-top:10px">
-
-<div class="field">
-
-<label>
-Сообщение
-</label>
-
-<textarea
-id="supportText"
-placeholder="Напишите сообщение..."
-required></textarea>
-
-</div>
-
-
-<div class="field">
-
-<label>
-Фото
-</label>
-
-<input
-id="supportImage"
-type="file"
-accept="image/*">
-
-</div>
-
-
-<button
-class="btn green"
-type="submit">
-📨 Отправить
-</button>
-
-
-<div
-id="supportNotice"
-class="notice">
-</div>
-
-</form>
-
-</div>
-</div>
-
-
-<!-- ================= ВЫСТАВИТЬ ТОВАР (ПРОДАВЕЦ) ================= -->
-<div id="sellerModal" class="modal">
-  <div class="modal-box">
-    <button class="close" onclick="closeModal('sellerModal')">×</button>
-    <div class="modal-title">➕ Выставить товар</div>
-
-    <div class="field">
-      <label>Название товара</label>
-      <input id="sellerProductTitle" type="text" placeholder="Например: 1000 Robux">
-    </div>
-
-    <div class="field">
-      <label>Категория</label>
-      <select id="sellerProductCategory">
-        <option value="robux">Robux</option>
-        <option value="services">Услуги</option>
-        <option value="accounts">Аккаунты</option>
-        <option value="items">Предметы</option>
-        <option value="mm2">MM2</option>
-      </select>
-    </div>
-
-    <div class="field">
-      <label>Описание</label>
-      <textarea id="sellerProductDesc" placeholder="Описание товара..."></textarea>
-    </div>
-
-    <div class="field">
-      <label>Цена, ₽</label>
-      <input id="sellerProductPrice" type="number" min="1" placeholder="100">
-    </div>
-
-    <div class="field">
-      <label>Фотография товара</label>
-      <input id="sellerProductImage" type="file" accept="image/*">
-    </div>
-
-    <button id="sellerSubmitBtn" class="btn green" style="margin-top:10px" onclick="publishSellerProduct()">
-      📤 Опубликовать
-    </button>
-
-    <div id="sellerProductNotice" class="notice"></div>
-  </div>
-</div>
-
-
-<script type="module">
-
-import {
-  initializeApp
-} from "https://www.gstatic.com/firebasejs/12.1.0/firebase-app.js";
-
-import {
-  getAuth,
-  createUserWithEmailAndPassword,
-  signInWithEmailAndPassword,
-  signOut,
-  onAuthStateChanged
-} from "https://www.gstatic.com/firebasejs/12.1.0/firebase-auth.js";
-
-import {
-  getFirestore,
-  doc,
-  getDoc,
-  setDoc,
-  addDoc,
-  collection,
-  getDocs,
-  updateDoc,
-  deleteDoc,
-  runTransaction,
-  serverTimestamp,
-  query,
-  where,
-  orderBy,
-  limit,
-  onSnapshot
-} from "https://www.gstatic.com/firebasejs/12.1.0/firebase-firestore.js";
-
-import {
-  getStorage,
-  ref,
-  uploadBytes,
-  getDownloadURL,
-  deleteObject
-} from "https://www.gstatic.com/firebasejs/12.1.0/firebase-storage.js";
-
-
-/* ================= FIREBASE ================= */
-
-const firebaseConfig={
-  apiKey: "AIzaSyA7hFpXtYghLXqipjaaQRItzmfDo_FHeq0",
-  authDomain: "coffee-spark-ai-barista-344ce.firebaseapp.com",
-  projectId: "coffee-spark-ai-barista-344ce",
-  storageBucket: "coffee-spark-ai-barista-344ce.firebasestorage.app",
-  messagingSenderId: "1064082579547",
-  appId: "1:1064082579547:web:3d2d8bf5edb54b7f149f7e"
-};
-
-const app=initializeApp(firebaseConfig);
-const auth=getAuth(app);
-const db=getFirestore(app);
-const storage=getStorage(app);
-
-
-/* ================= ADMIN ================= */
-
-const ADMIN_UID="uGqo5MfkbPg3aeeYkcW8KkYMqhq1";
-
-
-/* ================= STATE ================= */
-
-let currentUser=null;
-let selectedProduct=null;
-let customProducts=[];
-let editingProductId=null;
-let notificationUnsubscribe=null;
-let supportUnsubscribe=null;
-let dealChatUnsubscribe=null;
-let currentDealChatId=null;
-
-
-/* ================= ТОВАРЫ ================= */
-
-const products={
-  robux:[
-    { id:"robux100", title:"100 Robux", description:"Пополнение на 100 Robux", price:130, image:"https://upload.wikimedia.org/wikipedia/commons/thumb/c/c7/Robux_2019_Logo_gold.svg/1280px-Robux_2019_Logo_gold.svg.png" },
-    { id:"robux200", title:"200 Robux", description:"Пополнение на 200 Robux", price:210, image:"https://upload.wikimedia.org/wikipedia/commons/thumb/c/c7/Robux_2019_Logo_gold.svg/1280px-Robux_2019_Logo_gold.svg.png" },
-    { id:"robux500", title:"500 Robux", description:"Пополнение на 500 Robux", price:590, image:"https://upload.wikimedia.org/wikipedia/commons/thumb/c/c7/Robux_2019_Logo_gold.svg/1280px-Robux_2019_Logo_gold.svg.png" },
-    { id:"robux1000", title:"1000 Robux", description:"Пополнение на 1000 Robux", price:1100, image:"https://upload.wikimedia.org/wikipedia/commons/thumb/c/c7/Robux_2019_Logo_gold.svg/1280px-Robux_2019_Logo_gold.svg.png" },
-    { id:"robux2000", title:"2000 Robux", description:"Пополнение на 2000 Robux", price:2100, image:"https://upload.wikimedia.org/wikipedia/commons/thumb/c/c7/Robux_2019_Logo_gold.svg/1280px-Robux_2019_Logo_gold.svg.png" }
-  ],
-  services:[
-    { id:"promo", title:"Продвижение", description:"Продвижение вашего проекта", price:111, image:"https://avatars.mds.yandex.net/i?id=ec53c73047606eda2b2667d8244ad451_l-5478714-images-thumbs&n=13" },
-    { id:"website", title:"Создание сайта", description:"Создание сайта под заказ! Писать в поддержку за выдачей!", price:1100, image:"https://avatars.mds.yandex.net/i?id=3139d5693709eba8c3a538097460c4c43838a87d-5606166-images-thumbs&n=13" }
-  ],
-  accounts:[
-    { id:"account200", title:"Донат 200 Robux!", description:"Аккаунт Roblox", price:200, image:"https://playerok.fra1.digitaloceanspaces.com/images/1edc40a6-07e2-6430-418c-8050c7e7afba.png" },
-    { id:"account1000", title:"RobloxPlus аккаунт", description:"Премиум аккаунт", price:1000, image:"https://avatars.mds.yandex.net/i?id=9b0fa667307540fdec8f3d677ed74660dd8638fb-13015018-images-thumbs&n=13" }
-  ],
-  items:[
-    { id:"item1", title:"Скоро...", description:"Скоро...", price:150, image:"https://images.unsplash.com/photo-1542751371-adc38448a05e?auto=format&fit=crop&w=800&q=80" },
-    { id:"item2", title:"Скоро...", description:"Скоро...", price:350, image:"https://images.unsplash.com/photo-1542751371-adc38448a05e?auto=format&fit=crop&w=800&q=80" }
-  ],
-  mm2:[
-    { id:"mm2common", title:"Random Godly", description:"Выдача в чате с поддержкой", price:100, image:"https://70.img.avito.st/image/1/1.O-OR-7a4lwqnUlUP68dVw4NblQwvWhUC51-VCCFSnwAn.XqY_7gNpHdhF8eOFKzihQGrAWfYMUR5OGrHW1WwteR0" },
-    { id:"mm2rare", title:"Random Godly", description:"Выдача в чате с поддержкой", price:300, image:"https://70.img.avito.st/image/1/1.O-OR-7a4lwqnUlUP68dVw4NblQwvWhUC51-VCCFSnwAn.XqY_7gNpHdhF8eOFKzihQGrAWfYMUR5OGrHW1WwteR0" }
-  ]
-};
-
-
-/* ================= ADMIN CHECK ================= */
-
-async function isAdmin(){
-  if(!currentUser) return false;
-  if(currentUser.uid===ADMIN_UID) return true;
-
-  try{
-    const snap = await getDoc(doc(db,"users",currentUser.uid));
-    return snap.exists() && snap.data().admin===true;
-  }catch(e){
-    console.error(e);
-    return false;
-  }
-}
-
-
-/* ================= УВЕДОМЛЕНИЯ ================= */
-
-function showToast(title,text){
-  const container = document.getElementById("toastContainer");
-  const toast = document.createElement("div");
-  toast.className = "toast";
-
-  toast.innerHTML = `
-    <button class="toast-close">×</button>
-    <div class="toast-title">${escapeHtml(title)}</div>
-    <div class="toast-text">${escapeHtml(text)}</div>
-  `;
-
-  toast.querySelector(".toast-close").onclick=()=>{
-    toast.remove();
-  };
-
-  container.appendChild(toast);
-
-  setTimeout(()=>{
-    if(toast.parentNode){
-      toast.classList.add("hide");
-      setTimeout(()=>toast.remove(), 350);
-    }
-  }, 6000);
-}
-
-async function createNotification(uid,title,message,type="info"){
-  if(!uid) return;
-  try{
-    await addDoc(collection(db,"users",uid,"notifications"),{
-      title,
-      message,
-      type,
-      read:false,
-      createdAt:serverTimestamp()
-    });
-  }catch(e){
-    console.error("Ошибка создания уведомления:", e);
-  }
-}
-
-async function createAdminNotification(title,message,type="info"){
-  try{
-    await addDoc(collection(db,"adminNotifications"),{
-      title,
-      message,
-      type,
-      read:false,
-      createdAt:serverTimestamp()
-    });
-  }catch(e){
-    console.error("Ошибка уведомления админа:", e);
-  }
-}
-
-function startNotifications(){
-  if(notificationUnsubscribe) notificationUnsubscribe();
-  if(!currentUser) return;
-
-  const q=query(
-    collection(db,"users",currentUser.uid,"notifications"),
-    orderBy("createdAt","desc"),
-    limit(20)
-  );
-
-  notificationUnsubscribe = onSnapshot(q,(snapshot)=>{
-    snapshot.docChanges().forEach(change=>{
-      if(change.type!=="added") return;
-      const data=change.doc.data();
-      showToast(data.title||"Уведомление", data.message||"");
-    });
-  });
-}
-
-
-/* ================= ТОВАРЫ ================= */
-
-function getCategoryProducts(category){
-  return [
-    ...(products[category]||[]),
-    ...customProducts.filter(p=>p.category===category)
-  ];
-}
-
-function renderProducts(category){
-  const container = document.getElementById("products-"+category);
-  if(!container) return;
-
-  const list = getCategoryProducts(category);
-  if(!list.length){
-    container.innerHTML='<div class="empty">Товаров пока нет.</div>';
-    return;
-  }
-
-  container.innerHTML="";
-
-  list.forEach(product=>{
-    const card = document.createElement("div");
-    card.className = "product";
-    card.dataset.title = (product.title+" "+(product.description||"")).toLowerCase();
-
-    card.innerHTML = `
-      <img class="product-img" src="${escapeHtml(product.image||"")}" alt="${escapeHtml(product.title)}" onerror="this.style.display='none'">
-      <div class="product-body">
-        <div class="product-title">${escapeHtml(product.title)}</div>
-        <div class="product-description">${escapeHtml(product.description||"")}</div>
-        <div class="product-bottom">
-          <div class="price">${Number(product.price).toLocaleString("ru-RU")} ₽</div>
-          <button class="buy-btn">Купить</button>
-        </div>
-      </div>
-    `;
-
-    card.querySelector(".buy-btn").addEventListener("click",()=>openBuy(product.id));
-    container.appendChild(card);
-  });
-}
-
-function renderAllProducts(){
-  ["robux","services","accounts","items","mm2"].forEach(renderProducts);
-}
-
-async function loadCustomProducts(){
-  try{
-    const snapshot = await getDocs(collection(db,"productRequests"));
-    customProducts = snapshot.docs.map(d=>({ id:d.id, ...d.data() }));
-
-    renderAllProducts();
-    if(await isAdmin()) renderAdminProducts();
-  }catch(error){
-    console.error("Ошибка загрузки товаров:", error);
-  }
-}
-
-
-/* ================= ФОТО ТОВАРА ================= */
-
-window.previewProductImage = function(event){
-  const file = event.target.files[0];
-  const preview = document.getElementById("photoPreview");
-
-  if(!file){
-    preview.style.display="none";
-    return;
-  }
-
-  if(!file.type.startsWith("image/")){
-    showAdminNotice("Можно выбрать только изображение.", true);
-    event.target.value="";
-    preview.style.display="none";
-    return;
-  }
-
-  const reader = new FileReader();
-  reader.onload = e => {
-    preview.src = e.target.result;
-    preview.style.display = "block";
-  };
-  reader.readAsDataURL(file);
-};
-
-
-/* ================= СОХРАНЕНИЕ ТОВАРА (АДМИН) ================= */
-
-window.saveAdminProduct = async function(){
-  if(!await isAdmin()){
-    showAdminNotice("У вас нет прав администратора.", true);
-    return;
-  }
-
-  const name = document.getElementById("productName").value.trim();
-  const description = document.getElementById("productDescription").value.trim();
-  const price = Number(document.getElementById("productPrice").value);
-  const category = document.getElementById("productCategory").value;
-  const file = document.getElementById("productImage").files[0];
-
-  if(!name){
-    showAdminNotice("Введите название товара.", true);
-    return;
-  }
-
-  if(!Number.isFinite(price)||price<0){
-    showAdminNotice("Введите правильную цену.", true);
-    return;
-  }
-
-  if(!editingProductId && !file){
-    showAdminNotice("Выберите фотографию товара.", true);
-    return;
-  }
-
-  const button = document.getElementById("saveProductButton");
-  const wasEditing = !!editingProductId;
-  const oldProduct = wasEditing ? customProducts.find(p=>p.id===editingProductId) : null;
-
-  button.disabled = true;
-  button.textContent = "⏳ Сохранение...";
-
-  try{
-    let imageUrl = oldProduct?.image||"";
-    let imagePath = oldProduct?.imagePath||"";
-    let newImagePath = "";
-
-    if(file){
-      const safeName = file.name.replace(/[^a-zA-Z0-9._-]/g, "_");
-      newImagePath = `products/${Date.now()}_${safeName}`;
-      const storageRef = ref(storage, newImagePath);
-      await uploadBytes(storageRef, file);
-      imageUrl = await getDownloadURL(storageRef);
-    }
-
-    const data = {
-      title: name,
-      description,
-      price,
-      category,
-      image: imageUrl,
-      imagePath: newImagePath||imagePath,
-      updatedAt: serverTimestamp()
-    };
-
-    if(wasEditing){
-      await updateDoc(doc(db,"products",editingProductId), data);
-      if(file && oldProduct?.imagePath && oldProduct.imagePath!==newImagePath){
-        try{ await deleteObject(ref(storage, oldProduct.imagePath)); }catch(e){ console.warn(e); }
-      }
-      showAdminNotice("Товар успешно изменён.", false);
-    }else{
-      await addDoc(collection(db,"productRequests"), {
-        ...data,
-        createdAt: serverTimestamp()
-      });
-      showAdminNotice("Товар успешно добавлен!", false);
-    }
-
-    clearAdminProductForm();
-    await loadCustomProducts();
-  }catch(error){
-    console.error(error);
-    showAdminNotice("Ошибка: "+error.message, true);
-  }finally{
-    button.disabled = false;
-    button.textContent = "➕ Добавить товар";
-  }
-};
-
-window.editCustomProduct = function(id){
-  const product = customProducts.find(p=>p.id===id);
-  if(!product) return;
-
-  editingProductId = id;
-  document.getElementById("productName").value = product.title||"";
-  document.getElementById("productDescription").value = product.description||"";
-  document.getElementById("productPrice").value = product.price??"";
-  document.getElementById("productCategory").value = product.category||"robux";
-
-  const preview = document.getElementById("photoPreview");
-  if(product.image){
-    preview.src = product.image;
-    preview.style.display = "block";
-  }else{
-    preview.src = "";
-    preview.style.display = "none";
-  }
-
-  document.getElementById("saveProductButton").textContent = "💾 Сохранить изменения";
-  showAdminPanel("adminProductsPanel", document.querySelector(".admin-tab"));
-};
-
-window.deleteCustomProduct = async function(id){
-  if(!await isAdmin()){
-    alert("У вас нет прав администратора.");
-    return;
-  }
-
-  const product = customProducts.find(p=>p.id===id);
-  if(!product) return;
-
-  if(!confirm(`Удалить товар "${product.title}"?`)) return;
-
-  try{
-    await deleteDoc(doc(db,"products",id));
-    if(product.imagePath){
-      try{ await deleteObject(ref(storage,product.imagePath)); }catch(e){ console.warn(e); }
-    }
-    await loadCustomProducts();
-    showAdminNotice("Товар удалён.", false);
-  }catch(error){
-    showAdminNotice("Ошибка удаления: "+error.message, true);
-  }
-};
-
-function renderAdminProducts(){
-  const container = document.getElementById("adminProductsList");
-  if(!container) return;
-
-  if(!customProducts.length){
-    container.innerHTML = '<div class="empty">Ты ещё не добавил свои товары.</div>';
-    return;
-  }
-
-  container.innerHTML = "";
-  customProducts.forEach(product=>{
-    const item = document.createElement("div");
-    item.className = "admin-product";
-
-    item.innerHTML = `
-      <img src="${escapeHtml(product.image||"")}" alt="" onerror="this.style.display='none'">
-      <div class="admin-product-info">
-        <strong>${escapeHtml(product.title)}</strong>
-        <span>${Number(product.price).toLocaleString("ru-RU")} ₽</span>
-      </div>
-      <div class="admin-product-actions">
-        <button class="btn secondary">✏️ Изменить</button>
-        <button class="btn danger">🗑 Удалить</button>
-      </div>
-    `;
-
-    const buttons = item.querySelectorAll("button");
-    buttons[0].onclick = () => editCustomProduct(product.id);
-    buttons[1].onclick = () => deleteCustomProduct(product.id);
-
-    container.appendChild(item);
-  });
-}
-
-window.clearAdminProductForm = function(){
-  editingProductId = null;
-  document.getElementById("productName").value = "";
-  document.getElementById("productDescription").value = "";
-  document.getElementById("productPrice").value = "";
-  document.getElementById("productCategory").value = "robux";
-  document.getElementById("productImage").value = "";
-
-  const preview = document.getElementById("photoPreview");
-  preview.src = "";
-  preview.style.display = "none";
-
-  document.getElementById("saveProductButton").textContent = "➕ Добавить товар";
-};
-
-window.searchProducts = function(){
-  const value = document.getElementById("searchInput").value.toLowerCase().trim();
-  document.querySelectorAll(".product").forEach(card=>{
-    card.style.display = (card.dataset.title||"").includes(value) ? "" : "none";
-  });
-};
-
-window.showCategory = function(category, button){
-  document.querySelectorAll(".section").forEach(s=>s.classList.remove("active"));
-  const section = document.getElementById(category);
-  if(section) section.classList.add("active");
-
-  document.querySelectorAll(".nav button").forEach(b=>b.classList.remove("active"));
-  button.classList.add("active");
-  searchProducts();
-};
-
-function findProduct(id){
-  for(const category of Object.keys(products)){
-    const product = products[category].find(p=>p.id===id);
-    if(product) return { ...product, category };
-  }
-  return customProducts.find(p=>p.id===id);
-}
-
-
-/* ================= ПОКУПКА ================= */
-
-window.openBuy = function(id){
-  if(!currentUser){
-    openAuth();
-    return;
-  }
-
-  const product = findProduct(id);
-  if(!product) return;
-
-  selectedProduct = product;
-
-  document.getElementById("buyProductInfo").innerHTML = `
-    <div style="padding:15px; border-radius:15px; background:rgba(255,255,255,.04); margin-bottom:15px">
-      <b>${escapeHtml(product.title)}</b>
-      <div style="margin-top:7px; color:#63c5ff; font-size:20px; font-weight:bold">
-        ${Number(product.price).toLocaleString("ru-RU")} ₽
-      </div>
-    </div>
-  `;
-
-  document.getElementById("nicknameField").classList.toggle("hidden", product.category!=="robux");
-  document.getElementById("robloxNickname").value = "";
-  document.getElementById("buyModal").classList.add("show");
-};
-
-window.confirmPurchase = async function(event){
-  event.preventDefault();
-
-  if(!currentUser){
-    showBuyNotice("Сначала войдите в аккаунт.", true);
-    return;
-  }
-
-  if(!selectedProduct) return;
-
-  try{
-    const userRef = doc(db, "users", currentUser.uid);
-    const orderRef = doc(collection(db, "orders"));
-    const nickname = document.getElementById("robloxNickname").value.trim();
-
-    if(selectedProduct.category==="robux" && !nickname){
-      showBuyNotice("Введите Roblox ник.", true);
-      return;
-    }
-
-    await runTransaction(db, async transaction=>{
-      const userSnap = await transaction.get(userRef);
-      if(!userSnap.exists()){
-        throw new Error("Профиль пользователя не найден. Выйдите и войдите снова.");
-      }
-
-      const balance = Number(userSnap.data().balance||0);
-      const price = Number(selectedProduct.price);
-
-      if(balance < price){
-        throw new Error("Недостаточно средств.");
-      }
-
-      transaction.update(userRef, {
-        balance: balance - price,
-        updatedAt: serverTimestamp()
-      });
-
-      transaction.set(orderRef, {
-        userId: currentUser.uid,
-        uid: currentUser.uid,
-        userEmail: currentUser.email||"",
-        productId: selectedProduct.id,
-        productName: selectedProduct.title,
-        price: price,
-        status: "new",
-        nickname: nickname,
-        createdAt: serverTimestamp(),
-        buyerId: currentUser.uid,
-        sellerId: "admin",
-        chatId: orderRef.id
-      });
-    });
-
-    await createNotification(
-      currentUser.uid,
-      "🛒 Покупка оформлена",
-      `Заказ «${selectedProduct.title}» отправлен администратору.`,
-      "purchase"
-    );
-
-    await createAdminNotification(
-      "🛒 Новая покупка",
-      `${currentUser.email||currentUser.uid} купил «${selectedProduct.title}» за ${selectedProduct.price} ₽.`,
-      "purchase"
-    );
-
-    await loadBalance();
-    showBuyNotice("Покупка оформлена! Заказ отправлен администратору.", false);
-    showToast("🛒 Покупка", "Заказ успешно оформлен.");
-
-    setTimeout(()=>closeModal("buyModal"), 1800);
-  }catch(error){
-    console.error(error);
-    showBuyNotice(error.message, true);
-  }
-};
-
-
-/* ================= РЕШЕНИЕ ЗАЯВКИ ПОПОЛНЕНИЯ ================= */
-
-async function resolveDepositUser(requestData){
-  let uid = requestData.userId || requestData.uid || "";
-
-  if(uid){
-    const snap = await getDoc(doc(db,"users",uid));
-    if(snap.exists()){
-      return { uid, ref: doc(db,"users",uid), data: snap.data() };
-    }
-  }
-
-  const email = String(requestData.email||"").trim().toLowerCase();
-  if(email){
-    try{
-      const q = query(collection(db,"users"), where("email","==",email), limit(1));
-      const result = await getDocs(q);
-      if(!result.empty){
-        const userDoc = result.docs[0];
-        return { uid: userDoc.id, ref: userDoc.ref, data: userDoc.data() };
-      }
-    }catch(e){
-      console.warn("Поиск пользователя по email:", e);
-    }
-  }
-
-  if(uid){
-    const userRef = doc(db,"users",uid);
-    await setDoc(userRef, {
-      email: requestData.email||"",
-      balance: 0,
-      admin: false,
-      createdAt: serverTimestamp(),
-      updatedAt: serverTimestamp()
-    }, { merge: true });
-
-    const newSnap = await getDoc(userRef);
-    return { uid, ref: userRef, data: newSnap.data()||{} };
-  }
-
-  throw new Error("Не удалось определить пользователя заявки.");
-}
-
-
-/* ================= ПОПОЛНЕНИЕ ================= */
-
-window.openDeposit = function(){
-  if(!currentUser){
-    openAuth();
-    return;
-  }
-  document.getElementById("depositModal").classList.add("show");
-};
-
-window.createDeposit = async function(event){
-  event.preventDefault();
-
-  if(!currentUser){
-    showDepositNotice("Сначала войдите в аккаунт.", true);
-    return;
-  }
-
-  const amount = Number(document.getElementById("depositAmount").value);
-  if(!Number.isFinite(amount) || amount <= 0){
-    showDepositNotice("Введите сумму.", true);
-    return;
-  }
-
-  try{
-    const userSnap = await getDoc(doc(db,"users",currentUser.uid));
-    const username = userSnap.exists() ? (userSnap.data().username||"") : "";
-
-    await addDoc(collection(db,"depositRequests"), {
-      userId: currentUser.uid,
-      uid: currentUser.uid,
-      email: currentUser.email||"",
-      username: username,
-      amount: amount,
-      status: "pending",
-      createdAt: serverTimestamp()
-    });
-
-    await createAdminNotification(
-      "📥 Новая заявка на пополнение",
-      `${currentUser.email||currentUser.uid} отправил заявку на ${amount} ₽.`,
-      "deposit"
-    );
-
-    showDepositNotice("Заявка отправлена на проверку.", false);
-    showToast("💰 Пополнение", "Заявка отправлена администратору.");
-    document.getElementById("depositAmount").value = "";
-  }catch(error){
-    console.error(error);
-    showDepositNotice("Ошибка: "+error.message, true);
-  }
-};
-
-async function loadAdminDeposits(){
-  if(!await isAdmin()) return;
-
-  const container = document.getElementById("adminDepositsList");
-  container.innerHTML = "Загрузка...";
-
-  try{
-    const snapshot = await getDocs(collection(db,"depositRequests"));
-    const list = snapshot.docs
-      .map(d=>({ id:d.id, ...d.data() }))
-      .sort((a,b)=>getTime(b.createdAt)-getTime(a.createdAt));
-
-    if(!list.length){
-      container.innerHTML = '<div class="empty">Заявок пока нет.</div>';
-      return;
-    }
-
-    container.innerHTML = "";
-    list.forEach(request=>{
-      const card = document.createElement("div");
-      card.className = "admin-card";
-      const status = request.status||"pending";
-
-      let statusHtml = `<span class="status">${escapeHtml(status)}</span>`;
-      if(status==="approved") statusHtml = `<span class="status green">Одобрено</span>`;
-      if(status==="rejected"||status==="cancelled") statusHtml = `<span class="status red">Отклонено</span>`;
-
-      card.innerHTML = `
-        <div class="admin-card-top">
-          <div>
-            <strong>💰 ${Number(request.amount||0).toLocaleString("ru-RU")} ₽</strong>
-            <small>UID: ${escapeHtml(request.userId||request.uid||"нет")}</small>
-            <small>Email: ${escapeHtml(request.email||"")}</small>
-            <small>Пользователь: ${escapeHtml(request.username||"")}</small>
-          </div>
-          <div>${statusHtml}</div>
-        </div>
-        <div class="admin-card-actions">
-          ${status==="pending" ? `
-            <button class="btn green approve">✅ Принять</button>
-            <button class="btn danger reject">❌ Отклонить</button>
-          ` : ""}
-        </div>
-      `;
-
-      if(status==="pending"){
-        card.querySelector(".approve").onclick = () => approveDeposit(request.id, request);
-        card.querySelector(".reject").onclick = () => rejectDeposit(request.id, request);
-      }
-
-      container.appendChild(card);
-    });
-  }catch(error){
-    console.error(error);
-    container.innerHTML = `<div class="empty">Ошибка: ${escapeHtml(error.message)}</div>`;
-  }
-}
-
-async function approveDeposit(requestId, requestData){
-  if(!await isAdmin()){
-    alert("Нет прав администратора.");
-    return;
-  }
-
-  if(requestData.status!=="pending"){
-    alert("Эта заявка уже обработана.");
-    return;
-  }
-
-  try{
-    const amount = Number(requestData.amount);
-    if(!Number.isFinite(amount) || amount <= 0){
-      throw new Error("Некорректная сумма.");
-    }
-
-    const user = await resolveDepositUser(requestData);
-    if(!user || !user.ref){
-      throw new Error("Не удалось определить пользователя.");
-    }
-
-    await runTransaction(db, async transaction=>{
-      const depositRef = doc(db, "depositRequests", requestId);
-      const depositSnap = await transaction.get(depositRef);
-
-      if(!depositSnap.exists()) throw new Error("Заявка не найдена.");
-      if(depositSnap.data().status!=="pending") throw new Error("Эта заявка уже обработана.");
-
-      const userSnap = await transaction.get(user.ref);
-      const oldBalance = userSnap.exists() ? Number(userSnap.data().balance||0) : 0;
-
-      transaction.set(user.ref, {
-        email: requestData.email || user.data?.email || "",
-        balance: oldBalance + amount,
-        admin: user.data?.admin === true,
-        updatedAt: serverTimestamp()
-      }, { merge: true });
-
-      transaction.update(depositRef, {
-        status: "approved",
-        processedAt: serverTimestamp(),
-        processedBy: currentUser.uid,
-        resolvedUserId: user.uid
-      });
-    });
-
-    await createNotification(
-      user.uid,
-      "💰 Пополнение одобрено",
-      `Ваш баланс пополнен на ${amount.toLocaleString("ru-RU")} ₽.`,
-      "deposit"
-    );
-
-    showToast("💰 Пополнение", `Баланс пользователя пополнен на ${amount} ₽.`);
-    await loadAdminDeposits();
-  }catch(error){
-    console.error("Ошибка принятия пополнения:", error);
-    alert("Ошибка принятия заявки: " + error.message);
-  }
-}
-
-async function rejectDeposit(requestId, requestData){
-  if(!await isAdmin()) return;
-
-  try{
-    await updateDoc(doc(db,"depositRequests",requestId), {
-      status: "rejected",
-      processedAt: serverTimestamp(),
-      processedBy: currentUser.uid
-    });
-
-    try{
-      const user = await resolveDepositUser(requestData);
-      if(user?.uid){
-        await createNotification(
-          user.uid,
-          "❌ Пополнение отклонено",
-          `Заявка на ${Number(requestData.amount||0).toLocaleString("ru-RU")} ₽ была отклонена администратором.`,
-          "deposit"
-        );
-      }
-    }catch(e){
-      console.warn("Уведомление пользователю не отправлено:", e);
-    }
-
-    showToast("❌ Пополнение", "Заявка отклонена.");
-    await loadAdminDeposits();
-  }catch(error){
-    alert("Ошибка: " + error.message);
-  }
-}
-
-
-/* ================= АДМИН: ЗАКАЗЫ ================= */
-
-async function loadAdminOrders(){
-  if(!await isAdmin()) return;
-
-  const container = document.getElementById("adminOrdersList");
-  container.innerHTML = "Загрузка...";
-
-  try{
-    const snapshot = await getDocs(collection(db,"orders"));
-    const list = snapshot.docs
-      .map(d=>({ id:d.id, ...d.data() }))
-      .sort((a,b)=>getTime(b.createdAt)-getTime(a.createdAt));
-
-    if(!list.length){
-      container.innerHTML = '<div class="empty">Заказов пока нет.</div>';
-      return;
-    }
-
-    container.innerHTML = "";
-    list.forEach(order=>{
-      const card = document.createElement("div");
-      card.className = "admin-card";
-
-      let statusClass = "";
-      if(order.status==="completed" || order.status==="cancelled"){
-        statusClass = order.status==="completed" ? "green" : "red";
-      }
-
-      card.innerHTML = `
-        <div class="admin-card-top">
-          <div>
-            <strong>🛒 ${escapeHtml(order.productName||"Товар")}</strong>
-            <small>Цена: ${Number(order.price||0).toLocaleString("ru-RU")} ₽</small>
-            <small>UID: ${escapeHtml(order.userId||order.uid||"")}</small>
-            <small>Email: ${escapeHtml(order.userEmail||"")}</small>
-            ${order.nickname ? `<small>Roblox: \${escapeHtml(order.nickname)}</small>` : ""}
-          </div>
-          <div>
-            <span class="status ${statusClass}">${escapeHtml(order.status||"new")}</span>
-          </div>
-        </div>
-        <div class="admin-card-actions">
-          ${order.status!=="cancelled" && order.status!=="completed" ? `
-            <button class="btn green complete-order">✅ Выполнен</button>
-            <button class="btn danger cancel-order">↩️ Отменить и вернуть</button>
-            <button class="btn secondary deal-open">💬 Чат сделки</button>
-          ` : ""}
-        </div>
-      `;
-
-      if(order.status!=="cancelled" && order.status!=="completed"){
-        card.querySelector(".complete-order").onclick = () => completeOrder(order.id, order);
-        card.querySelector(".cancel-order").onclick = () => cancelOrder(order.id, order);
-        card.querySelector(".deal-open").onclick = () => openDealChat(order.id);
-      }
-
-      container.appendChild(card);
-    });
-  }catch(error){
-    container.innerHTML = `<div class="empty">Ошибка: ${escapeHtml(error.message)}</div>`;
-  }
-}
-
-async function completeOrder(orderId, order){
-  if(!await isAdmin()) return;
-
-  try{
-    await updateDoc(doc(db,"orders",orderId), {
-      status: "completed",
-      completedAt: serverTimestamp(),
-      completedBy: currentUser.uid
-    });
-
-    showToast("✅ Заказ", "Заказ отмечен как выполненный.");
-    await loadAdminOrders();
-  }catch(error){
-    alert("Ошибка: " + error.message);
-  }
-}
-
-async function cancelOrder(orderId, order){
-  if(!await isAdmin()) return;
-  if(!confirm("Отменить заказ и вернуть деньги пользователю?")) return;
-
-  try{
-    const amount = Number(order.price||0);
-    const uid = order.userId || order.uid || "";
-    if(!uid) throw new Error("В заказе отсутствует UID пользователя.");
-
-    const userRef = doc(db,"users",uid);
-
-    await runTransaction(db, async transaction=>{
-      const orderRef = doc(db,"orders",orderId);
-      const orderSnap = await transaction.get(orderRef);
-
-      if(!orderSnap.exists()) throw new Error("Заказ не найден.");
-      if(orderSnap.data().status==="cancelled") throw new Error("Заказ уже отменён.");
-
-      const userSnap = await transaction.get(userRef);
-      const oldBalance = userSnap.exists() ? Number(userSnap.data().balance||0) : 0;
-
-      transaction.set(userRef, {
-        balance: oldBalance + amount,
-        updatedAt: serverTimestamp()
-      }, { merge: true });
-
-      transaction.update(orderRef, {
-        status: "cancelled",
-        refunded: true,
-        refundAmount: amount,
-        cancelledAt: serverTimestamp(),
-        cancelledBy: currentUser.uid
-      });
-    });
-
-    await createNotification(
-      uid,
-      "↩️ Возврат денег",
-      `Заказ «${order.productName||"товар"}» отменён. ${amount.toLocaleString("ru-RU")} ₽ возвращено на баланс.`,
-      "refund"
-    );
-
-    await createAdminNotification(
-      "↩️ Возврат выполнен",
-      `По заказу «${order.productName||"товар"}» возвращено ${amount} ₽.`,
-      "refund"
-    );
-
-    showToast("↩️ Возврат", `${amount} ₽ возвращено пользователю.`);
-    await loadBalance();
-    await loadAdminOrders();
-  }catch(error){
-    console.error(error);
-    alert("Ошибка возврата: " + error.message);
-  }
-}
-
-
-/* ================= ПОДДЕРЖКА ================= */
-
-window.openSupport = async function(){
-  if(!currentUser){
-    openAuth();
-    return;
-  }
-  document.getElementById("supportModal").classList.add("show");
-  await loadSupportMessages();
-};
-
-async function loadSupportMessages(){
-  if(!currentUser) return;
-
-  const container = document.getElementById("supportMessages");
-  container.innerHTML = "Загрузка...";
-
-  try{
-    const q = query(
-      collection(db,"supportChats",currentUser.uid,"messages"),
-      orderBy("createdAt","asc")
-    );
-
-    if(supportUnsubscribe) supportUnsubscribe();
-
-    supportUnsubscribe = onSnapshot(q, snapshot=>{
-      container.innerHTML = "";
-      if(snapshot.empty){
-        container.innerHTML = '<div class="empty">Напишите сообщение в поддержку.</div>';
-        return;
-      }
-
-      snapshot.forEach(docSnap=>{
-        const msg = docSnap.data();
-        const div = document.createElement("div");
-        div.className = "chat-message " + (msg.fromAdmin ? "admin-message" : "user-message");
-
-        div.innerHTML = `
-          <b>${msg.fromAdmin ? "👑 Администратор" : "Вы"}</b>
-          <div style="margin-top:5px">${escapeHtml(msg.text||"")}</div>
-          ${msg.imageUrl ? `<img src="\${escapeHtml(msg.imageUrl)}" style="max-width:100%; max-height:250px; margin-top:8px; border-radius:12px; object-fit:contain;">` : ""}
-        `;
-
-        container.appendChild(div);
-      });
-
-      container.scrollTop = container.scrollHeight;
-    });
-  }catch(error){
-    console.error(error);
-    container.innerHTML = `Ошибка: ${escapeHtml(error.message)}`;
-  }
-}
-
-window.sendSupportMessage = async function(event){
-  event.preventDefault();
-  if(!currentUser) return;
-
-  const text = document.getElementById("supportText").value.trim();
-  const file = document.getElementById("supportImage").files[0];
-
-  if(!text && !file){
-    showSupportNotice("Введите сообщение или выберите фото.", true);
-    return;
-  }
-
-  try{
-    let imageUrl = "";
-    let imagePath = "";
-
-    if(file){
-      const safeName = file.name.replace(/[^a-zA-Z0-9._-]/g, "_");
-      imagePath = `support/${currentUser.uid}/${Date.now()}_${safeName}`;
-      const storageRef = ref(storage, imagePath);
-      await uploadBytes(storageRef, file);
-      imageUrl = await getDownloadURL(storageRef);
-    }
-
-    await addDoc(collection(db,"supportChats",currentUser.uid,"messages"), {
-      text,
-      imageUrl,
-      imagePath,
-      fromAdmin: false,
-      uid: currentUser.uid,
-      email: currentUser.email||"",
-      createdAt: serverTimestamp()
-    });
-
-    await setDoc(doc(db,"supportChats",currentUser.uid), {
-      uid: currentUser.uid,
-      email: currentUser.email||"",
-      lastMessage: text || "📷 Фото",
-      updatedAt: serverTimestamp(),
-      unreadForAdmin: true
-    }, { merge: true });
-
-    await createAdminNotification(
-      "💬 Новое сообщение поддержки",
-      `${currentUser.email||currentUser.uid} написал в поддержку.`,
-      "support"
-    );
-
-    document.getElementById("supportText").value = "";
-    document.getElementById("supportImage").value = "";
-    showSupportNotice("Сообщение отправлено.", false);
-  }catch(error){
-    console.error(error);
-    showSupportNotice("Ошибка: " + error.message, true);
-  }
-};
-
-async function loadAdminChats(){
-  if(!await isAdmin()) return;
-
-  const container = document.getElementById("adminChatsList");
-  container.innerHTML = "Загрузка...";
-
-  try{
-    const snapshot = await getDocs(collection(db,"supportChats"));
-    if(snapshot.empty){
-      container.innerHTML = '<div class="empty">Чатов пока нет.</div>';
-      return;
-    }
-
-    container.innerHTML = "";
-    snapshot.docs
-      .sort((a,b)=>getTime(b.data().updatedAt)-getTime(a.data().updatedAt))
-      .forEach(chatDoc=>{
-        const chat = chatDoc.data();
-        const uid = chat.uid || chatDoc.id;
-
-        const card = document.createElement("div");
-        card.className = "admin-card";
-
-        card.innerHTML = `
-          <div class="admin-card-top">
-            <div>
-              <strong>💬 ${escapeHtml(chat.email||"Пользователь")}</strong>
-              <small>UID: ${escapeHtml(uid)}</small>
-              <small>${escapeHtml(chat.lastMessage||"")}</small>
+    <!-- Фоновое королевское свечение -->
+    <div class="royal-aura aura-gold"></div>
+    <div class="royal-aura aura-rose"></div>
+
+    <!-- Полноэкранный Canvas для салютов и золотого боке -->
+    <canvas id="fireworksCanvas"></canvas>
+
+    <!-- Скрытый HTML5 аудиоплеер для песни «Барбарики — С днём рождения» (плюс с вокалом) -->
+    <audio id="bgMusic" loop playsinline preload="auto"></audio>
+
+    <!-- Экран обратного отсчёта до 07:00 29 ноября 2026 года -->
+    <section class="countdown-screen" id="countdownScreen">
+        <div class="countdown-subtitle">✨ 29 ноября 2026 • 07:00 ✨</div>
+        <h2 class="countdown-title">До праздника осталось</h2>
+        <div class="countdown-boxes" id="countdownBoxes" title="Двойной клик для предпросмотра праздника">
+            <div class="countdown-box">
+                <span class="countdown-num" id="cdDays">00</span>
+                <span class="countdown-label">дней</span>
             </div>
-          </div>
-          <div class="chat-box" id="admin-chat-${escapeHtml(uid)}">Загрузка сообщений...</div>
-          <div class="chat-input">
-            <textarea id="admin-message-${escapeHtml(uid)}" placeholder="Ответить пользователю..."></textarea>
-            <button class="btn green">Отправить</button>
-          </div>
-        `;
-
-        const textarea = card.querySelector("textarea");
-        const button = card.querySelector("button");
-
-        button.onclick = async()=>{
-          const text = textarea.value.trim();
-          if(!text) return;
-
-          try{
-            await addDoc(collection(db,"supportChats",uid,"messages"), {
-              text,
-              fromAdmin: true,
-              uid,
-              createdAt: serverTimestamp()
-            });
-
-            await setDoc(doc(db,"supportChats",uid), {
-              uid,
-              email: chat.email||"",
-              lastMessage: text,
-              updatedAt: serverTimestamp(),
-              unreadForAdmin: false
-            }, { merge: true });
-
-            await createNotification(uid, "💬 Ответ поддержки", text, "support");
-            textarea.value = "";
-            showToast("💬 Поддержка", "Ответ отправлен пользователю.");
-            await loadAdminChats();
-          }catch(error){
-            alert("Ошибка отправки: " + error.message);
-          }
-        };
-
-        container.appendChild(card);
-        loadAdminChatMessages(uid, card.querySelector(".chat-box"));
-      });
-  }catch(error){
-    container.innerHTML = `Ошибка: ${escapeHtml(error.message)}`;
-  }
-}
-
-async function loadAdminChatMessages(uid, container){
-  try{
-    const q = query(collection(db,"supportChats",uid,"messages"), orderBy("createdAt","asc"));
-    const snapshot = await getDocs(q);
-
-    container.innerHTML = "";
-    snapshot.forEach(messageDoc=>{
-      const msg = messageDoc.data();
-      const div = document.createElement("div");
-      div.className = "chat-message " + (msg.fromAdmin ? "admin-message" : "user-message");
-
-      div.innerHTML = `
-        <b>${msg.fromAdmin ? "👑 Вы" : "👤 Пользователь"}</b>
-        <div style="margin-top:5px">${escapeHtml(msg.text||"")}</div>
-        ${msg.imageUrl ? `<img src="\${escapeHtml(msg.imageUrl)}" style="max-width:100%; max-height:220px; margin-top:8px; border-radius:12px;">` : ""}
-      `;
-
-      container.appendChild(div);
-    });
-
-    container.scrollTop = container.scrollHeight;
-  }catch(error){
-    container.innerHTML = "Ошибка загрузки чата.";
-  }
-}
-
-window.adminFindUser = async function(){
-  if(!await isAdmin()) return;
-
-  const value = document.getElementById("adminUserSearch").value.trim();
-  const result = document.getElementById("adminUserResult");
-
-  if(!value){
-    result.innerHTML = '<div class="notice show">Введите UID или email.</div>';
-    return;
-  }
-
-  result.innerHTML = "Поиск...";
-
-  try{
-    let userSnap = null;
-    let uid = "";
-
-    const directSnap = await getDoc(doc(db,"users",value));
-    if(directSnap.exists()){
-      userSnap = directSnap;
-      uid = value;
-    }
-
-    if(!userSnap){
-      const q = query(collection(db,"users"), where("email","==",value), limit(1));
-      const resultSnap = await getDocs(q);
-      if(!resultSnap.empty){
-        userSnap = resultSnap.docs[0];
-        uid = userSnap.id;
-      }
-    }
-
-    if(!userSnap){
-      result.innerHTML = '<div class="notice show">Пользователь не найден.</div>';
-      return;
-    }
-
-    const data = userSnap.data();
-    result.innerHTML = `
-      <div class="admin-card">
-        <strong>👤 Пользователь</strong>
-        <small>UID: ${escapeHtml(uid)}</small>
-        <small>Email: ${escapeHtml(data.email||"")}</small>
-        <small>Имя: ${escapeHtml(data.username||"")}</small>
-        <small>Баланс: ${Number(data.balance||0).toLocaleString("ru-RU")} ₽</small>
-      </div>
-    `;
-  }catch(error){
-    result.innerHTML = `<div class="notice show">Ошибка: ${escapeHtml(error.message)}</div>`;
-  }
-};
-
-window.openAdmin = async function(){
-  if(!await isAdmin()){
-    alert("У вас нет прав администратора.");
-    return;
-  }
-
-  document.querySelectorAll(".section").forEach(s=>s.classList.remove("active"));
-  const adminSection = document.getElementById("adminSection");
-  adminSection.style.display = "block";
-  adminSection.classList.add("active");
-
-  document.querySelectorAll(".nav button").forEach(b=>b.classList.remove("active"));
-
-  await loadCustomProducts();
-  await loadAdminOrders();
-  await loadAdminDeposits();
-  await loadAdminChats();
-};
-
-window.showAdminPanel = async function(panelId, button){
-  document.querySelectorAll(".admin-panel").forEach(p=>p.classList.remove("active"));
-  document.getElementById(panelId).classList.add("active");
-
-  document.querySelectorAll(".admin-tab").forEach(b=>b.classList.remove("active"));
-  if(button) button.classList.add("active");
-
-  if(panelId==="adminOrdersPanel") await loadAdminOrders();
-  if(panelId==="adminDepositsPanel") await loadAdminDeposits();
-  if(panelId==="adminChatsPanel") await loadAdminChats();
-  if(panelId==="adminProductsPanel") await loadCustomProducts();
-};
-
-async function loadBalance(){
-  if(!currentUser){
-    document.getElementById("balance").textContent = "0 ₽";
-    return;
-  }
-
-  try{
-    const snap = await getDoc(doc(db,"users",currentUser.uid));
-    const balance = snap.exists() ? Number(snap.data().balance||0) : 0;
-    document.getElementById("balance").textContent = balance.toLocaleString("ru-RU") + " ₽";
-  }catch(error){
-    console.error("Ошибка загрузки баланса:", error);
-  }
-}
-
-
-/* ================= ЧАТ СДЕЛКИ ================= */
-
-window.openDealChat = async function(orderId){
-  if(!currentUser){ openAuth(); return; }
-  currentDealChatId = orderId;
-  document.getElementById("dealChatModal").classList.add("show");
-
-  const box = document.getElementById("dealChatInfo");
-  const q = query(collection(db,"chats",orderId,"messages"), orderBy("createdAt","asc"));
-
-  if(dealChatUnsubscribe) dealChatUnsubscribe();
-
-  dealChatUnsubscribe = onSnapshot(q, (snap)=>{
-    box.innerHTML = "";
-    if(snap.empty){
-      box.innerHTML = '<div class="empty">Сообщений пока нет.</div>';
-      return;
-    }
-
-    snap.forEach(d=>{
-      const m = d.data();
-      box.innerHTML += `
-        <div class="chat-message ${m.senderId===currentUser.uid ? 'user-message':'admin-message'}">
-          <b>${m.senderId===currentUser.uid ? 'Вы':'Продавец'}</b>
-          <div>${escapeHtml(m.text||"")}</div>
-          ${m.imageUrl ? `<img src="\${m.imageUrl}" style="max-width:100%; border-radius:10px">` : ""}
+            <div class="countdown-box">
+                <span class="countdown-num" id="cdHours">00</span>
+                <span class="countdown-label">часов</span>
+            </div>
+            <div class="countdown-box">
+                <span class="countdown-num" id="cdMinutes">00</span>
+                <span class="countdown-label">минут</span>
+            </div>
+            <div class="countdown-box">
+                <span class="countdown-num" id="cdSeconds">00</span>
+                <span class="countdown-label">секунд</span>
+            </div>
         </div>
-      `;
-    });
-    box.scrollTop = box.scrollHeight;
-  });
-};
+    </section>
 
-window.sendDealMessage = async function(e){
-  e.preventDefault();
-  if(!currentDealChatId || !currentUser) return;
+    <!-- Основная телевизионная сцена 16:9 -->
+    <main class="tv-layout locked" id="tvLayout">
 
-  const text = document.getElementById("dealChatText").value.trim();
-  const file = document.getElementById("dealChatImage").files[0];
-  let imageUrl = "";
+        <!-- Верхняя панель -->
+        <header class="top-header">
+            <div class="date-glow-badge">✨ 29 НОЯБРЯ ✨</div>
+            <div class="clock-group">
+                <span class="live-date-sub" id="liveDateText">29 ноября</span>
+                <span class="live-clock" id="liveClock">00:00:00</span>
+            </div>
+        </header>
 
-  if(file){
-    const r = ref(storage, `dealChats/${currentDealChatId}/${Date.now()}_${file.name}`);
-    await uploadBytes(r, file);
-    imageUrl = await getDownloadURL(r);
-  }
+        <!-- Центральная сцена -->
+        <section class="main-stage">
 
-  if(!text && !imageUrl) return;
+            <!-- Левая колонка: поздравление -->
+            <div class="greeting-block">
+                <div class="hero-kicker">💐 С ПРАЗДНИКОМ!</div>
+                <h1 class="hero-main-heading">С Днём Рождения,<br>Мама!</h1>
+                <div class="gold-line"></div>
+                <p class="hero-subtext">
+                    Пусть каждый твой день будет наполнен <strong>светом, радостью и теплом</strong>.
+                    Крепкого здоровья, душевного спокойствия, счастливых улыбок и исполнения самых заветных желаний!
+                </p>
+            </div>
 
-  await addDoc(collection(db,"chats",currentDealChatId,"messages"), {
-    text,
-    imageUrl,
-    senderId: currentUser.uid,
-    createdAt: serverTimestamp()
-  });
+            <!-- Правая колонка: портретное слайд-шоу из 7 реальных фотографий -->
+            <div class="cinema-stage-wrapper">
+                <div class="cinema-card" id="cinemaCard">
+                    <div class="cinema-caption-bar">
+                        <div class="cinema-caption-text" id="cinemaCaption">Самая нежная и прекрасная Мама ❤️</div>
+                        <div class="cinema-dots" id="cinemaDots"></div>
+                    </div>
+                </div>
+            </div>
 
-  await setDoc(doc(db,"chats",currentDealChatId), {
-    orderId: currentDealChatId,
-    updatedAt: serverTimestamp()
-  }, { merge: true });
+        </section>
+    </main>
 
-  document.getElementById("dealChatText").value = "";
-  document.getElementById("dealChatImage").value = "";
-};
+    <script>
+        /**
+         * 1. ЖИВЫЕ ЦИФРОВЫЕ ЧАСЫ (ЧЧ:ММ:СС + ДАТА)
+         */
+        const monthsRu = [
+            'января', 'февраля', 'марта', 'апреля', 'мая', 'июня',
+            'июля', 'августа', 'сентября', 'октября', 'ноября', 'декабря'
+        ];
 
+        function updateLiveClock() {
+            const now = new Date();
+            const hh = String(now.getHours()).padStart(2, '0');
+            const mm = String(now.getMinutes()).padStart(2, '0');
+            const ss = String(now.getSeconds()).padStart(2, '0');
+            document.getElementById('liveClock').textContent = `${hh}:${mm}:${ss}`;
+            document.getElementById('liveDateText').textContent = `${now.getDate()} ${monthsRu[now.getMonth()]} ${now.getFullYear()}`;
+        }
+        updateLiveClock();
+        setInterval(updateLiveClock, 1000);
 
-/* ================= ВЫСТАВИТЬ ТОВАР (ПРОДАВЕЦ) ================= */
+        /**
+         * 2. АВТОСКРЫТИЕ КУРСОРА НА ТЕЛЕВИЗОРЕ ЧЕРЕЗ 2 СЕКУНДЫ БЕЗДЕЙСТВИЯ
+         */
+        let cursorHideTimer = null;
 
-window.openSellerModal = function(){
-  if(!currentUser){
-    openAuth();
-    return;
-  }
-  document.getElementById("sellerModal").classList.add("show");
-};
+        function hideCursorOnIdle() {
+            document.body.classList.remove('tv-idle');
+            clearTimeout(cursorHideTimer);
+            cursorHideTimer = setTimeout(() => {
+                document.body.classList.add('tv-idle');
+            }, 2000);
+        }
 
-window.publishSellerProduct = async function(){
-  if(!currentUser){
-    openAuth();
-    return;
-  }
+        ['mousemove', 'mousedown', 'touchstart', 'keydown'].forEach(evt => {
+            window.addEventListener(evt, hideCursorOnIdle, { passive: true });
+        });
+        hideCursorOnIdle();
 
-  const title = document.getElementById("sellerProductTitle").value.trim();
-  const category = document.getElementById("sellerProductCategory").value;
-  const description = document.getElementById("sellerProductDesc").value.trim();
-  const price = Number(document.getElementById("sellerProductPrice").value);
-  const file = document.getElementById("sellerProductImage").files[0];
+        /**
+         * 3. СЛАЙД-ШОУ ИЗ 7 РЕАЛЬНЫХ ФОТОГРАФИЙ ПОЛЬЗОВАТЕЛЯ
+         */
+        const userPhotoUrls = [
+            'https://i.oneme.ru/i?r=B09HQN0Qr3SEKX3_pN1n4RHYKqg9IS_Nqqwz3NBmBc_f76aqA3neCd-KhVxifRGflhsO18qKN9J1n2h-XLBRNzC9RQVpRlMWxvJk1syF2BU&expires=1795955878091&fn=w_320',
+            'https://i.oneme.ru/i?r=B09HQN0Qr3SEKX3_pN1QQE24uICiODfxB_myLIJXjlcs5zO_QygqGMZp7BaoIoGvkgotCAuvAII6VgsYjjQ_Y_8ICVzcsRsIKCpDEXlWYaQ&expires=1795953990956&fn=w_320',
+            'https://i.oneme.ru/i?r=B09HQN0Qr3SEKX3_pN2prRaOe5gBE8Lhb8FWMiqrY6s_ABaIH6aI3petTYLbCQaW--jQxZWUMBNpY8mEFQqdwVxmS7l3pN_DX1XmHgOq6z0&expires=1795951343401&fn=w_320',
+            'https://i.oneme.ru/i?r=B09HQN0Qr3SEKX3_pN1FabjL4VsDKPYok5qcJBFDpQJ9_rbXxyxFoMEaxPgXez4UF1CYo9Etw5j-C8X5_GBXK9zyZImQwKB7ZyOsq568Cfc&expires=1795949341638&fn=w_320',
+            'https://i.oneme.ru/i?r=B09HQN0Qr3SEKX3_pN0wZNS4CTadKf0fc8n8tovPftpHrWtZZ8UGRZ7yjfYB-FoVaRiZS8d7sAsJXHYFFosn0Smvkg1MORzSw1UNrmYeiak&expires=1795948900142&fn=w_320',
+            'https://i.oneme.ru/i?r=B09HQN0Qr3SEKX3_pN03b4DJ-Uyy64yHSN7gB71bVaIBZK7pGEdiSGPel38bFHtVT53-8XC4sLAX7hcfM7HozS3QjNwAP68nHLty0-gaHFg&expires=1795962325894&fn=w_320',
+            'https://i.oneme.ru/i?r=B09HQN0Qr3SEKX3_pN3UUCUvh_i7OEcVsfX0Wlm1iHNvH-TI1IrQJALW2Uf4F_frrYX-2kROiYRC034O9qHG22SFcz-WaWYEensuuT7b_d0&expires=1795964347838&fn=w_320'
+        ];
 
-  const notice = document.getElementById("sellerProductNotice");
-  const btn = document.getElementById("sellerSubmitBtn");
+        const slideCaptions = [
+            'Самая нежная и прекрасная Мама ❤️',
+            'Твоя улыбка освещает всё вокруг ✨',
+            'Пусть каждый день дарит счастье 🌸',
+            'Здоровья, тепла и исполнения мечты 💐',
+            'С Днём Рождения, любимая Мамочка! 🎉',
+            'Пусть в душе всегда цветёт весна 🌟',
+            'Мы тебя очень сильно любим! 💖'
+        ];
 
-  if(!title || !Number.isFinite(price) || price <= 0){
-    notice.className = "notice show";
-    notice.style.color = "#ff8090";
-    notice.textContent = "Укажите название и корректную цену товара.";
-    return;
-  }
+        const cinemaCard = document.getElementById('cinemaCard');
+        const cinemaDots = document.getElementById('cinemaDots');
+        const cinemaCaption = document.getElementById('cinemaCaption');
+        const captionBar = cinemaCard.querySelector('.cinema-caption-bar');
 
-  btn.disabled = true;
-  btn.textContent = "⏳ Отправка...";
+        const slideElements = [];
+        const dotElements = [];
+        let activeSlideIdx = 0;
 
-  try{
-    let imageUrl = "";
-    let imagePath = "";
+        userPhotoUrls.forEach((photoUrl, idx) => {
+            const slide = document.createElement('div');
+            slide.className = 'cinema-slide' + (idx === 0 ? ' active' : '');
 
-    if(file){
-      const safeName = file.name.replace(/[^a-zA-Z0-9._-]/g, "_");
-      imagePath = `sellers/${currentUser.uid}/${Date.now()}_${safeName}`;
-      const storageRef = ref(storage, imagePath);
-      await uploadBytes(storageRef, file);
-      imageUrl = await getDownloadURL(storageRef);
-    }
+            const ambientImg = document.createElement('img');
+            ambientImg.className = 'slide-ambient-bg';
+            ambientImg.src = photoUrl;
+            ambientImg.alt = '';
+            ambientImg.referrerPolicy = 'no-referrer';
 
-    await addDoc(collection(db, "productRequests"), {
-      title,
-      category,
-      description,
-      price,
-      image: imageUrl,
-      imagePath,
-      sellerId: currentUser.uid,
-      sellerEmail: currentUser.email || "",
-      status: "pending",
-      createdAt: serverTimestamp()
-    });
+            const mainImg = document.createElement('img');
+            mainImg.className = 'slide-main-photo';
+            mainImg.src = photoUrl;
+            mainImg.alt = `Фото ${idx + 1}`;
+            mainImg.referrerPolicy = 'no-referrer';
 
-    await createAdminNotification(
-      "📦 Новый товар на модерацию",
-      `${currentUser.email||currentUser.uid} выставил «${title}» за ${price} ₽.`,
-      "product_request"
-    );
+            slide.appendChild(ambientImg);
+            slide.appendChild(mainImg);
+            cinemaCard.insertBefore(slide, captionBar);
+            slideElements.push(slide);
 
-    document.getElementById("sellerProductTitle").value = "";
-    document.getElementById("sellerProductDesc").value = "";
-    document.getElementById("sellerProductPrice").value = "";
-    document.getElementById("sellerProductImage").value = "";
+            const dot = document.createElement('span');
+            dot.className = 'cinema-dot' + (idx === 0 ? ' active' : '');
+            cinemaDots.appendChild(dot);
+            dotElements.push(dot);
+        });
 
-    notice.className = "notice show";
-    notice.style.color = "#6dffbd";
-    notice.textContent = "✅ Товар отправлен на проверку администратору.";
+        let celebrationStarted = false;
+        let slideIntervalId = null;
+        let fireworksIntervalId = null;
 
-    showToast("📦 Товар", "Товар успешно отправлен на модерацию.");
+        function startSlideshow() {
+            if (slideIntervalId) return;
+            slideIntervalId = setInterval(() => {
+                slideElements[activeSlideIdx].classList.remove('active');
+                dotElements[activeSlideIdx].classList.remove('active');
 
-    setTimeout(()=>{
-      closeModal("sellerModal");
-      notice.className = "notice";
-    }, 2000);
-  }catch(err){
-    console.error(err);
-    notice.className = "notice show";
-    notice.style.color = "#ff8090";
-    notice.textContent = "Ошибка: " + err.message;
-  }finally{
-    btn.disabled = false;
-    btn.textContent = "📤 Опубликовать";
-  }
-};
+                activeSlideIdx = (activeSlideIdx + 1) % slideElements.length;
 
+                slideElements[activeSlideIdx].classList.add('active');
+                dotElements[activeSlideIdx].classList.add('active');
+                cinemaCaption.textContent = slideCaptions[activeSlideIdx % slideCaptions.length];
+            }, 4500);
+        }
 
-/* ================= AUTH ================= */
+        /**
+         * 4. СКРЫТОЕ АВТОВОСПРОИЗВЕДЕНИЕ ПЕСНИ «БАРБАРИКИ — С ДНЁМ РОЖДЕНИЯ» (ПЛЮС С ВОКАЛОМ)
+         * Запускается строго при наступлении 00:00 29 ноября 2026 года
+         */
+        const bgMusic = document.getElementById('bgMusic');
+        let triedItunesSearch = false;
+        let audioUnlocked = false;
+        let isPlayStarting = false;
+        let activeTrackUrl = '';
 
-window.openAuth = function(){
-  document.getElementById("authModal").classList.add("show");
-};
+        bgMusic.volume = 1.0;
 
-window.registerUser = async function(){
-  const email = document.getElementById("loginEmail").value.trim();
-  const password = document.getElementById("loginPassword").value;
+        function stopAnyOtherAudio() {
+            document.querySelectorAll('audio, video').forEach(el => {
+                if (el !== bgMusic) {
+                    el.pause();
+                    el.src = '';
+                    el.remove();
+                }
+            });
+        }
 
-  if(!email || !password){
-    showAuthNotice("Введите email и пароль.", true);
-    return;
-  }
+        function removeUnlockListeners() {
+            ['click', 'keydown', 'touchstart', 'pointerdown'].forEach(evt => {
+                window.removeEventListener(evt, unlockAudioOnInteraction);
+            });
+        }
 
-  try{
-    const result = await createUserWithEmailAndPassword(auth, email, password);
-    await setDoc(doc(db,"users",result.user.uid), {
-      email,
-      username: "",
-      balance: 0,
-      admin: false,
-      createdAt: serverTimestamp(),
-      updatedAt: serverTimestamp()
-    });
+        // Синхронизация между обычным и полноэкранным предпросмотром, чтобы не играли две копии одновременно
+        const instanceId = `${Date.now()}_${Math.random()}`;
+        const audioSyncChannel = typeof BroadcastChannel !== 'undefined' ? new BroadcastChannel('mom_bday_audio_sync') : null;
 
-    showAuthNotice("Аккаунт создан!", false);
-    showToast("👤 Аккаунт", "Аккаунт успешно создан.");
-  }catch(error){
-    showAuthNotice(error.message, true);
-  }
-};
+        function muteDuplicateInstance() {
+            audioUnlocked = false;
+            isPlayStarting = false;
+            bgMusic.pause();
+        }
 
-window.loginUser = async function(event){
-  event.preventDefault();
-  const email = document.getElementById("loginEmail").value.trim();
-  const password = document.getElementById("loginPassword").value;
+        if (audioSyncChannel) {
+            audioSyncChannel.onmessage = (event) => {
+                if (event.data && event.data.type === 'CLAIM_AUDIO' && event.data.id !== instanceId) {
+                    muteDuplicateInstance();
+                }
+            };
+        }
 
-  try{
-    await signInWithEmailAndPassword(auth, email, password);
-    closeModal("authModal");
-  }catch(error){
-    showAuthNotice(error.message, true);
-  }
-};
+        window.addEventListener('storage', (event) => {
+            if (event.key === 'mom_bday_active_audio' && event.newValue && event.newValue !== instanceId) {
+                muteDuplicateInstance();
+            }
+        });
 
+        document.addEventListener('visibilitychange', () => {
+            if (document.hidden && !bgMusic.paused) {
+                muteDuplicateInstance();
+            }
+        });
 
-/* ================= AUTH STATE ================= */
+        function claimExclusiveAudio() {
+            if (audioSyncChannel) {
+                audioSyncChannel.postMessage({ type: 'CLAIM_AUDIO', id: instanceId });
+            }
+            try {
+                localStorage.setItem('mom_bday_active_audio', instanceId);
+            } catch (e) {}
+        }
 
-onAuthStateChanged(auth, async user=>{
-  currentUser = user;
+        function tryPlayBgMusic() {
+            if (!celebrationStarted || audioUnlocked || !bgMusic.src || !bgMusic.paused || isPlayStarting) return;
+            if (document.hidden) return;
+            claimExclusiveAudio();
+            stopAnyOtherAudio();
+            isPlayStarting = true;
+            const playPromise = bgMusic.play();
+            if (playPromise !== undefined) {
+                playPromise.then(() => {
+                    audioUnlocked = true;
+                    isPlayStarting = false;
+                    removeUnlockListeners();
+                }).catch(() => {
+                    isPlayStarting = false;
+                });
+            } else {
+                isPlayStarting = false;
+            }
+        }
 
-  const authButton = document.getElementById("authButton");
-  const adminButton = document.getElementById("adminButton");
-  const adminSection = document.getElementById("adminSection");
-  const robux = document.getElementById("robux");
+        function setSingleTrack(url) {
+            if (!url || activeTrackUrl === url) return;
+            stopAnyOtherAudio();
+            bgMusic.pause();
+            bgMusic.currentTime = 0;
+            audioUnlocked = false;
+            isPlayStarting = false;
+            activeTrackUrl = url;
+            bgMusic.src = url;
+            bgMusic.load();
+            if (celebrationStarted) {
+                tryPlayBgMusic();
+            }
+        }
 
-  if(user){
-    authButton.textContent = "Выйти";
-    authButton.onclick = async()=>{ await signOut(auth); };
-    await loadBalance();
+        async function loadBarbarikiVocalTrack() {
+            if (triedItunesSearch) return;
+            triedItunesSearch = true;
 
-    const admin = await isAdmin();
-    if(admin){
-      adminButton.classList.remove("hidden");
-    }else{
-      adminButton.classList.add("hidden");
-      adminSection.classList.remove("active");
-      adminSection.style.display = "none";
-      robux.classList.add("active");
-    }
+            const searchQueries = [
+                'Барбарики С днем рождения',
+                'Барбарики С днём рождения',
+                'Barbariki С днем рождения'
+            ];
 
-    startNotifications();
-  }else{
-    authButton.textContent = "Войти";
-    authButton.onclick = openAuth;
-    adminButton.classList.add("hidden");
-    adminSection.classList.remove("active");
-    adminSection.style.display = "none";
-    robux.classList.add("active");
-    document.getElementById("balance").textContent = "0 ₽";
+            for (const q of searchQueries) {
+                try {
+                    const url = `https://itunes.apple.com/search?term=${encodeURIComponent(q)}&media=music&entity=song&limit=10`;
+                    const response = await fetch(url);
+                    if (!response.ok) continue;
+                    const data = await response.json();
 
-    if(notificationUnsubscribe){
-      notificationUnsubscribe();
-      notificationUnsubscribe = null;
-    }
-  }
-});
+                    if (data && Array.isArray(data.results) && data.results.length > 0) {
+                        // Фильтруем минусовки и караоке, оставляя оригинальный плюс с вокалом
+                        const vocalResults = data.results.filter(item => {
+                            if (!item.previewUrl) return false;
+                            const title = (item.trackName || '').toLowerCase();
+                            const artist = (item.artistName || '').toLowerCase();
+                            const isMinus = title.includes('минус') || title.includes('караоке') || title.includes('instrumental') || title.includes('karaoke');
+                            return !isMinus && (artist.includes('барбарики') || artist.includes('barbariki') || title.includes('рождения'));
+                        });
 
+                        const exactMatch = vocalResults.find(item => {
+                            const title = (item.trackName || '').toLowerCase();
+                            const artist = (item.artistName || '').toLowerCase();
+                            return (artist.includes('барбарики') || artist.includes('barbariki')) && title.includes('рождения');
+                        }) || vocalResults[0];
 
-/* ================= MODAL & NOTICES ================= */
+                        if (exactMatch && exactMatch.previewUrl) {
+                            setSingleTrack(exactMatch.previewUrl);
+                            return;
+                        }
+                    }
+                } catch (err) {
+                    // Пробуем следующий вариант запроса
+                }
+            }
+        }
 
-window.closeModal = function(id){
-  document.getElementById(id).classList.remove("show");
-};
+        // Предзагружаем трек заранее, чтобы в 00:00 он стартовал без задержки
+        setSingleTrack('barbariki.mp3');
 
-document.querySelectorAll(".modal").forEach(modal=>{
-  modal.addEventListener("click", e=>{
-    if(e.target === modal){
-      modal.classList.remove("show");
-    }
-  });
-});
+        bgMusic.addEventListener('loadeddata', () => {
+            if (celebrationStarted && bgMusic.paused) {
+                tryPlayBgMusic();
+            }
+        });
 
-function showNotice(id, text, error){
-  const el = document.getElementById(id);
-  el.textContent = text;
-  el.classList.add("show");
-  el.style.color = error ? "#ff8090" : "#6dffbd";
-}
+        bgMusic.addEventListener('error', () => {
+            if (!triedItunesSearch) {
+                loadBarbarikiVocalTrack();
+            }
+        });
 
-function showAdminNotice(t,e){ showNotice("adminNotice",t,e); }
-function showAuthNotice(t,e){ showNotice("authNotice",t,e); }
-function showBuyNotice(t,e){ showNotice("buyNotice",t,e); }
-function showDepositNotice(t,e){ showNotice("depositNotice",t,e); }
-function showSupportNotice(t,e){ showNotice("supportNotice",t,e); }
+        function unlockAudioOnInteraction() {
+            if (celebrationStarted && !audioUnlocked && bgMusic.paused && !isPlayStarting) {
+                tryPlayBgMusic();
+            }
+        }
 
+        ['click', 'keydown', 'touchstart', 'pointerdown'].forEach(evt => {
+            window.addEventListener(evt, unlockAudioOnInteraction, { passive: true });
+        });
 
-/* ================= ВСПОМОГАТЕЛЬНЫЕ ================= */
+        /**
+         * 5. ПРАЗДНИЧНЫЕ САЛЮТЫ И ЗОЛОТОЕ БОКЕ НА CANVAS
+         */
+        const canvas = document.getElementById('fireworksCanvas');
+        const ctx = canvas.getContext('2d');
+        let cw = canvas.width = window.innerWidth;
+        let ch = canvas.height = window.innerHeight;
 
-function getTime(timestamp){
-  if(!timestamp) return 0;
-  if(typeof timestamp.toMillis==="function") return timestamp.toMillis();
-  if(timestamp.seconds) return timestamp.seconds*1000;
-  return 0;
-}
+        window.addEventListener('resize', () => {
+            cw = canvas.width = window.innerWidth;
+            ch = canvas.height = window.innerHeight;
+        });
 
-function escapeHtml(value){
-  return String(value??"")
-    .replaceAll("&", "&amp;")
-    .replaceAll("<", "&lt;")
-    .replaceAll(">", "&gt;")
-    .replaceAll('"', "&quot;")
-    .replaceAll("'", "&#039;");
-}
+        const fireworkRockets = [];
+        const fireworkParticles = [];
+        const goldBokeh = [];
 
+        const fireworkColors = [
+            '#fde68a', '#fbbf24', '#f59e0b',
+            '#f472b6', '#ec4899', '#fb7185',
+            '#c084fc', '#a855f7', '#fef3c7'
+        ];
 
-/* ================= START ================= */
+        for (let i = 0; i < 75; i++) {
+            goldBokeh.push({
+                x: Math.random() * cw,
+                y: Math.random() * ch,
+                r: Math.random() * 4.5 + 1.2,
+                vx: (Math.random() - 0.5) * 0.35,
+                vy: -(Math.random() * 0.55 + 0.15),
+                alpha: Math.random() * 0.55 + 0.15,
+                phase: Math.random() * Math.PI * 2,
+                speed: Math.random() * 0.02 + 0.008
+            });
+        }
 
-renderAllProducts();
-loadCustomProducts();
+        class FireworkRocket {
+            constructor() {
+                this.x = cw * (0.08 + Math.random() * 0.84);
+                this.y = ch + 10;
+                this.targetX = this.x + (Math.random() - 0.5) * (cw * 0.22);
+                this.targetY = ch * (0.1 + Math.random() * 0.42);
+                const angle = Math.atan2(this.targetY - this.y, this.targetX - this.x);
+                const speed = 8.5 + Math.random() * 3.5;
+                this.vx = Math.cos(angle) * speed;
+                this.vy = Math.sin(angle) * speed;
+                this.color = fireworkColors[Math.floor(Math.random() * fireworkColors.length)];
+                this.trail = [];
+            }
 
-</script>
+            update(idx) {
+                this.trail.push({ x: this.x, y: this.y });
+                if (this.trail.length > 8) this.trail.shift();
+
+                this.x += this.vx;
+                this.y += this.vy;
+                this.vy += 0.04;
+
+                if (this.y <= this.targetY || this.vy >= -1.1) {
+                    this.explode();
+                    fireworkRockets.splice(idx, 1);
+                }
+            }
+
+            explode() {
+                const count = 85 + Math.floor(Math.random() * 40);
+                const altColor = fireworkColors[Math.floor(Math.random() * fireworkColors.length)];
+                for (let i = 0; i < count; i++) {
+                    const angle = (Math.PI * 2 * i) / count + (Math.random() - 0.5) * 0.15;
+                    const speed = 1.6 + Math.random() * 6.5;
+                    const c = Math.random() > 0.32 ? this.color : altColor;
+                    fireworkParticles.push(new FireworkSpark(this.x, this.y, Math.cos(angle) * speed, Math.sin(angle) * speed, c));
+                }
+            }
+
+            draw() {
+                ctx.save();
+                ctx.beginPath();
+                if (this.trail.length > 0) {
+                    ctx.moveTo(this.trail[0].x, this.trail[0].y);
+                    ctx.lineTo(this.x, this.y);
+                }
+                ctx.strokeStyle = this.color;
+                ctx.lineWidth = 2.5;
+                ctx.shadowBlur = 12;
+                ctx.shadowColor = this.color;
+                ctx.stroke();
+                ctx.restore();
+            }
+        }
+
+        class FireworkSpark {
+            constructor(x, y, vx, vy, color) {
+                this.x = x;
+                this.y = y;
+                this.vx = vx;
+                this.vy = vy;
+                this.color = color;
+                this.alpha = 1;
+                this.decay = 0.011 + Math.random() * 0.011;
+                this.size = 1.8 + Math.random() * 2;
+            }
+
+            update(idx) {
+                this.vx *= 0.965;
+                this.vy *= 0.965;
+                this.vy += 0.055;
+                this.x += this.vx;
+                this.y += this.vy;
+                this.alpha -= this.decay;
+
+                if (this.alpha <= 0) {
+                    fireworkParticles.splice(idx, 1);
+                }
+            }
+
+            draw() {
+                ctx.save();
+                ctx.globalAlpha = Math.max(0, this.alpha);
+                ctx.beginPath();
+                ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2);
+                ctx.fillStyle = this.color;
+                ctx.shadowBlur = 10;
+                ctx.shadowColor = this.color;
+                ctx.fill();
+                ctx.restore();
+            }
+        }
+
+        function renderCanvasLoop() {
+            ctx.clearRect(0, 0, cw, ch);
+
+            for (const b of goldBokeh) {
+                b.x += b.vx;
+                b.y += b.vy;
+                b.phase += b.speed;
+
+                if (b.y < -15) {
+                    b.y = ch + 15;
+                    b.x = Math.random() * cw;
+                }
+                if (b.x < -15) b.x = cw + 15;
+                if (b.x > cw + 15) b.x = -15;
+
+                const a = b.alpha * (0.65 + 0.35 * Math.sin(b.phase));
+                ctx.save();
+                ctx.globalAlpha = a;
+                const grad = ctx.createRadialGradient(b.x, b.y, 0, b.x, b.y, b.r * 2.5);
+                grad.addColorStop(0, '#fffbeb');
+                grad.addColorStop(0.45, '#fbbf24');
+                grad.addColorStop(1, 'rgba(251, 191, 36, 0)');
+                ctx.fillStyle = grad;
+                ctx.beginPath();
+                ctx.arc(b.x, b.y, b.r * 2.5, 0, Math.PI * 2);
+                ctx.fill();
+                ctx.restore();
+            }
+
+            for (let i = fireworkRockets.length - 1; i >= 0; i--) {
+                fireworkRockets[i].update(i);
+                if (fireworkRockets[i]) fireworkRockets[i].draw();
+            }
+
+            for (let i = fireworkParticles.length - 1; i >= 0; i--) {
+                fireworkParticles[i].update(i);
+                if (fireworkParticles[i]) fireworkParticles[i].draw();
+            }
+
+            requestAnimationFrame(renderCanvasLoop);
+        }
+
+        function startFireworks() {
+            if (fireworksIntervalId) return;
+            fireworksIntervalId = setInterval(() => {
+                fireworkRockets.push(new FireworkRocket());
+                if (Math.random() > 0.48) {
+                    setTimeout(() => fireworkRockets.push(new FireworkRocket()), 240);
+                }
+            }, 1150);
+
+            fireworkRockets.push(new FireworkRocket());
+            setTimeout(() => fireworkRockets.push(new FireworkRocket()), 250);
+            setTimeout(() => fireworkRockets.push(new FireworkRocket()), 500);
+        }
+
+        renderCanvasLoop();
+
+        /**
+         * 6. ОБРАТНЫЙ ОТСЧЁТ ДО 07:00:00 29 НОЯБРЯ 2026 ГОДА
+         */
+        const targetCelebrationTime = new Date(2026, 10, 29, 7, 0, 0, 0).getTime();
+        const countdownScreen = document.getElementById('countdownScreen');
+        const tvLayout = document.getElementById('tvLayout');
+        const cdDaysEl = document.getElementById('cdDays');
+        const cdHoursEl = document.getElementById('cdHours');
+        const cdMinutesEl = document.getElementById('cdMinutes');
+        const cdSecondsEl = document.getElementById('cdSeconds');
+
+        function triggerCelebration() {
+            if (celebrationStarted) return;
+            celebrationStarted = true;
+            countdownScreen.classList.add('hidden');
+            tvLayout.classList.remove('locked');
+            startSlideshow();
+            startFireworks();
+            tryPlayBgMusic();
+        }
+
+        function updateCountdown() {
+            if (celebrationStarted) return;
+            const now = Date.now();
+            const diff = targetCelebrationTime - now;
+
+            if (diff <= 0) {
+                triggerCelebration();
+                return;
+            }
+
+            const totalSeconds = Math.floor(diff / 1000);
+            const days = Math.floor(totalSeconds / 86400);
+            const hours = Math.floor((totalSeconds % 86400) / 3600);
+            const minutes = Math.floor((totalSeconds % 3600) / 60);
+            const seconds = totalSeconds % 60;
+
+            cdDaysEl.textContent = String(days).padStart(2, '0');
+            cdHoursEl.textContent = String(hours).padStart(2, '0');
+            cdMinutesEl.textContent = String(minutes).padStart(2, '0');
+            cdSecondsEl.textContent = String(seconds).padStart(2, '0');
+        }
+
+        // Двойной клик по таймеру позволяет мгновенно проверить сам праздник в предпросмотре
+        document.getElementById('countdownBoxes').addEventListener('dblclick', () => {
+            triggerCelebration();
+        });
+
+        updateCountdown();
+        setInterval(updateCountdown, 250);
+    </script>
 </body>
 </html>
