@@ -24,7 +24,7 @@
       --msg-out: #234578;
       --msg-in: #1e2128;
       --border: #252830;
-      --danger: #ff4d4f;
+      --danger: #d94848;
       --success: #34d399;
       --safe-top: env(safe-area-inset-top, 14px);
       --safe-bottom: env(safe-area-inset-bottom, 0px);
@@ -210,7 +210,7 @@
     }
     .avatar-preview img { width: 100%; height: 100%; object-fit: cover; }
 
-    button:not(.nav-item):not(.folder-tab):not(.subtab-btn):not(.menu-row):not(.btn-ghost):not(#attachBtn):not(.vp-play-btn):not(.vp-tr-btn):not(.react-pill-btn),
+    button:not(.nav-item):not(.folder-tab):not(.subtab-btn):not(.menu-row):not(.btn-ghost):not(#attachBtn):not(.vp-play-btn):not(.vp-tr-btn):not(.react-pill-btn):not(.call-top-btn):not(.call-dock-circle):not(.call-dock-mini),
     .btn,
     .btn-small,
     .btn-secondary,
@@ -219,8 +219,6 @@
     .action-btn,
     .send-btn,
     .peer-tile-btn,
-    .call-circle-btn,
-    .call-pill-btn,
     .menu-action-btn,
     .vp-del-btn {
       background: #ffffff;
@@ -243,8 +241,8 @@
       flex-shrink: 0;
     }
     .paperclip-white {
-      width: 22px;
-      height: 22px;
+      width: 24px;
+      height: 24px;
       display: block;
       stroke: var(--text);
       fill: none;
@@ -311,7 +309,7 @@
       background: rgba(255, 255, 255, 0.88);
     }
     .header-title { font-size: 24px; font-weight: 700; letter-spacing: -0.35px; }
-    .header-title-sm { font-size: 17px; font-weight: 700; }
+    .header-title-sm { font-size: 18px; font-weight: 700; }
 
     .plus-circle-btn {
       width: 36px;
@@ -327,8 +325,8 @@
     }
 
     .icon-btn {
-      width: 36px;
-      height: 36px;
+      width: 38px;
+      height: 38px;
       border-radius: 50%;
       font-size: 16px;
       font-weight: 700;
@@ -503,22 +501,23 @@
       background-size: 200px 200px, cover;
     }
 
+    /* УВЕЛИЧЕННЫЕ СООБЩЕНИЯ */
     .messages-area {
       flex: 1;
       overflow-y: auto;
       -webkit-overflow-scrolling: touch;
       overscroll-behavior: contain;
-      padding: 12px;
+      padding: 16px 14px;
       display: flex;
       flex-direction: column;
-      gap: 10px;
+      gap: 14px;
     }
     .msg {
-      max-width: 82%;
-      padding: 9px 13px;
-      border-radius: 18px;
-      font-size: 15px;
-      line-height: 1.4;
+      max-width: 90%;
+      padding: 14px 18px;
+      border-radius: 22px;
+      font-size: 19px;
+      line-height: 1.5;
       word-wrap: break-word;
       cursor: pointer;
       animation: msgPopIn 0.24s cubic-bezier(0.22, 1, 0.36, 1) both;
@@ -532,33 +531,34 @@
       0% { opacity: 0; transform: translateY(12px) scale(0.92); }
       100% { opacity: 1; transform: translateY(0) scale(1); }
     }
-    .msg.out { align-self: flex-end; background: var(--msg-out); border-bottom-right-radius: 5px; transform-origin: right bottom; }
-    .msg.in { align-self: flex-start; background: var(--msg-in); border-bottom-left-radius: 5px; transform-origin: left bottom; }
-    .msg-forwarded { font-size: 12px; color: #93c5fd; margin-bottom: 4px; font-weight: 600; }
+    .msg.out { align-self: flex-end; background: var(--msg-out); border-bottom-right-radius: 6px; transform-origin: right bottom; }
+    .msg.in { align-self: flex-start; background: var(--msg-in); border-bottom-left-radius: 6px; transform-origin: left bottom; }
+    .msg-forwarded { font-size: 14px; color: #93c5fd; margin-bottom: 6px; font-weight: 600; }
     .msg-reply-quote {
-      border-left: 3px solid var(--accent);
-      padding-left: 8px;
-      margin-bottom: 5px;
-      font-size: 12px;
-      opacity: 0.85;
+      border-left: 3.5px solid var(--accent);
+      padding-left: 11px;
+      margin-bottom: 8px;
+      font-size: 15px;
+      opacity: 0.9;
     }
-    .msg img { max-width: 100%; max-height: 260px; border-radius: 12px; display: block; margin-bottom: 4px; }
+    .msg img { max-width: 100%; max-height: 360px; border-radius: 16px; display: block; margin-bottom: 8px; }
     .msg-file-box {
       display: flex;
       align-items: center;
-      gap: 10px;
-      background: rgba(0, 0, 0, 0.16);
-      padding: 8px 10px;
-      border-radius: 12px;
-      margin-bottom: 4px;
+      gap: 12px;
+      background: rgba(0, 0, 0, 0.18);
+      padding: 12px 14px;
+      border-radius: 16px;
+      margin-bottom: 6px;
       color: var(--text);
       text-decoration: none;
+      font-size: 17px;
     }
     .msg-meta {
-      font-size: 11px;
-      opacity: 0.68;
+      font-size: 13px;
+      opacity: 0.75;
       text-align: right;
-      margin-top: 3px;
+      margin-top: 6px;
       display: flex;
       align-items: center;
       justify-content: flex-end;
@@ -567,16 +567,16 @@
     .msg-reactions-row {
       display: flex;
       flex-wrap: wrap;
-      gap: 4px;
-      margin-top: 5px;
+      gap: 6px;
+      margin-top: 8px;
     }
     .react-pill-btn {
-      background: rgba(255, 255, 255, 0.14);
+      background: rgba(255, 255, 255, 0.16);
       color: var(--text);
       border: none;
       border-radius: 999px;
-      padding: 2px 7px;
-      font-size: 12px;
+      padding: 4px 11px;
+      font-size: 14px;
       font-weight: 600;
       cursor: pointer;
     }
@@ -584,25 +584,25 @@
     .msg.voice-msg-bubble {
       background: linear-gradient(105deg, #5d73eb 0%, #8656c9 100%) !important;
       color: #ffffff !important;
-      padding: 10px 12px 8px;
-      border-radius: 18px;
-      min-width: 264px;
-      max-width: 320px;
+      padding: 14px 16px 12px;
+      border-radius: 22px;
+      min-width: 310px;
+      max-width: 380px;
       box-shadow: 0 4px 16px rgba(93, 115, 235, 0.28);
     }
     .voice-player {
       display: flex;
       align-items: center;
-      gap: 10px;
+      gap: 12px;
     }
     .vp-play-btn {
-      width: 40px;
-      height: 40px;
+      width: 48px;
+      height: 48px;
       border-radius: 50%;
       background: #e8ecff;
       color: #5d73eb;
       border: none;
-      font-size: 15px;
+      font-size: 17px;
       font-weight: 800;
       display: flex;
       align-items: center;
@@ -621,12 +621,12 @@
       display: flex;
       align-items: center;
       gap: 2.5px;
-      height: 22px;
+      height: 28px;
       cursor: pointer;
     }
     .vp-wave-bar {
       flex: 1;
-      min-width: 2px;
+      min-width: 2.5px;
       border-radius: 999px;
       background: rgba(255, 255, 255, 0.45);
       transition: background-color 0.12s ease;
@@ -638,8 +638,8 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
-      font-size: 11px;
-      color: rgba(255, 255, 255, 0.9);
+      font-size: 13px;
+      color: rgba(255, 255, 255, 0.94);
       font-variant-numeric: tabular-nums;
     }
     .vp-right-actions {
@@ -653,18 +653,18 @@
       border: 1px solid rgba(255, 255, 255, 0.28);
       color: #ffffff;
       border-radius: 10px;
-      padding: 6px 8px;
-      font-size: 12px;
+      padding: 8px 10px;
+      font-size: 13px;
       font-weight: 700;
       cursor: pointer;
       line-height: 1;
     }
     .vp-transcript-box {
-      margin-top: 7px;
-      padding: 6px 9px;
+      margin-top: 8px;
+      padding: 8px 11px;
       border-radius: 10px;
       background: rgba(0, 0, 0, 0.22);
-      font-size: 12px;
+      font-size: 14px;
       color: #ffffff;
       line-height: 1.35;
     }
@@ -706,8 +706,8 @@
       justify-content: space-between;
       gap: 10px;
       background: var(--surface);
-      padding: 7px 14px;
-      font-size: 13px;
+      padding: 8px 14px;
+      font-size: 14px;
       border-top: 1px solid var(--border);
     }
     .reply-edit-banner.active { display: flex; }
@@ -724,18 +724,18 @@
     }
     .composer input[type="text"] {
       border-radius: 22px;
-      padding: 10px 15px;
-      font-size: 16px;
+      padding: 12px 16px;
+      font-size: 18px;
       background: var(--surface-2);
       border: none;
       flex: 1;
       min-width: 0;
     }
     .action-btn {
-      width: 38px;
-      height: 38px;
+      width: 42px;
+      height: 42px;
       border-radius: 50%;
-      font-size: 17px;
+      font-size: 18px;
       font-weight: 700;
       display: flex;
       align-items: center;
@@ -744,10 +744,10 @@
       cursor: pointer;
     }
     .send-btn {
-      width: 38px;
-      height: 38px;
+      width: 42px;
+      height: 42px;
       border-radius: 50%;
-      font-size: 16px;
+      font-size: 18px;
       font-weight: 700;
       display: flex;
       align-items: center;
@@ -878,140 +878,244 @@
     input:checked + .slider { background-color: var(--accent); }
     input:checked + .slider:before { transform: translateX(20px); }
 
+    /* ЭКРАН ЗВОНКА ТОЧНО ПО ПРИМЕРУ */
     .call-screen {
       position: fixed;
       inset: 0;
-      background: radial-gradient(circle at top, #1b2438 0%, #0f1013 68%);
+      background: radial-gradient(circle at 50% 52%, rgba(74, 46, 122, 0.38) 0%, #141317 52%, #111114 100%);
       z-index: 100;
       display: none;
       flex-direction: column;
       align-items: center;
       justify-content: space-between;
-      padding: calc(var(--safe-top) + 18px) 20px calc(var(--safe-bottom) + 28px);
+      padding: calc(var(--safe-top) + 10px) 16px calc(var(--safe-bottom) + 22px);
     }
     .call-screen.active { display: flex; }
 
     .call-topbar {
       width: 100%;
-      max-width: 640px;
+      max-width: 680px;
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 8px;
+      z-index: 5;
+    }
+    .call-top-btn {
+      width: 46px;
+      height: 46px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.12);
+      color: #e5e7eb;
+      border: none;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      backdrop-filter: blur(10px);
+    }
+    .call-top-btn:active { transform: scale(0.92); }
+    .call-top-btn svg {
+      width: 20px;
+      height: 20px;
+      stroke: currentColor;
+      fill: currentColor;
+    }
+
+    .call-self-card {
+      position: fixed;
+      right: 14px;
+      top: calc(var(--safe-top) + 64px);
+      width: 118px;
+      height: 168px;
+      border-radius: 18px;
+      background: #232226;
+      border: 1px solid rgba(255, 255, 255, 0.06);
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.55);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
       z-index: 4;
     }
-    .call-badge-pill {
-      background: rgba(255, 255, 255, 0.14);
-      backdrop-filter: blur(12px);
-      color: #ffffff;
-      padding: 6px 12px;
-      border-radius: 999px;
-      font-size: 12px;
-      font-weight: 600;
+    .call-self-card .self-mini-avatar {
+      width: 56px;
+      height: 56px;
+      border-radius: 50%;
+      background: #2c2d32;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      font-size: 20px;
+      font-weight: 700;
+      color: #fff;
+    }
+    .call-self-card .self-mini-avatar img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+    .call-self-label {
+      position: absolute;
+      left: 11px;
+      bottom: 9px;
+      font-size: 13px;
+      font-weight: 500;
+      color: #d1d5db;
+      text-shadow: 0 1px 4px rgba(0, 0, 0, 0.8);
+      z-index: 2;
     }
 
     .call-peer-box {
       display: flex;
       flex-direction: column;
       align-items: center;
-      gap: 10px;
+      gap: 4px;
       z-index: 3;
       text-align: center;
+      margin-top: 38px;
     }
     .call-peer-box.compact-overlay {
-      background: rgba(15, 16, 19, 0.65);
+      margin-top: 0;
+      background: rgba(17, 17, 20, 0.65);
       backdrop-filter: blur(10px);
       padding: 10px 16px;
       border-radius: 20px;
     }
-    .call-peer-box.compact-overlay .avatar {
-      width: 52px;
-      height: 52px;
-      font-size: 20px;
-      animation: none;
+    .call-peer-box.compact-overlay .call-avatar-ring {
+      width: 56px;
+      height: 56px;
+      margin-top: 0;
+      box-shadow: none;
     }
     .call-peer-box.compact-overlay .call-name {
       font-size: 16px;
     }
-    .call-peer-box .avatar {
-      width: 108px;
-      height: 108px;
-      font-size: 40px;
-      animation: ringPulse 1.8s infinite ease-in-out;
+
+    .call-name {
+      font-size: 25px;
+      font-weight: 600;
+      color: #ffffff;
+      letter-spacing: -0.3px;
+      line-height: 1.25;
     }
-    @keyframes ringPulse {
-      0% { box-shadow: 0 0 0 0 rgba(255,255,255,0.24); }
-      70% { box-shadow: 0 0 0 24px rgba(255,255,255,0); }
-      100% { box-shadow: 0 0 0 0 rgba(255,255,255,0); }
+    .call-status {
+      font-size: 15px;
+      color: #8f939d;
+      font-weight: 400;
+      font-variant-numeric: tabular-nums;
     }
-    .call-name { font-size: 25px; font-weight: 700; color: #fff; letter-spacing: -0.3px; }
-    .call-status { font-size: 14px; color: #b8c0d0; font-variant-numeric: tabular-nums; }
+    .call-avatar-ring {
+      width: 214px;
+      height: 214px;
+      border-radius: 50%;
+      margin-top: 22px;
+      background: #232429;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      font-size: 64px;
+      font-weight: 700;
+      color: #fff;
+      box-shadow: 0 0 85px 24px rgba(114, 76, 168, 0.25);
+    }
+    .call-avatar-ring img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
 
     .call-videos {
       position: absolute;
       inset: 0;
-      background: #090a0d;
+      background: #0c0d10;
       display: none;
       z-index: 1;
     }
     .call-videos.active { display: block; }
-    #remoteVideo { width: 100%; height: 100%; object-fit: contain; background: #090a0d; }
+    #remoteVideo { width: 100%; height: 100%; object-fit: contain; background: #0c0d10; }
     #localVideo {
       position: absolute;
-      right: 16px;
+      right: 14px;
       top: calc(var(--safe-top) + 64px);
-      width: 136px;
-      height: 184px;
+      width: 118px;
+      height: 168px;
       border-radius: 18px;
       object-fit: cover;
-      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.55);
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.55);
+      z-index: 4;
     }
 
-    .call-dock {
-      width: 100%;
-      max-width: 440px;
-      background: rgba(24, 26, 32, 0.88);
-      backdrop-filter: blur(18px);
-      border-radius: 28px;
-      padding: 16px;
+    .call-bottom-stack {
       display: flex;
       flex-direction: column;
-      gap: 14px;
-      z-index: 4;
-      box-shadow: 0 14px 36px rgba(0, 0, 0, 0.45);
+      align-items: center;
+      gap: 10px;
+      z-index: 5;
+      width: 100%;
     }
-    .call-secondary-row {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
+    .call-extra-row {
+      display: none;
       gap: 8px;
+      background: rgba(34, 34, 38, 0.92);
+      backdrop-filter: blur(14px);
+      padding: 8px 10px;
+      border-radius: 22px;
     }
-    .call-pill-btn {
-      border-radius: 16px;
-      padding: 11px 8px;
+    .call-extra-row.open { display: flex; }
+    .call-dock-mini {
+      background: rgba(255, 255, 255, 0.12);
+      color: #ffffff;
+      border: none;
+      border-radius: 14px;
+      padding: 8px 12px;
       font-size: 12px;
-      font-weight: 700;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 4px;
+      font-weight: 600;
       cursor: pointer;
     }
-    .call-controls {
+    .call-dock-mini:active { transform: scale(0.92); }
+
+    .call-dock {
+      background: #212124;
+      border-radius: 999px;
+      padding: 10px 14px;
       display: flex;
-      gap: 20px;
+      gap: 16px;
       align-items: center;
       justify-content: center;
+      box-shadow: 0 14px 34px rgba(0, 0, 0, 0.5);
     }
-    .call-circle-btn {
-      width: 60px;
-      height: 60px;
+    .call-dock-circle {
+      width: 56px;
+      height: 56px;
       border-radius: 50%;
-      font-size: 20px;
-      font-weight: 700;
+      border: none;
       display: flex;
       align-items: center;
       justify-content: center;
       cursor: pointer;
+      color: #ffffff;
+    }
+    .call-dock-circle:active { transform: scale(0.92); }
+    .call-dock-circle svg {
+      width: 24px;
+      height: 24px;
+      fill: currentColor;
+      stroke: currentColor;
+    }
+    .call-btn-neutral {
+      background: rgba(255, 255, 255, 0.11);
+      color: #e5e7eb;
+    }
+    .call-btn-hangup {
+      background: #d84747;
+      color: #ffffff;
+    }
+    .call-btn-accept {
+      background: #22c55e;
+      color: #ffffff;
     }
 
     .modal-backdrop {
@@ -1024,7 +1128,7 @@
       justify-content: flex-end;
       padding: 12px;
       gap: 10px;
-      z-index: 50;
+      z-index: 120;
     }
     .modal-backdrop.center { justify-content: center; }
     .modal-backdrop.open { display: flex; }
@@ -1410,7 +1514,7 @@
       <div style="display:flex; align-items:center; gap:8px; min-width:0; flex:1;">
         <button id="backChatsBtn" class="icon-btn">←</button>
         <div id="roomHeaderProfileTrigger" style="display:flex; align-items:center; gap:10px; min-width:0; cursor:pointer; flex:1;">
-          <div id="roomAvatar" class="avatar" style="width:40px; height:40px; font-size:15px;">U</div>
+          <div id="roomAvatar" class="avatar" style="width:42px; height:42px; font-size:15px;">U</div>
           <div style="min-width:0;">
             <div id="roomTitle" class="header-title-sm" style="white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">Чат</div>
             <div id="roomSub" style="font-size:12px; color:var(--text-muted); white-space:nowrap; overflow:hidden; text-overflow:ellipsis;"></div>
@@ -1513,11 +1617,29 @@
     </div>
   </div>
 
-  <!-- 12. ПОЛНОЭКРАННЫЙ ЗВОНОК -->
+  <!-- 12. ЭКРАН ЗВОНКА ПО ПРИМЕРУ -->
   <div id="callScreen" class="call-screen">
     <div class="call-topbar">
-      <div id="callModeBadge" class="call-badge-pill">NoxCool Звонок</div>
-      <div id="callTimerBadge" class="call-badge-pill">00:00</div>
+      <button type="button" id="minimizeCallBtn" class="call-top-btn" title="Свернуть">
+        <svg viewBox="0 0 24 24" fill="none" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+          <polyline points="15 3 21 3 21 9"></polyline>
+          <polyline points="9 21 3 21 3 15"></polyline>
+          <line x1="21" y1="3" x2="14" y2="10"></line>
+          <line x1="3" y1="21" x2="10" y2="14"></line>
+        </svg>
+      </button>
+      <button type="button" id="callMoreMenuBtn" class="call-top-btn" title="Ещё">
+        <svg viewBox="0 0 24 24" fill="currentColor" stroke="none">
+          <circle cx="6" cy="12" r="2"></circle>
+          <circle cx="12" cy="12" r="2"></circle>
+          <circle cx="18" cy="12" r="2"></circle>
+        </svg>
+      </button>
+    </div>
+
+    <div id="callSelfCard" class="call-self-card">
+      <div id="callSelfAvatar" class="self-mini-avatar">Я</div>
+      <span class="call-self-label">Вы</span>
     </div>
 
     <div id="callVideosBox" class="call-videos">
@@ -1526,24 +1648,41 @@
     </div>
 
     <div id="callPeerBox" class="call-peer-box">
-      <div id="callPeerAvatar" class="avatar">U</div>
       <div id="callPeerName" class="call-name">Собеседник</div>
       <div id="callStatusText" class="call-status">Вызов...</div>
+      <div id="callPeerAvatar" class="call-avatar-ring">U</div>
     </div>
 
     <audio id="remoteAudio" autoplay playsinline></audio>
 
-    <div class="call-dock">
-      <div class="call-secondary-row">
-        <button type="button" id="shareScreenCallBtn" class="call-pill-btn">🖥 Экран 4K</button>
-        <button type="button" id="pipScreenCallBtn" class="call-pill-btn">⧉ Поверх окон</button>
-        <button type="button" id="unmuteRemoteAudioBtn" class="call-pill-btn">🔊 Звук</button>
+    <div class="call-bottom-stack">
+      <div id="callExtraRow" class="call-extra-row">
+        <button type="button" id="shareScreenCallBtn" class="call-dock-mini">🖥 Экран 4K</button>
+        <button type="button" id="pipScreenCallBtn" class="call-dock-mini">⧉ Поверх окон</button>
+        <button type="button" id="unmuteRemoteAudioBtn" class="call-dock-mini">🔊 Звук</button>
       </div>
-      <div class="call-controls">
-        <button type="button" id="toggleMicCallBtn" class="call-circle-btn" title="Микрофон">🎤</button>
-        <button type="button" id="toggleCameraCallBtn" class="call-circle-btn" title="Камера">📷</button>
-        <button type="button" id="acceptCallBtn" class="call-circle-btn" style="display:none;" title="Ответить">📞</button>
-        <button type="button" id="hangupCallBtn" class="call-circle-btn" title="Завершить">📵</button>
+
+      <div class="call-dock">
+        <button type="button" id="toggleMicCallBtn" class="call-dock-circle call-btn-neutral" title="Микрофон">
+          <svg viewBox="0 0 24 24" fill="currentColor" stroke="none">
+            <path d="M12 14a3 3 0 0 0 3-3V6a3 3 0 0 0-6 0v5a3 3 0 0 0 3 3zm5-3a5 5 0 0 1-10 0H5a7 7 0 0 0 6 6.92V21h2v-3.08A7 7 0 0 0 19 11h-2z"/>
+          </svg>
+        </button>
+        <button type="button" id="toggleCameraCallBtn" class="call-dock-circle call-btn-neutral" title="Камера">
+          <svg viewBox="0 0 24 24" fill="currentColor" stroke="none">
+            <path d="M17 10.5V7a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v10a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-3.5l4 4v-11l-4 4z"/>
+          </svg>
+        </button>
+        <button type="button" id="acceptCallBtn" class="call-dock-circle call-btn-accept" style="display:none;" title="Ответить">
+          <svg viewBox="0 0 24 24" fill="currentColor" stroke="none">
+            <path d="M6.62 10.79a15.053 15.053 0 0 0 6.59 6.59l2.2-2.2a1 1 0 0 1 1.01-.24c1.12.37 2.33.57 3.58.57a1 1 0 0 1 1 1V20a1 1 0 0 1-1 1C10.61 21 3 13.39 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.58a1 1 0 0 1-.24 1.01l-2.21 2.2z"/>
+          </svg>
+        </button>
+        <button type="button" id="hangupCallBtn" class="call-dock-circle call-btn-hangup" title="Завершить">
+          <svg viewBox="0 0 24 24" fill="currentColor" stroke="none">
+            <path d="M12 9c-1.6 0-3.15.25-4.6.72v3.1c0 .39-.23.74-.56.9-.98.49-1.87 1.12-2.66 1.85-.18.18-.43.28-.7.28-.28 0-.53-.11-.71-.29L.29 13.08a.956.956 0 0 1-.29-.7c0-.28.11-.53.29-.71C3.34 8.78 7.46 7 12 7s8.66 1.78 11.71 4.67c.18.18.29.43.29.71 0 .27-.11.52-.29.7l-2.48 2.48c-.18.18-.43.29-.71.29-.27 0-.52-.11-.7-.28a11.27 11.27 0 0 0-2.67-1.85.996.996 0 0 1-.56-.9v-3.1C15.15 9.25 13.6 9 12 9z"/>
+          </svg>
+        </button>
       </div>
     </div>
   </div>
@@ -2638,14 +2777,13 @@
       });
     };
 
-    // ЗВОНКИ + ДЕМОНСТРАЦИЯ ЭКРАНА + СЛЫШИМОСТЬ (WebRTC)
     const rtcServers = { iceServers: [{ urls: ["stun:stun1.l.google.com:19302", "stun:stun2.l.google.com:19302"] }] };
     let pc = null;
     let localStream = null;
     let screenStream = null;
     let remoteStream = null;
     let isSharingScreen = false;
-    let isCameraOff = false;
+    let isCameraOff = true;
     let activeCallDocId = null;
     let unsubActiveCall = null;
     let unsubRemoteCandidates = null;
@@ -2653,10 +2791,13 @@
     let callElapsedSec = 0;
     let callTimerInterval = null;
     let isNegotiating = false;
+    let isCallConnected = false;
 
     const callScreen = document.getElementById("callScreen");
     const callVideosBox = document.getElementById("callVideosBox");
     const callPeerBox = document.getElementById("callPeerBox");
+    const callSelfCard = document.getElementById("callSelfCard");
+    const callExtraRow = document.getElementById("callExtraRow");
     const remoteVideo = document.getElementById("remoteVideo");
     const localVideo = document.getElementById("localVideo");
     const remoteAudio = document.getElementById("remoteAudio");
@@ -2665,23 +2806,42 @@
     const pipScreenCallBtn = document.getElementById("pipScreenCallBtn");
     const unmuteRemoteAudioBtn = document.getElementById("unmuteRemoteAudioBtn");
     const toggleCameraCallBtn = document.getElementById("toggleCameraCallBtn");
-    const callTimerBadge = document.getElementById("callTimerBadge");
-    const callModeBadge = document.getElementById("callModeBadge");
+    const callStatusText = document.getElementById("callStatusText");
+
+    function syncSelfCardAvatar() {
+      renderAvatarEl(
+        document.getElementById("callSelfAvatar"),
+        currentProfile?.avatar || "",
+        currentProfile?.nickname || "Я"
+      );
+    }
+
+    function updateCallStatusLabel() {
+      if (!callStatusText) return;
+      if (isCallConnected) {
+        callStatusText.textContent = formatSec(callElapsedSec);
+      } else if (acceptCallBtn.style.display === "flex") {
+        callStatusText.textContent = "Входящий вызов...";
+      } else {
+        callStatusText.textContent = "Вызов...";
+      }
+    }
 
     function startCallTimer() {
       stopCallTimer();
+      isCallConnected = true;
       callElapsedSec = 0;
-      callTimerBadge.textContent = "00:00";
+      updateCallStatusLabel();
       callTimerInterval = setInterval(() => {
         callElapsedSec++;
-        callTimerBadge.textContent = formatSec(callElapsedSec);
+        updateCallStatusLabel();
       }, 1000);
     }
 
     function stopCallTimer() {
       if (callTimerInterval) { clearInterval(callTimerInterval); callTimerInterval = null; }
       callElapsedSec = 0;
-      callTimerBadge.textContent = "00:00";
+      isCallConnected = false;
     }
 
     function attachRemoteMedia() {
@@ -2783,6 +2943,15 @@
       }
     }
 
+    document.getElementById("minimizeCallBtn").onclick = () => {
+      callExtraRow.classList.remove("open");
+      callScreen.classList.remove("active");
+    };
+
+    document.getElementById("callMoreMenuBtn").onclick = () => {
+      callExtraRow.classList.toggle("open");
+    };
+
     unmuteRemoteAudioBtn.onclick = async () => {
       soundFX.ensureCtx();
       if (remoteAudio.srcObject) {
@@ -2828,9 +2997,12 @@
 
     function showIncomingCallUI(callId, callData) {
       activeCallDocId = callId;
+      stopCallTimer();
+      syncSelfCardAvatar();
+      callSelfCard.style.display = "flex";
+      callExtraRow.classList.remove("open");
       document.getElementById("callPeerName").textContent = callData.callerName || "Входящий звонок";
-      document.getElementById("callStatusText").textContent = callData.isVideo ? "Входящий видеозвонок..." : "Входящий звонок...";
-      callModeBadge.textContent = callData.isVideo ? "NoxCool Видео" : "NoxCool Звонок";
+      callStatusText.textContent = "Вызов...";
       renderAvatarEl(document.getElementById("callPeerAvatar"), callData.callerAvatar || "", callData.callerName || "N");
       acceptCallBtn.style.display = "flex";
       callVideosBox.classList.remove("active");
@@ -2869,12 +3041,21 @@
       activeCallDocId = callRef.id;
       setupPeerConnection(callRef, true);
 
+      syncSelfCardAvatar();
+      callExtraRow.classList.remove("open");
+
       if (isVideo) {
+        isCameraOff = false;
+        toggleCameraCallBtn.style.opacity = "1";
+        callSelfCard.style.display = "none";
         localVideo.srcObject = localStream;
         localVideo.play().catch(() => {});
         callVideosBox.classList.add("active");
         callPeerBox.classList.add("compact-overlay");
       } else {
+        isCameraOff = true;
+        toggleCameraCallBtn.style.opacity = "0.55";
+        callSelfCard.style.display = "flex";
         callVideosBox.classList.remove("active");
         callPeerBox.classList.remove("compact-overlay");
       }
@@ -2901,9 +3082,9 @@
         updatedAt: serverTimestamp()
       }, { merge: true }).catch(() => {});
 
+      stopCallTimer();
       document.getElementById("callPeerName").textContent = currentChatInfo.title;
-      document.getElementById("callStatusText").textContent = "Гудки...";
-      callModeBadge.textContent = isVideo ? "NoxCool Видео" : "NoxCool Звонок";
+      callStatusText.textContent = "Вызов...";
       renderAvatarEl(document.getElementById("callPeerAvatar"), currentChatInfo.avatar, currentChatInfo.title);
       acceptCallBtn.style.display = "none";
       callScreen.classList.add("active");
@@ -2918,7 +3099,6 @@
         if (data.status === "ended") { cleanupCall(); return; }
         if (data.answer && (!pc.currentRemoteDescription || pc.currentRemoteDescription.sdp !== data.answer.sdp)) {
           soundFX.stop();
-          document.getElementById("callStatusText").textContent = "В разговоре";
           if (!callTimerInterval) startCallTimer();
           await pc.setRemoteDescription(new RTCSessionDescription(data.answer)).catch(() => {});
         }
@@ -2929,7 +3109,7 @@
       if (!activeCallDocId) return;
       soundFX.stop();
       acceptCallBtn.style.display = "none";
-      document.getElementById("callStatusText").textContent = "Подключение...";
+      callStatusText.textContent = "Вызов...";
 
       const callRef = doc(db, "calls", activeCallDocId);
       const callSnap = await getDoc(callRef);
@@ -2951,6 +3131,9 @@
       setupPeerConnection(callRef, false);
 
       if (isVideo) {
+        isCameraOff = false;
+        toggleCameraCallBtn.style.opacity = "1";
+        callSelfCard.style.display = "none";
         localVideo.srcObject = localStream;
         localVideo.play().catch(() => {});
         callVideosBox.classList.add("active");
@@ -2965,7 +3148,6 @@
         status: "connected",
         answer: { type: answerDescription.type, sdp: answerDescription.sdp }
       });
-      document.getElementById("callStatusText").textContent = "В разговоре";
       startCallTimer();
 
       if (unsubActiveCall) unsubActiveCall();
@@ -2992,7 +3174,6 @@
       }
       isSharingScreen = false;
       shareScreenCallBtn.textContent = "🖥 Экран 4K";
-      callModeBadge.textContent = "NoxCool Звонок";
 
       const camTrack = localStream?.getVideoTracks()?.[0] || null;
       if (pc) {
@@ -3002,17 +3183,20 @@
         }
       }
       if (camTrack && !isCameraOff) {
+        callSelfCard.style.display = "none";
         localVideo.srcObject = localStream;
         localVideo.play().catch(() => {});
         callVideosBox.classList.add("active");
         callPeerBox.classList.add("compact-overlay");
       } else {
         localVideo.srcObject = null;
+        callSelfCard.style.display = "flex";
         attachRemoteMedia();
       }
     }
 
     shareScreenCallBtn.onclick = async () => {
+      callExtraRow.classList.remove("open");
       if (isSharingScreen) {
         await stopScreenSharing();
         return;
@@ -3044,7 +3228,7 @@
 
         isSharingScreen = true;
         shareScreenCallBtn.textContent = "⏹ Стоп 4K";
-        callModeBadge.textContent = "🖥 Экран 4K";
+        callSelfCard.style.display = "none";
         localVideo.srcObject = screenStream;
         localVideo.play().catch(() => {});
         callVideosBox.classList.add("active");
@@ -3071,7 +3255,10 @@
       } catch (_) {}
     };
 
-    pipScreenCallBtn.onclick = () => requestPiP();
+    pipScreenCallBtn.onclick = () => {
+      callExtraRow.classList.remove("open");
+      requestPiP();
+    };
 
     toggleCameraCallBtn.onclick = async () => {
       if (isSharingScreen) {
@@ -3087,6 +3274,7 @@
             localStream.addTrack(vTrack);
             localVideo.srcObject = localStream;
             localVideo.play().catch(() => {});
+            callSelfCard.style.display = "none";
             callVideosBox.classList.add("active");
             callPeerBox.classList.add("compact-overlay");
             if (pc) {
@@ -3103,11 +3291,13 @@
       }
       isCameraOff = !isCameraOff;
       vTrack.enabled = !isCameraOff;
-      toggleCameraCallBtn.style.opacity = isCameraOff ? "0.45" : "1";
+      toggleCameraCallBtn.style.opacity = isCameraOff ? "0.55" : "1";
       if (!isCameraOff) {
+        callSelfCard.style.display = "none";
         callVideosBox.classList.add("active");
         callPeerBox.classList.add("compact-overlay");
       } else {
+        callSelfCard.style.display = "flex";
         attachRemoteMedia();
       }
     };
@@ -3125,9 +3315,10 @@
       } catch (_) {}
       if (screenStream) { screenStream.getTracks().forEach(t => t.stop()); screenStream = null; }
       isSharingScreen = false;
-      isCameraOff = false;
+      isCameraOff = true;
       shareScreenCallBtn.textContent = "🖥 Экран 4K";
-      toggleCameraCallBtn.style.opacity = "1";
+      callExtraRow.classList.remove("open");
+      toggleCameraCallBtn.style.opacity = "0.55";
 
       if (unsubActiveCall) { unsubActiveCall(); unsubActiveCall = null; }
       if (unsubRemoteCandidates) { unsubRemoteCandidates(); unsubRemoteCandidates = null; }
@@ -3139,6 +3330,7 @@
       remoteAudio.srcObject = null;
       callVideosBox.classList.remove("active");
       callPeerBox.classList.remove("compact-overlay");
+      callSelfCard.style.display = "flex";
       activeCallDocId = null;
       isMicMuted = false;
       document.getElementById("toggleMicCallBtn").style.opacity = "1";
@@ -3154,7 +3346,7 @@
       if (!localStream) return;
       isMicMuted = !isMicMuted;
       localStream.getAudioTracks().forEach(t => t.enabled = !isMicMuted);
-      document.getElementById("toggleMicCallBtn").style.opacity = isMicMuted ? "0.4" : "1";
+      document.getElementById("toggleMicCallBtn").style.opacity = isMicMuted ? "0.45" : "1";
     };
 
     const messageInput = document.getElementById("messageInput");
@@ -3602,7 +3794,7 @@
             <div class="vp-transcript-box" style="display:none;">🎤 Голосовое сообщение (${totalDur})</div>
           `;
         } else if (m.type === "file" && m.fileData) {
-          contentHtml = `<a class="msg-file-box" href="${m.fileData}" download="${escapeHtml(m.fileName || "file")}"><span>📄</span><div><div style="font-weight:600;">${escapeHtml(m.fileName || "Файл")}</div><div style="font-size:11px; color:var(--text-muted);">${escapeHtml(m.fileSize || "")}</div></div></a>`;
+          contentHtml = `<a class="msg-file-box" href="${m.fileData}" download="${escapeHtml(m.fileName || "file")}"><span>📄</span><div><div style="font-weight:600;">${escapeHtml(m.fileName || "Файл")}</div><div style="font-size:13px; color:var(--text-muted);">${escapeHtml(m.fileSize || "")}</div></div></a>`;
         } else {
           contentHtml = `<div>${escapeHtml(m.text || "")}</div>`;
         }
