@@ -17,6 +17,9 @@
       --surface: #1b1c20;
       --surface-2: #24262b;
       --surface-hover: #2c2e35;
+      --btn-gray: #2e3138;
+      --btn-gray-hover: #383c45;
+      --btn-gray-active: #444852;
       --accent: #3385ff;
       --accent-dark: #1d6ce0;
       --text: #f3f4f6;
@@ -35,6 +38,11 @@
       --surface: #ffffff;
       --surface-2: #e9ecf0;
       --surface-hover: #dfe3e8;
+      --btn-gray: #e2e5ea;
+      --btn-gray-hover: #d5d9e0;
+      --btn-gray-active: #c7ccd5;
+      --accent: #3385ff;
+      --accent-dark: #1d6ce0;
       --text: #111827;
       --text-muted: #6b7280;
       --msg-out: #dbeafe;
@@ -123,16 +131,18 @@
     }
     .avatar-preview img { width: 100%; height: 100%; object-fit: cover; }
 
+    /* Серые кнопки как в MAX */
     .btn-small {
-      background: rgba(51, 133, 255, 0.16);
-      color: var(--accent);
-      border: none;
+      background: var(--btn-gray);
+      color: var(--text);
+      border: 1px solid var(--border);
       border-radius: 12px;
       padding: 10px 14px;
       font-size: 14px;
       font-weight: 600;
       cursor: pointer;
     }
+    .btn-small:active { background: var(--btn-gray-active); }
 
     .input-group { display: flex; flex-direction: column; gap: 8px; }
     .input-group label { font-size: 13px; color: var(--text-muted); }
@@ -149,9 +159,9 @@
     input:focus, textarea:focus { border-color: var(--accent); }
 
     .btn {
-      background: var(--accent);
-      color: #fff;
-      border: none;
+      background: var(--btn-gray);
+      color: var(--text);
+      border: 1px solid var(--border);
       border-radius: 14px;
       padding: 14px;
       font-size: 16px;
@@ -159,12 +169,13 @@
       cursor: pointer;
       width: 100%;
     }
-    .btn:active { background: var(--accent-dark); }
+    .btn:hover { background: var(--btn-gray-hover); }
+    .btn:active { background: var(--btn-gray-active); }
     .btn:disabled { opacity: 0.5; }
     .btn-secondary {
       background: var(--surface-2);
-      color: var(--text);
-      border: none;
+      color: var(--text-muted);
+      border: 1px solid var(--border);
       border-radius: 14px;
       padding: 14px;
       font-size: 16px;
@@ -172,12 +183,12 @@
       cursor: pointer;
       width: 100%;
     }
-    .btn-ghost { background: transparent; color: var(--accent); padding: 10px; border: none; font-size: 15px; font-weight: 600; cursor: pointer; }
+    .btn-ghost { background: transparent; color: var(--text-muted); padding: 10px; border: none; font-size: 15px; font-weight: 600; cursor: pointer; }
 
     .error-text { color: var(--danger); font-size: 13px; min-height: 18px; }
     .ok-text { color: var(--success); font-size: 13px; min-height: 18px; }
 
-    /* Шапка как в MAX */
+    /* Шапка */
     .header {
       padding: calc(var(--safe-top) + 6px) 16px 10px;
       background: var(--bg);
@@ -191,10 +202,11 @@
     .header-title { font-size: 24px; font-weight: 700; letter-spacing: -0.3px; }
     .header-title-sm { font-size: 18px; font-weight: 700; }
 
+    /* Серая круглая кнопка + как в MAX */
     .plus-circle-btn {
-      background: var(--accent);
-      color: #fff;
-      border: none;
+      background: var(--btn-gray);
+      color: var(--text);
+      border: 1px solid var(--border);
       width: 34px;
       height: 34px;
       border-radius: 50%;
@@ -206,23 +218,25 @@
       cursor: pointer;
       flex-shrink: 0;
     }
+    .plus-circle-btn:active { background: var(--btn-gray-active); }
+
     .icon-btn {
-      background: transparent;
+      background: var(--surface-2);
       color: var(--text);
       border: none;
       width: 36px;
       height: 36px;
       border-radius: 50%;
-      font-size: 19px;
+      font-size: 18px;
       display: flex;
       align-items: center;
       justify-content: center;
       cursor: pointer;
       flex-shrink: 0;
     }
-    .icon-btn:active { background: var(--surface-2); }
+    .icon-btn:active { background: var(--btn-gray-active); }
 
-    /* Поиск и папки в чатах MAX */
+    /* Поиск и папки в чатах (чаты и Избранное не менялись) */
     .search-bar-wrap { padding: 4px 16px 8px; flex-shrink: 0; }
     .search-input {
       background: var(--surface);
@@ -264,7 +278,7 @@
     }
     .folder-tab.active .folder-pill { background: var(--accent); color: #fff; }
 
-    /* Списки */
+    /* Списки чатов и Избранное как было */
     .scroll-area {
       flex: 1;
       overflow-y: auto;
@@ -323,7 +337,7 @@
 
     .empty-state { text-align: center; padding: 48px 24px; color: var(--text-muted); font-size: 14px; line-height: 1.5; }
 
-    /* Нижнее меню MAX (Контакты, Звонки, Чаты, Настройки) */
+    /* Нижнее меню */
     .bottom-nav {
       display: flex;
       background: var(--surface);
@@ -362,7 +376,7 @@
       min-width: 16px;
     }
 
-    /* Космический узор фона переписки как в MAX */
+    /* Фон переписки */
     .chat-wallpaper {
       background-color: var(--bg);
       background-image: radial-gradient(rgba(255, 255, 255, 0.045) 1px, transparent 1px),
@@ -408,7 +422,7 @@
     }
     .msg-meta { font-size: 11px; color: rgba(255, 255, 255, 0.6); text-align: right; margin-top: 3px; }
 
-    /* Композер как в MAX */
+    /* Композер */
     .composer {
       background: var(--surface);
       padding: 8px 10px calc(var(--safe-bottom) + 6px);
@@ -444,9 +458,9 @@
     .action-btn.recording { background: var(--danger); color: #fff; animation: pulse 1s infinite; }
     @keyframes pulse { 0% { transform: scale(1); } 50% { transform: scale(1.1); } 100% { transform: scale(1); } }
     .send-btn {
-      background: var(--accent);
-      color: #fff;
-      border: none;
+      background: var(--btn-gray);
+      color: var(--text);
+      border: 1px solid var(--border);
       width: 38px;
       height: 38px;
       border-radius: 50%;
@@ -457,8 +471,9 @@
       flex-shrink: 0;
       cursor: pointer;
     }
+    .send-btn:active { background: var(--btn-gray-active); }
 
-    /* Экран «Инфо» контакта как в MAX (4 кнопки: Звонок, Видео, Звук, Ещё) */
+    /* Экран «Инфо» контакта (серые кнопки Звонок, Видео, Звук, Ещё) */
     .peer-hero {
       display: flex;
       flex-direction: column;
@@ -474,8 +489,8 @@
       padding: 8px 16px;
     }
     .peer-tile-btn {
-      background: var(--surface);
-      border: none;
+      background: var(--btn-gray);
+      border: 1px solid var(--border);
       border-radius: 14px;
       padding: 12px 6px;
       display: flex;
@@ -487,8 +502,8 @@
       font-weight: 600;
       cursor: pointer;
     }
-    .peer-tile-btn:active { background: var(--surface-hover); }
-    .peer-tile-icon { font-size: 20px; color: var(--accent); }
+    .peer-tile-btn:active { background: var(--btn-gray-active); }
+    .peer-tile-icon { font-size: 20px; color: var(--text-muted); }
 
     .info-field-box {
       background: var(--surface);
@@ -497,7 +512,7 @@
       margin: 8px 16px 12px;
     }
     .info-field-label { font-size: 12px; color: var(--text-muted); margin-bottom: 3px; }
-    .info-field-val { font-size: 15px; color: var(--accent); font-weight: 600; }
+    .info-field-val { font-size: 15px; color: var(--text); font-weight: 600; }
 
     .subtabs {
       display: flex;
@@ -517,7 +532,7 @@
       font-weight: 600;
       cursor: pointer;
     }
-    .subtab-btn.active { color: var(--accent); border-bottom-color: var(--accent); }
+    .subtab-btn.active { color: var(--text); border-bottom-color: var(--text-muted); }
 
     .media-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 3px; padding: 6px; }
     .media-grid img { width: 100%; aspect-ratio: 1 / 1; object-fit: cover; border-radius: 4px; }
@@ -553,7 +568,7 @@
     .menu-row-left { display: flex; align-items: center; gap: 12px; }
     .menu-row-right { color: var(--text-muted); font-size: 14px; display: flex; align-items: center; gap: 6px; }
 
-    /* Тумблеры как в MAX */
+    /* Тумблеры */
     .switch {
       position: relative;
       display: inline-block;
@@ -581,7 +596,7 @@
       transition: 0.2s;
       border-radius: 50%;
     }
-    input:checked + .slider { background-color: var(--accent); }
+    input:checked + .slider { background-color: #5c6270; }
     input:checked + .slider:before { transform: translateX(20px); }
 
     /* Звонок WebRTC */
@@ -598,9 +613,9 @@
     }
     .call-screen.active { display: flex; }
     .call-peer-box { display: flex; flex-direction: column; align-items: center; gap: 12px; z-index: 2; }
-    .call-peer-box .avatar { width: 104px; height: 104px; font-size: 38px; box-shadow: 0 0 0 8px rgba(51,133,255,0.2); }
+    .call-peer-box .avatar { width: 104px; height: 104px; font-size: 38px; box-shadow: 0 0 0 8px rgba(255,255,255,0.12); }
     .call-name { font-size: 24px; font-weight: 700; color: #fff; }
-    .call-status { font-size: 15px; color: #93c5fd; }
+    .call-status { font-size: 15px; color: #9ca3af; }
     .call-videos { position: absolute; inset: 0; background: #000; display: none; z-index: 1; }
     .call-videos.active { display: block; }
     #remoteVideo { width: 100%; height: 100%; object-fit: cover; }
@@ -657,7 +672,7 @@
       overflow-y: auto;
     }
     .menu-action-btn {
-      background: var(--surface-2);
+      background: var(--btn-gray);
       color: var(--text);
       border: none;
       border-radius: 12px;
@@ -670,7 +685,7 @@
       align-items: center;
       gap: 10px;
     }
-    .menu-action-btn:active { background: var(--surface-hover); }
+    .menu-action-btn:active { background: var(--btn-gray-active); }
     .menu-action-btn.danger { color: var(--danger); }
   </style>
 </head>
@@ -716,7 +731,7 @@
     </div>
   </div>
 
-  <!-- 3. ЧАТЫ (КАК В MAX) -->
+  <!-- 3. ЧАТЫ -->
   <div id="chatsScreen" class="screen">
     <div class="header">
       <div class="header-title">Чаты</div>
@@ -742,7 +757,7 @@
     </div>
   </div>
 
-  <!-- 4. КОНТАКТЫ (КАК В MAX) -->
+  <!-- 4. КОНТАКТЫ -->
   <div id="contactsScreen" class="screen">
     <div class="header">
       <div class="header-title">Контакты</div>
@@ -760,15 +775,15 @@
     </div>
   </div>
 
-  <!-- 5. ЗВОНКИ (КАК В MAX) -->
+  <!-- 5. ЗВОНКИ -->
   <div id="callsScreen" class="screen">
     <div class="header">
       <div class="header-title">Звонки</div>
       <button id="testRingtoneBtn" class="btn-small">🔔 Рингтон iPhone</button>
     </div>
     <div style="padding: 6px 16px;">
-      <button type="button" id="createGroupCallHintBtn" class="menu-row" style="background:var(--surface); border-radius:14px;">
-        <span class="menu-row-left" style="color:var(--accent); font-weight:600;"><span>🔗</span><span>Создать групповой звонок</span></span>
+      <button type="button" id="createGroupCallHintBtn" class="menu-row" style="background:var(--btn-gray); border-radius:14px;">
+        <span class="menu-row-left" style="font-weight:600;"><span>🔗</span><span>Создать групповой звонок</span></span>
       </button>
     </div>
     <div class="filter-chips" style="display:flex; gap:8px; padding:6px 16px 8px;">
@@ -784,7 +799,7 @@
     </div>
   </div>
 
-  <!-- 6. НАСТРОЙКИ (КАК В MAX, БЕЗ «ПОМОЩИ» И «ДЛЯ БИЗНЕСА») -->
+  <!-- 6. НАСТРОЙКИ -->
   <div id="settingsScreen" class="screen">
     <div class="header">
       <div class="header-title">Настройки</div>
@@ -803,7 +818,7 @@
 
         <div class="menu-card">
           <button type="button" id="inviteFriendsRow" class="menu-row">
-            <span class="menu-row-left" style="color:var(--accent); font-weight:600;"><span>🔗</span><span>Пригласить друзей</span></span>
+            <span class="menu-row-left" style="font-weight:600;"><span>🔗</span><span>Пригласить друзей</span></span>
           </button>
         </div>
 
@@ -858,7 +873,7 @@
     </div>
   </div>
 
-  <!-- 7. РЕДАКТИРОВАНИЕ ПРОФИЛЯ (КАК НА 0:21 В MAX) -->
+  <!-- 7. РЕДАКТИРОВАНИЕ ПРОФИЛЯ -->
   <div id="editProfileScreen" class="screen">
     <div class="header">
       <div style="display:flex; align-items:center; gap:10px;">
@@ -872,7 +887,7 @@
         <input type="file" id="editAvatarFile" accept="image/*" style="display:none;" />
         <div id="editPickAvatarBtn" style="position:relative; cursor:pointer; margin:8px 0;">
           <div id="editAvatarPreview" class="avatar-preview" style="width:92px; height:92px; font-size:34px;">N</div>
-          <div style="position:absolute; right:0; bottom:0; width:28px; height:28px; border-radius:50%; background:var(--accent); color:#fff; display:flex; align-items:center; justify-content:center; font-size:14px;">📷</div>
+          <div style="position:absolute; right:0; bottom:0; width:28px; height:28px; border-radius:50%; background:var(--btn-gray); border:1px solid var(--border); color:var(--text); display:flex; align-items:center; justify-content:center; font-size:14px;">📷</div>
         </div>
 
         <div style="width:100%; display:flex; flex-direction:column; gap:10px;">
@@ -881,7 +896,7 @@
           <input type="text" id="editUsernameInput" placeholder="@username" maxlength="24" autocapitalize="none" />
           <textarea id="editBioInput" rows="3" placeholder="О себе" maxlength="400"></textarea>
 
-          <button type="button" id="logoutProfileBtn" class="menu-row" style="background:var(--surface); border-radius:14px; font-weight:600;">
+          <button type="button" id="logoutProfileBtn" class="menu-row" style="background:var(--btn-gray); border-radius:14px; font-weight:600;">
             <span>Выйти из профиля</span>
           </button>
         </div>
@@ -897,7 +912,7 @@
     </div>
   </div>
 
-  <!-- 8. ПОДРАЗДЕЛЫ НАСТРОЕК MAX -->
+  <!-- 8. ПОДРАЗДЕЛЫ НАСТРОЕК -->
   <div id="subSettingsScreen" class="screen">
     <div class="header">
       <div style="display:flex; align-items:center; gap:10px;">
@@ -908,7 +923,7 @@
     <div id="subSettingsBody" class="scroll-area"></div>
   </div>
 
-  <!-- 9. ЭКРАН ДИАЛОГА (КАК В MAX) -->
+  <!-- 9. ЭКРАН ДИАЛОГА -->
   <div id="roomScreen" class="screen">
     <div class="header header-surface">
       <div style="display:flex; align-items:center; gap:8px; min-width:0; flex:1;">
@@ -921,7 +936,7 @@
           </div>
         </div>
       </div>
-      <div id="roomCallButtons" style="display:flex; gap:4px;">
+      <div id="roomCallButtons" style="display:flex; gap:6px;">
         <button type="button" id="startAudioCallBtn" class="icon-btn" title="Звонок">📞</button>
         <button type="button" id="startVideoCallBtn" class="icon-btn" title="Видео">📹</button>
       </div>
@@ -940,7 +955,7 @@
     </form>
   </div>
 
-  <!-- 10. ЭКРАН «ИНФО» КОНТАКТА / ИЗБРАННОГО (КАК НА 0:05 И 0:11 В MAX) -->
+  <!-- 10. ЭКРАН «ИНФО» КОНТАКТА / ИЗБРАННОГО -->
   <div id="peerInfoScreen" class="screen">
     <div class="header">
       <div style="display:flex; align-items:center; gap:10px;">
@@ -980,7 +995,7 @@
     </div>
   </div>
 
-  <!-- 11. НАСТРОЙКИ КОНТАКТА (КАК НА 0:18 В MAX) -->
+  <!-- 11. НАСТРОЙКИ КОНТАКТА -->
   <div id="contactSettingsScreen" class="screen">
     <div class="header">
       <div style="display:flex; align-items:center; gap:10px;">
@@ -994,7 +1009,7 @@
         <input type="text" id="contactAliasFirstInput" placeholder="Имя" />
         <input type="text" id="contactAliasLastInput" placeholder="Фамилия" />
         <button type="button" id="saveContactAliasBtn" class="btn">Сохранить</button>
-        <button type="button" id="deleteContactRowBtn" class="menu-row" style="background:var(--surface); border-radius:14px; color:var(--danger); font-weight:600;">
+        <button type="button" id="deleteContactRowBtn" class="menu-row" style="background:var(--btn-gray); border-radius:14px; color:var(--danger); font-weight:600;">
           <span class="menu-row-left"><span>🗑</span><span>Удалить контакт</span></span>
         </button>
       </div>
@@ -1037,7 +1052,7 @@
     </div>
   </div>
 
-  <!-- МОДАЛКА ПРИКРЕПЛЕНИЯ В ЧАТЕ -->
+  <!-- МОДАЛКА ПРИКРЕПЛЕНИЯ -->
   <div id="attachModal" class="modal-backdrop">
     <div class="modal">
       <button type="button" id="pickPhotoOptionBtn" class="menu-action-btn">🖼 Фото из галереи</button>
@@ -1046,7 +1061,7 @@
     </div>
   </div>
 
-  <!-- МОДАЛКА ДЕЙСТВИЙ С СООБЩЕНИЕМ (ПО ДВОЙНОМУ НАЖАТИЮ) -->
+  <!-- МОДАЛКА ДЕЙСТВИЙ С СООБЩЕНИЕМ -->
   <div id="msgActionsModal" class="modal-backdrop">
     <div class="modal">
       <button type="button" id="copyMsgBtn" class="menu-action-btn">📋 Копировать</button>
@@ -1066,7 +1081,7 @@
     </div>
   </div>
 
-  <!-- МОДАЛКА «ЕЩЁ» В ИНФО КОНТАКТА (КАК НА 0:16 В MAX) -->
+  <!-- МОДАЛКА «ЕЩЁ» В ИНФО КОНТАКТА -->
   <div id="peerMoreModal" class="modal-backdrop">
     <div class="modal">
       <button type="button" id="shareContactBtn" class="menu-action-btn">↪ Поделиться контактом</button>
@@ -1078,7 +1093,7 @@
     </div>
   </div>
 
-  <!-- КОНТЕКСТНОЕ МЕНЮ ЧАТА В СПИСКЕ (КАК НА 0:27 В MAX) -->
+  <!-- КОНТЕКСТНОЕ МЕНЮ ЧАТА -->
   <div id="chatContextModal" class="modal-backdrop">
     <div class="modal">
       <button type="button" id="ctxFolderBtn" class="menu-action-btn">📁 Добавить в папку</button>
@@ -1137,7 +1152,6 @@
     auth.languageCode = "ru";
     setPersistence(auth, browserLocalPersistence).catch(() => {});
 
-    // Включаем постоянное локальное кэширование Firestore, чтобы чаты и переписки запоминались после закрытия
     const db = initializeFirestore(app, {
       localCache: persistentLocalCache({ tabManager: persistentMultipleTabManager() })
     });
@@ -1198,7 +1212,6 @@
 
     const FAV_FLAG_SVG = `<svg class="fav-flag-svg" viewBox="0 0 24 24" fill="#ffffff" xmlns="http://www.w3.org/2000/svg"><path d="M6 3C4.89543 3 4 3.89543 4 5V21L12 16.5L20 21V5C20 3.89543 19.1046 3 18 3H6Z"/></svg>`;
 
-    // Хранилище локальных настроек (всё запоминается в localStorage)
     const defaultState = {
       theme: "dark",
       lang: "Русский",
@@ -1210,12 +1223,12 @@
       securityCall: "могут контакты",
       securityInvite: "могут контакты",
       folders: ["Новые", "Личные"],
-      chatFolders: {}, // { chatId: "Новые" }
-      pinnedChats: {}, // { chatId: true }
-      mutedChats: {},  // { chatId: true }
-      unreadChats: {}, // { chatId: 1 }
+      chatFolders: {},
+      pinnedChats: {},
+      mutedChats: {},
+      unreadChats: {},
       blockedUids: [],
-      contactAliases: {} // { peerUid: { firstName, lastName } }
+      contactAliases: {}
     };
     let appPrefs = { ...defaultState, ...JSON.parse(localStorage.getItem("noxcool_prefs_v2") || "{}") };
     function savePrefs() {
@@ -1447,7 +1460,6 @@
     onAuthStateChanged(auth, async (user) => {
       if (user) {
         currentUser = user;
-        // Мгновенно показываем закэшированный профиль и чаты до ответа сети
         if (currentProfile && currentProfile.uid === user.uid && isProfileComplete(currentProfile)) {
           renderSettingsBanner();
           renderFolderTabs();
@@ -1486,7 +1498,7 @@
       }
     });
 
-    // Редактирование профиля (как на 0:21 MAX)
+    // Редактирование профиля
     document.getElementById("settingsProfileBanner").onclick = () => {
       editAvatarData = currentProfile?.avatar || "";
       renderAvatarEl(document.getElementById("editAvatarPreview"), editAvatarData, currentProfile?.nickname || "N");
@@ -1545,7 +1557,7 @@
       savePrefs();
     };
 
-    // Подразделы настроек MAX
+    // Подразделы настроек
     document.querySelectorAll(".sub-nav-trigger").forEach(btn => {
       btn.onclick = () => openSubSettings(btn.dataset.sub);
     });
@@ -1672,7 +1684,7 @@
               ${langs.map(l => `
                 <button type="button" class="menu-row" data-lang="${l}">
                   <span>${l}</span>
-                  <span style="color:var(--accent); font-weight:700;">${appPrefs.lang === l ? "●" : "○"}</span>
+                  <span style="font-weight:700;">${appPrefs.lang === l ? "●" : "○"}</span>
                 </button>
               `).join("")}
             </div>
@@ -1696,7 +1708,6 @@
       showScreen("subSettings");
     }
 
-    // Папки на главном экране Чатов
     function renderFolderTabs() {
       const wrap = document.getElementById("folderTabsRow");
       const allTabs = ["Все", ...appPrefs.folders];
@@ -1711,7 +1722,6 @@
       });
     }
 
-    // Подписка на чаты и мгновенное локальное кэширование
     function listenMyChats() {
       if (unsubChats) unsubChats();
       const q = query(collection(db, "chats"), where("participants", "array-contains", currentUser.uid));
@@ -1831,7 +1841,6 @@
     }
     document.getElementById("chatSearchFilter").oninput = renderChatsList;
 
-    // Контекстное меню чата (0:27 MAX)
     const chatContextModal = document.getElementById("chatContextModal");
     function openChatContextMenu(chat) {
       contextTargetChat = chat;
@@ -1886,13 +1895,12 @@
       chatContextModal.classList.remove("open");
     };
 
-    // Контакты
     function renderContactsList() {
       const list = document.getElementById("contactsList");
       const filter = document.getElementById("contactSearchInput").value.trim().toLowerCase();
       const peers = cachedChats.filter(c => !c.isFavorites);
       if (!peers.length) {
-        list.innerHTML = `<div class="empty-state">Контактов пока нет.<br>Нажми синюю кнопку <b>+</b> вверху, чтобы найти человека по <b>@юзернейму</b>.</div>`;
+        list.innerHTML = `<div class="empty-state">Контактов пока нет.<br>Нажми кнопку <b>+</b> вверху, чтобы найти человека по <b>@юзернейму</b>.</div>`;
         return;
       }
       list.innerHTML = "";
@@ -1915,7 +1923,6 @@
     }
     document.getElementById("contactSearchInput").oninput = renderContactsList;
 
-    // Звонки история (0:16 MAX)
     document.getElementById("callsTabAll").onclick = () => {
       callsFilter = "all";
       document.getElementById("callsTabAll").classList.add("active");
@@ -1969,7 +1976,6 @@
       });
     }
 
-    // Поиск по @юзернейму
     const searchModal = document.getElementById("searchModal");
     const searchUsernameInput = document.getElementById("searchUsernameInput");
     const searchError = document.getElementById("searchError");
@@ -2306,7 +2312,6 @@
       }, { merge: true });
     }
 
-    // Двойное нажатие на сообщение
     const msgActionsModal = document.getElementById("msgActionsModal");
     function openMessageMenu(msgObj) {
       selectedMessage = msgObj;
@@ -2387,7 +2392,6 @@
       renderAvatarEl(document.getElementById("roomAvatar"), chatInfo.avatar, title, chatInfo.isFavorites);
       showScreen("room");
 
-      // Мгновенно подгружаем закэшированные сообщения этого чата
       const localCacheKey = `noxcool_msgs_${chatId}`;
       const cachedMsgs = JSON.parse(localStorage.getItem(localCacheKey) || "[]");
       if (cachedMsgs.length) renderMessagesList(cachedMsgs, chatInfo);
@@ -2436,7 +2440,6 @@
       area.scrollTop = area.scrollHeight;
     }
 
-    // Экран «Инфо» контакта или «Избранного» (как на 0:05 и 0:11 в MAX)
     document.getElementById("roomHeaderProfileTrigger").onclick = () => {
       if (!currentChatInfo) return;
       const isFav = Boolean(currentChatInfo.isFavorites);
@@ -2476,7 +2479,7 @@
       } else if (tab === "files") {
         const files = currentMessages.filter(m => m.type === "file" && m.fileData);
         box.innerHTML = files.length
-          ? files.map(m => `<div class="archive-item"><a href="${m.fileData}" download="${escapeHtml(m.fileName || "file")}" style="color:var(--accent); text-decoration:none;">📄 ${escapeHtml(m.fileName || "Файл")}</a></div>`).join("")
+          ? files.map(m => `<div class="archive-item"><a href="${m.fileData}" download="${escapeHtml(m.fileName || "file")}" style="color:var(--text); text-decoration:none;">📄 ${escapeHtml(m.fileName || "Файл")}</a></div>`).join("")
           : `<div class="empty-state">Нет файлов</div>`;
       } else if (tab === "audio") {
         const auds = currentMessages.filter(m => m.type === "audio" && m.audioData);
@@ -2486,7 +2489,7 @@
       } else if (tab === "links") {
         const links = currentMessages.filter(m => m.type === "text" && /(https?:\/\/[^\s]+)/i.test(m.text || ""));
         box.innerHTML = links.length
-          ? links.map(m => `<div class="archive-item" style="color:var(--accent);">${escapeHtml(m.text)}</div>`).join("")
+          ? links.map(m => `<div class="archive-item">${escapeHtml(m.text)}</div>`).join("")
           : `<div class="empty-state">Нет ссылок</div>`;
       }
     }
@@ -2532,7 +2535,6 @@
       showScreen("chats");
     };
 
-    // Настройки контакта по карандашу (0:18 MAX)
     document.getElementById("editContactPencilBtn").onclick = () => {
       if (!currentChatInfo?.peerUid) return;
       const alias = appPrefs.contactAliases[currentChatInfo.peerUid] || { firstName: currentChatInfo.title, lastName: "" };
