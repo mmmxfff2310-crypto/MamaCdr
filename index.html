@@ -73,33 +73,73 @@
       display: flex;
       flex-direction: column;
       justify-content: center;
-      padding: 28px;
-      gap: 16px;
+      padding: 24px;
+      gap: 14px;
+      overflow-y: auto;
+      overscroll-behavior: contain;
     }
     .logo-box {
-      width: 74px;
-      height: 74px;
+      width: 72px;
+      height: 72px;
       border-radius: 22px;
       background: linear-gradient(135deg, #2b85ff, #00d2ff);
       display: flex;
       align-items: center;
       justify-content: center;
-      font-size: 34px;
+      font-size: 32px;
       font-weight: 800;
       color: #fff;
       box-shadow: 0 10px 30px rgba(43, 133, 255, 0.35);
+      flex-shrink: 0;
     }
-    .auth-title { font-size: 28px; font-weight: 700; }
+    .auth-title { font-size: 26px; font-weight: 700; }
     .auth-sub { font-size: 14px; color: var(--text-muted); line-height: 1.4; }
 
-    .input-group { display: flex; flex-direction: column; gap: 10px; }
+    .avatar-picker-row {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      padding: 6px 0;
+    }
+    .avatar-preview {
+      width: 68px;
+      height: 68px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #2b85ff, #6c5ce7);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 26px;
+      font-weight: 700;
+      color: #fff;
+      overflow: hidden;
+      flex-shrink: 0;
+      border: 2px solid #2b85ff;
+    }
+    .avatar-preview img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+    .btn-small {
+      background: rgba(43, 133, 255, 0.16);
+      color: var(--accent);
+      border: none;
+      border-radius: 12px;
+      padding: 10px 14px;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .input-group { display: flex; flex-direction: column; gap: 8px; }
     .input-group label { font-size: 13px; color: var(--text-muted); }
     input {
       background: var(--surface);
       border: 1px solid #243240;
       border-radius: 14px;
-      padding: 15px 16px;
-      font-size: 17px;
+      padding: 14px 16px;
+      font-size: 16px;
       color: var(--text);
       outline: none;
       width: 100%;
@@ -123,14 +163,6 @@
 
     .error-text { color: var(--danger); font-size: 13px; min-height: 18px; }
     .ok-text { color: var(--success); font-size: 13px; min-height: 18px; }
-
-    #recaptcha-container {
-      position: fixed;
-      left: -9999px;
-      top: -9999px;
-      opacity: 0;
-      pointer-events: none;
-    }
 
     .header {
       padding: calc(var(--safe-top) + 8px) 16px 12px;
@@ -186,20 +218,26 @@
       font-size: 18px;
       flex-shrink: 0;
       color: #fff;
+      overflow: hidden;
+    }
+    .avatar.fav-avatar {
+      background: linear-gradient(135deg, #2b85ff, #1665d8);
+    }
+    .avatar img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+    .fav-flag-svg {
+      width: 48%;
+      height: 48%;
+      display: block;
     }
     .chat-info { flex: 1; min-width: 0; }
     .chat-top { display: flex; justify-content: space-between; margin-bottom: 4px; }
     .chat-name { font-weight: 600; font-size: 16px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
     .chat-time { font-size: 12px; color: var(--text-muted); }
     .chat-last { font-size: 14px; color: var(--text-muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-
-    .empty-state {
-      text-align: center;
-      padding: 60px 24px;
-      color: var(--text-muted);
-      font-size: 15px;
-      line-height: 1.5;
-    }
 
     .messages-area {
       flex: 1;
@@ -219,6 +257,7 @@
       font-size: 15px;
       line-height: 1.4;
       word-wrap: break-word;
+      cursor: pointer;
     }
     .msg.out {
       align-self: flex-end;
@@ -229,6 +268,12 @@
       align-self: flex-start;
       background: var(--msg-in);
       border-bottom-left-radius: 4px;
+    }
+    .msg-forwarded {
+      font-size: 12px;
+      color: #9ec5ff;
+      margin-bottom: 4px;
+      font-weight: 600;
     }
     .msg img {
       max-width: 100%;
@@ -329,78 +374,97 @@
     .modal {
       background: var(--surface);
       border-radius: 20px;
-      padding: 22px;
+      padding: 20px;
       width: 100%;
       max-width: 380px;
       display: flex;
       flex-direction: column;
-      gap: 14px;
+      gap: 10px;
+      max-height: 80vh;
+      overflow-y: auto;
     }
+    .menu-action-btn {
+      background: var(--surface-hover);
+      color: var(--text);
+      border: none;
+      border-radius: 12px;
+      padding: 13px 14px;
+      font-size: 15px;
+      text-align: left;
+      cursor: pointer;
+      width: 100%;
+    }
+    .menu-action-btn:active { background: #2a3947; }
+    .menu-action-btn.danger { color: var(--danger); }
   </style>
 </head>
 <body>
 
-  <!-- 1. ВХОД ПО НОМЕРУ И КОДУ -->
+  <!-- 1. ВХОД / РЕГИСТРАЦИЯ ПО ПОЧТЕ -->
   <div id="authScreen" class="screen active">
     <div class="auth-container">
       <div class="logo-box">N</div>
       <div class="auth-title">NoxCool</div>
-      <div class="auth-sub">Введи номер телефона для входа</div>
+      <div class="auth-sub">Введи почту и пароль, чтобы войти или зарегистрироваться</div>
 
-      <div id="stepPhone" class="input-group">
-        <label>Номер телефона</label>
-        <input type="tel" id="phoneInput" value="+7 (" inputmode="tel" autocomplete="tel" />
-        <button id="sendSmsBtn" class="btn">Получить код в СМС</button>
-      </div>
-
-      <div id="stepCode" class="input-group" style="display:none;">
-        <label>Код из СМС (6 цифр)</label>
-        <input type="number" id="codeInput" placeholder="••••••" inputmode="numeric" />
-        <button id="verifyCodeBtn" class="btn">Подтвердить код</button>
-        <button id="backPhoneBtn" class="btn btn-ghost">Изменить номер</button>
+      <div class="input-group">
+        <label>Электронная почта</label>
+        <input type="email" id="emailInput" placeholder="name@mail.ru" autocomplete="email" />
+        <label>Пароль (минимум 6 символов)</label>
+        <input type="password" id="passwordInput" placeholder="••••••" autocomplete="current-password" />
+        <button id="emailAuthBtn" class="btn">Продолжить</button>
       </div>
 
       <div id="authError" class="error-text"></div>
     </div>
   </div>
 
-  <!-- 2. ЭКРАН «СДЕЛАТЬ НИКНЕЙМ» ПОСЛЕ ВХОДА -->
-  <div id="nicknameScreen" class="screen">
+  <!-- 2. ОБЯЗАТЕЛЬНАЯ НАСТРОЙКА ПРОФИЛЯ СРАЗУ ПОСЛЕ ВХОДА -->
+  <div id="setupScreen" class="screen">
     <div class="auth-container">
-      <div class="auth-title">Сделать никнейм</div>
-      <div class="auth-sub">Придумай никнейм, по которому тебя будут узнавать в чатах. Позже его можно изменить в настройках.</div>
+      <div class="auth-title">Создай профиль</div>
+      <div class="auth-sub">Обязательно поставь аватарку, никнейм и юзернейм — по юзернейму тебя будут находить через поиск.</div>
 
-      <div class="input-group">
-        <label>Никнейм</label>
-        <input type="text" id="setupNicknameInput" placeholder="Например: max_cool" maxlength="32" />
-        <button id="saveSetupNicknameBtn" class="btn">Сохранить никнейм</button>
+      <input type="file" id="setupAvatarFile" accept="image/*" style="display:none;" />
+      <div class="avatar-picker-row">
+        <div id="setupAvatarPreview" class="avatar-preview">N</div>
+        <button type="button" id="setupPickAvatarBtn" class="btn-small">Поставить аватарку</button>
       </div>
 
-      <div id="setupNickError" class="error-text"></div>
+      <div class="input-group">
+        <label>Никнейм (обязательно)</label>
+        <input type="text" id="setupNicknameInput" placeholder="Например: Макс" maxlength="32" />
+
+        <label>Юзернейм для поиска (обязательно, латиница/цифры/_)</label>
+        <input type="text" id="setupUsernameInput" placeholder="например: max_cool" maxlength="24" autocapitalize="none" />
+
+        <button id="saveSetupBtn" class="btn">Сохранить профиль</button>
+      </div>
+
+      <div id="setupError" class="error-text"></div>
     </div>
   </div>
-
-  <div id="recaptcha-container"></div>
 
   <!-- 3. СПИСОК ЧАТОВ -->
   <div id="chatsScreen" class="screen">
     <div class="header">
-      <div>
-        <div class="header-title">NoxCool</div>
-        <div id="myProfileSub" style="font-size:12px; color:var(--text-muted);"></div>
+      <div style="display:flex; align-items:center; gap:10px; min-width:0;">
+        <div id="headerAvatar" class="avatar" style="width:40px; height:40px; font-size:15px;">N</div>
+        <div style="min-width:0;">
+          <div class="header-title">NoxCool</div>
+          <div id="myProfileSub" style="font-size:12px; color:var(--text-muted); white-space:nowrap; overflow:hidden; text-overflow:ellipsis;"></div>
+        </div>
       </div>
       <div style="display:flex; gap:8px;">
-        <button id="newChatBtn" class="icon-btn" title="Новый чат">+</button>
+        <button id="newChatBtn" class="icon-btn" title="Поиск по @юзернейму">+</button>
         <button id="openSettingsBtn" class="icon-btn" style="font-size:13px; width:auto; padding:0 12px; border-radius:18px;">Настройки</button>
       </div>
     </div>
 
-    <div id="chatList" class="chat-list">
-      <div class="empty-state">Загрузка чатов...</div>
-    </div>
+    <div id="chatList" class="chat-list"></div>
   </div>
 
-  <!-- 4. НАСТРОЙКИ (ИЗМЕНЕНИЕ НИКНЕЙМА И ВЫХОД) -->
+  <!-- 4. НАСТРОЙКИ -->
   <div id="settingsScreen" class="screen">
     <div class="header">
       <div style="display:flex; align-items:center; gap:10px;">
@@ -410,10 +474,20 @@
     </div>
 
     <div class="settings-body">
+      <input type="file" id="settingsAvatarFile" accept="image/*" style="display:none;" />
+      <div class="avatar-picker-row">
+        <div id="settingsAvatarPreview" class="avatar-preview">N</div>
+        <button type="button" id="settingsPickAvatarBtn" class="btn-small">Изменить аватарку</button>
+      </div>
+
       <div class="input-group">
         <label>Никнейм</label>
-        <input type="text" id="settingsNicknameInput" placeholder="Новый никнейм" maxlength="32" />
-        <button id="updateNicknameBtn" class="btn">Изменить никнейм</button>
+        <input type="text" id="settingsNicknameInput" placeholder="Никнейм" maxlength="32" />
+
+        <label>Юзернейм (@username)</label>
+        <input type="text" id="settingsUsernameInput" placeholder="username" maxlength="24" autocapitalize="none" />
+
+        <button id="updateProfileBtn" class="btn">Сохранить изменения</button>
       </div>
       <div id="settingsStatus" class="ok-text"></div>
       <div id="settingsError" class="error-text"></div>
@@ -426,9 +500,10 @@
     <div class="header">
       <div style="display:flex; align-items:center; gap:10px; min-width:0;">
         <button id="backChatsBtn" class="icon-btn" style="font-size:18px;">←</button>
+        <div id="roomAvatar" class="avatar" style="width:38px; height:38px; font-size:15px;">U</div>
         <div style="min-width:0;">
           <div id="roomTitle" class="header-title" style="font-size:17px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">Чат</div>
-          <div id="roomSub" style="font-size:12px; color:var(--success);">в сети</div>
+          <div id="roomSub" style="font-size:12px; color:var(--success);"></div>
         </div>
       </div>
     </div>
@@ -445,12 +520,12 @@
     </form>
   </div>
 
-  <!-- МОДАЛКА: ПОИСК ПО НОМЕРУ -->
+  <!-- МОДАЛКА: ПОИСК ПО @ЮЗЕРНЕЙМУ -->
   <div id="searchModal" class="modal-backdrop">
     <div class="modal">
-      <h3>Новый чат по номеру</h3>
-      <p style="font-size:13px; color:var(--text-muted);">Введи номер телефона пользователя NoxCool:</p>
-      <input type="tel" id="searchPhoneInput" value="+7 (" inputmode="tel" />
+      <h3>Найти по юзернейму</h3>
+      <p style="font-size:13px; color:var(--text-muted);">Введи <b>@юзернейм</b> собеседника</p>
+      <input type="text" id="searchUsernameInput" placeholder="@username" autocapitalize="none" />
       <div id="searchError" class="error-text"></div>
       <div style="display:flex; gap:8px;">
         <button id="cancelSearchBtn" class="btn btn-ghost">Отмена</button>
@@ -459,12 +534,33 @@
     </div>
   </div>
 
+  <!-- МОДАЛКА: ДЕЙСТВИЯ ПО ДВОЙНОМУ НАЖАТИЮ НА СООБЩЕНИЕ -->
+  <div id="msgActionsModal" class="modal-backdrop">
+    <div class="modal">
+      <h3 style="margin-bottom:4px;">Действия с сообщением</h3>
+      <button type="button" id="copyMsgBtn" class="menu-action-btn">📋 Копировать</button>
+      <button type="button" id="favMsgBtn" class="menu-action-btn">В избранное</button>
+      <button type="button" id="forwardMsgBtn" class="menu-action-btn">↪ Переслать</button>
+      <button type="button" id="deleteMsgBtn" class="menu-action-btn danger">🗑 Удалить</button>
+      <button type="button" id="closeMsgMenuBtn" class="btn btn-ghost">Отмена</button>
+    </div>
+  </div>
+
+  <!-- МОДАЛКА: ВЫБОР ЧАТА ДЛЯ ПЕРЕСЫЛКИ -->
+  <div id="forwardTargetModal" class="modal-backdrop">
+    <div class="modal">
+      <h3>Переслать в чат</h3>
+      <div id="forwardTargetsList" style="display:flex; flex-direction:column; gap:8px;"></div>
+      <button type="button" id="cancelForwardBtn" class="btn btn-ghost">Отмена</button>
+    </div>
+  </div>
+
   <script type="module">
     import { initializeApp } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js";
     import {
       getAuth,
-      RecaptchaVerifier,
-      signInWithPhoneNumber,
+      signInWithEmailAndPassword,
+      createUserWithEmailAndPassword,
       onAuthStateChanged,
       signOut
     } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js";
@@ -474,6 +570,7 @@
       setDoc,
       getDoc,
       getDocs,
+      deleteDoc,
       collection,
       query,
       where,
@@ -502,53 +599,54 @@
       navigator.serviceWorker.register("./sw.js").catch(() => {});
     }
 
-    function applyRuPhoneMask(inputEl) {
-      const format = (val) => {
-        let digits = val.replace(/\D/g, "");
-        if (digits.startsWith("7") || digits.startsWith("8")) {
-          digits = digits.slice(1);
-        }
-        digits = digits.slice(0, 10);
-        let res = "+7 (";
-        if (digits.length > 0) res += digits.slice(0, 3);
-        if (digits.length >= 3) res += ") " + digits.slice(3, 6);
-        if (digits.length >= 6) res += "-" + digits.slice(6, 8);
-        if (digits.length >= 8) res += "-" + digits.slice(8, 10);
-        return res;
-      };
+    const FAV_FLAG_SVG = `<svg class="fav-flag-svg" viewBox="0 0 24 24" fill="#ffffff" xmlns="http://www.w3.org/2000/svg"><path d="M6 3C4.89543 3 4 3.89543 4 5V21L12 16.5L20 21V5C20 3.89543 19.1046 3 18 3H6Z"/></svg>`;
 
-      inputEl.addEventListener("input", () => {
-        inputEl.value = format(inputEl.value);
-      });
+    function getFavoritesChatId(uid) {
+      return `fav_${uid}`;
+    }
 
-      inputEl.addEventListener("keydown", (e) => {
-        if ((e.key === "Backspace" || e.key === "Delete") && inputEl.selectionStart <= 4) {
-          e.preventDefault();
-        }
-      });
+    function normalizeUsername(raw) {
+      return raw.trim().replace(/^@+/, "").toLowerCase().replace(/[^a-z0-9_]/g, "");
+    }
 
-      inputEl.addEventListener("focus", () => {
-        if (!inputEl.value.startsWith("+7 (")) {
-          inputEl.value = "+7 (";
-        }
+    function compressImage(file, maxDim = 600, quality = 0.72) {
+      return new Promise((resolve) => {
+        const reader = new FileReader();
+        reader.onload = (e) => {
+          const img = new Image();
+          img.onload = () => {
+            const canvas = document.createElement("canvas");
+            let w = img.width;
+            let h = img.height;
+            if (w > maxDim || h > maxDim) {
+              if (w > h) { h = Math.round(h * maxDim / w); w = maxDim; }
+              else { w = Math.round(w * maxDim / h); h = maxDim; }
+            }
+            canvas.width = w;
+            canvas.height = h;
+            canvas.getContext("2d").drawImage(img, 0, 0, w, h);
+            resolve(canvas.toDataURL("image/jpeg", quality));
+          };
+          img.src = e.target.result;
+        };
+        reader.readAsDataURL(file);
       });
     }
 
-    function getCleanPhone(masked) {
-      let digits = masked.replace(/\D/g, "");
-      if (digits.startsWith("8")) digits = "7" + digits.slice(1);
-      if (!digits.startsWith("7")) digits = "7" + digits;
-      return "+" + digits.slice(0, 11);
+    function renderAvatarEl(el, avatarData, fallbackLetter, isFav = false) {
+      el.classList.toggle("fav-avatar", Boolean(isFav));
+      if (isFav) {
+        el.innerHTML = FAV_FLAG_SVG;
+      } else if (avatarData) {
+        el.innerHTML = `<img src="${avatarData}" alt="Аватар" />`;
+      } else {
+        el.textContent = (fallbackLetter || "N").slice(0, 1).toUpperCase();
+      }
     }
-
-    const phoneInput = document.getElementById("phoneInput");
-    const searchPhoneInput = document.getElementById("searchPhoneInput");
-    applyRuPhoneMask(phoneInput);
-    applyRuPhoneMask(searchPhoneInput);
 
     const screens = {
       auth: document.getElementById("authScreen"),
-      nickname: document.getElementById("nicknameScreen"),
+      setup: document.getElementById("setupScreen"),
       chats: document.getElementById("chatsScreen"),
       settings: document.getElementById("settingsScreen"),
       room: document.getElementById("roomScreen")
@@ -558,29 +656,26 @@
       screens[name].classList.add("active");
     };
 
-    const codeInput = document.getElementById("codeInput");
-    const sendSmsBtn = document.getElementById("sendSmsBtn");
-    const verifyCodeBtn = document.getElementById("verifyCodeBtn");
-    const backPhoneBtn = document.getElementById("backPhoneBtn");
+    const emailInput = document.getElementById("emailInput");
+    const passwordInput = document.getElementById("passwordInput");
+    const emailAuthBtn = document.getElementById("emailAuthBtn");
     const authError = document.getElementById("authError");
-    const stepPhone = document.getElementById("stepPhone");
-    const stepCode = document.getElementById("stepCode");
 
-    let confirmationResult = null;
     let currentUser = null;
     let currentProfile = null;
     let currentChatId = null;
+    let currentPeerInfo = null;
+    let cachedChats = [];
     let unsubChats = null;
     let unsubMessages = null;
     let lastKnownMsgIds = new Set();
 
-    function getRecaptcha() {
-      if (!window.recaptchaVerifier) {
-        window.recaptchaVerifier = new RecaptchaVerifier(auth, "recaptcha-container", {
-          size: "invisible"
-        });
-      }
-      return window.recaptchaVerifier;
+    let setupAvatarData = "";
+    let settingsAvatarData = "";
+    let selectedMessage = null;
+
+    function isProfileComplete(p) {
+      return Boolean(p && p.nickname && p.username);
     }
 
     async function requestPermissionsAfterLogin() {
@@ -598,122 +693,140 @@
       } catch (_) {}
     }
 
-    sendSmsBtn.onclick = async () => {
-      authError.textContent = "";
-      const phone = getCleanPhone(phoneInput.value);
-      if (phone.length < 12) {
-        authError.textContent = "Введи все 10 цифр номера после +7";
-        return;
-      }
-      sendSmsBtn.disabled = true;
-      sendSmsBtn.textContent = "Отправляем код...";
-      try {
-        const verifier = getRecaptcha();
-        confirmationResult = await signInWithPhoneNumber(auth, phone, verifier);
-        stepPhone.style.display = "none";
-        stepCode.style.display = "flex";
-      } catch (err) {
-        authError.textContent = "Ошибка отправки СМС: " + err.message;
-        if (window.recaptchaVerifier) {
-          window.recaptchaVerifier.clear();
-          window.recaptchaVerifier = null;
-        }
-      } finally {
-        sendSmsBtn.disabled = false;
-        sendSmsBtn.textContent = "Получить код в СМС";
-      }
-    };
-
-    verifyCodeBtn.onclick = async () => {
-      authError.textContent = "";
-      const code = codeInput.value.trim();
-      if (code.length < 6) {
-        authError.textContent = "Введи 6-значный код";
-        return;
-      }
-      verifyCodeBtn.disabled = true;
-      verifyCodeBtn.textContent = "Проверяем...";
-      try {
-        const result = await confirmationResult.confirm(code);
-        const user = result.user;
-        const userRef = doc(db, "users", user.uid);
-        const snap = await getDoc(userRef);
-        const existing = snap.exists() ? snap.data() : {};
-
-        await setDoc(userRef, {
-          uid: user.uid,
-          phone: user.phoneNumber,
-          nickname: existing.nickname || "",
-          name: existing.nickname || user.phoneNumber,
+    async function ensureFavoritesChatExists() {
+      const favId = getFavoritesChatId(currentUser.uid);
+      const favRef = doc(db, "chats", favId);
+      const snap = await getDoc(favRef);
+      if (!snap.exists()) {
+        await setDoc(favRef, {
+          isFavorites: true,
+          ownerUid: currentUser.uid,
+          participants: [currentUser.uid],
+          lastMessage: "Сохраняй сюда важные сообщения и фото",
           updatedAt: serverTimestamp()
-        }, { merge: true });
-
-        await requestPermissionsAfterLogin();
-
-        if (!existing.nickname) {
-          document.getElementById("setupNicknameInput").value = "";
-          document.getElementById("setupNickError").textContent = "";
-          showScreen("nickname");
-        } else {
-          currentProfile = { ...existing, uid: user.uid, phone: user.phoneNumber };
-          renderProfileHeader();
-          showScreen("chats");
-          listenMyChats();
-        }
-      } catch (err) {
-        authError.textContent = "Неверный код: " + err.message;
-      } finally {
-        verifyCodeBtn.disabled = false;
-        verifyCodeBtn.textContent = "Подтвердить код";
+        });
       }
-    };
+    }
 
-    backPhoneBtn.onclick = () => {
-      stepCode.style.display = "none";
-      stepPhone.style.display = "flex";
+    emailAuthBtn.onclick = async () => {
       authError.textContent = "";
-    };
+      const email = emailInput.value.trim();
+      const pass = passwordInput.value;
 
-    document.getElementById("saveSetupNicknameBtn").onclick = async () => {
-      const nick = document.getElementById("setupNicknameInput").value.trim();
-      const errEl = document.getElementById("setupNickError");
-      errEl.textContent = "";
-      if (nick.length < 2) {
-        errEl.textContent = "Никнейм должен содержать минимум 2 символа";
+      if (!email || !email.includes("@")) {
+        authError.textContent = "Введи корректную почту";
         return;
       }
-      await setDoc(doc(db, "users", currentUser.uid), {
+      if (pass.length < 6) {
+        authError.textContent = "Пароль должен содержать минимум 6 символов";
+        return;
+      }
+
+      emailAuthBtn.disabled = true;
+      emailAuthBtn.textContent = "Входим...";
+
+      try {
+        await signInWithEmailAndPassword(auth, email, pass);
+        await requestPermissionsAfterLogin();
+      } catch (err) {
+        if (err.code === "auth/user-not-found" || err.code === "auth/invalid-credential") {
+          try {
+            await createUserWithEmailAndPassword(auth, email, pass);
+            await requestPermissionsAfterLogin();
+          } catch (regErr) {
+            if (regErr.code === "auth/email-already-in-use") {
+              authError.textContent = "Неверный пароль для этой почты";
+            } else {
+              authError.textContent = "Ошибка: " + regErr.message;
+            }
+          }
+        } else {
+          authError.textContent = "Ошибка входа: " + err.message;
+        }
+      } finally {
+        emailAuthBtn.disabled = false;
+        emailAuthBtn.textContent = "Продолжить";
+      }
+    };
+
+    document.getElementById("setupPickAvatarBtn").onclick = () => {
+      document.getElementById("setupAvatarFile").value = "";
+      document.getElementById("setupAvatarFile").click();
+    };
+    document.getElementById("setupAvatarFile").onchange = async (e) => {
+      const f = e.target.files[0];
+      if (!f) return;
+      setupAvatarData = await compressImage(f, 360, 0.75);
+      renderAvatarEl(document.getElementById("setupAvatarPreview"), setupAvatarData, document.getElementById("setupNicknameInput").value || "N");
+    };
+
+    document.getElementById("saveSetupBtn").onclick = async () => {
+      const errEl = document.getElementById("setupError");
+      errEl.textContent = "";
+
+      const nick = document.getElementById("setupNicknameInput").value.trim();
+      const uname = normalizeUsername(document.getElementById("setupUsernameInput").value);
+
+      if (!setupAvatarData) {
+        errEl.textContent = "Поставь аватарку — это обязательно";
+        return;
+      }
+      if (nick.length < 2) {
+        errEl.textContent = "Введи никнейм (минимум 2 символа)";
+        return;
+      }
+      if (uname.length < 3) {
+        errEl.textContent = "Юзернейм должен содержать минимум 3 символа (a-z, 0-9, _)";
+        return;
+      }
+
+      const unameCheck = await getDocs(query(collection(db, "users"), where("username", "==", uname)));
+      if (!unameCheck.empty && unameCheck.docs[0].id !== currentUser.uid) {
+        errEl.textContent = "Этот юзернейм уже занят другим пользователем";
+        return;
+      }
+
+      const profileDoc = {
+        uid: currentUser.uid,
+        email: currentUser.email,
+        avatar: setupAvatarData,
         nickname: nick,
         name: nick,
+        username: uname,
         updatedAt: serverTimestamp()
-      }, { merge: true });
-
-      currentProfile = {
-        uid: currentUser.uid,
-        phone: currentUser.phoneNumber,
-        nickname: nick,
-        name: nick
       };
+
+      await setDoc(doc(db, "users", currentUser.uid), profileDoc, { merge: true });
+      await ensureFavoritesChatExists();
+      currentProfile = { ...profileDoc };
       renderProfileHeader();
       showScreen("chats");
       listenMyChats();
     };
 
     function renderProfileHeader() {
-      const label = currentProfile?.nickname || currentUser.phoneNumber;
-      document.getElementById("myProfileSub").textContent = `${label} • ${currentUser.phoneNumber}`;
+      const nick = currentProfile?.nickname || currentUser.email;
+      const uname = currentProfile?.username ? `@${currentProfile.username}` : "";
+      document.getElementById("myProfileSub").textContent = `${nick} • ${uname}`;
+      renderAvatarEl(document.getElementById("headerAvatar"), currentProfile?.avatar, nick);
     }
 
     onAuthStateChanged(auth, async (user) => {
       if (user) {
         currentUser = user;
         const snap = await getDoc(doc(db, "users", user.uid));
-        const profile = snap.exists() ? snap.data() : { nickname: "", phone: user.phoneNumber };
-        currentProfile = { ...profile, uid: user.uid, phone: user.phoneNumber };
+        const profile = snap.exists() ? snap.data() : {};
+        currentProfile = { ...profile, uid: user.uid, email: user.email };
 
-        if (!profile.nickname) {
-          showScreen("nickname");
+        if (!isProfileComplete(profile)) {
+          setupAvatarData = profile.avatar || "";
+          renderAvatarEl(document.getElementById("setupAvatarPreview"), setupAvatarData, profile.nickname || "N");
+          document.getElementById("setupNicknameInput").value = profile.nickname || "";
+          document.getElementById("setupUsernameInput").value = profile.username || "";
+          document.getElementById("setupError").textContent = "";
+          showScreen("setup");
         } else {
+          await ensureFavoritesChatExists();
           renderProfileHeader();
           showScreen("chats");
           listenMyChats();
@@ -721,26 +834,41 @@
       } else {
         currentUser = null;
         currentProfile = null;
+        cachedChats = [];
         if (unsubChats) unsubChats();
         if (unsubMessages) unsubMessages();
         showScreen("auth");
       }
     });
 
-    // Настройки: изменение никнейма и выход
     document.getElementById("openSettingsBtn").onclick = () => {
+      settingsAvatarData = currentProfile?.avatar || "";
+      renderAvatarEl(document.getElementById("settingsAvatarPreview"), settingsAvatarData, currentProfile?.nickname || "N");
       document.getElementById("settingsNicknameInput").value = currentProfile?.nickname || "";
+      document.getElementById("settingsUsernameInput").value = currentProfile?.username || "";
       document.getElementById("settingsStatus").textContent = "";
       document.getElementById("settingsError").textContent = "";
       showScreen("settings");
+    };
+
+    document.getElementById("settingsPickAvatarBtn").onclick = () => {
+      document.getElementById("settingsAvatarFile").value = "";
+      document.getElementById("settingsAvatarFile").click();
+    };
+    document.getElementById("settingsAvatarFile").onchange = async (e) => {
+      const f = e.target.files[0];
+      if (!f) return;
+      settingsAvatarData = await compressImage(f, 360, 0.75);
+      renderAvatarEl(document.getElementById("settingsAvatarPreview"), settingsAvatarData, document.getElementById("settingsNicknameInput").value || "N");
     };
 
     document.getElementById("backFromSettingsBtn").onclick = () => {
       showScreen("chats");
     };
 
-    document.getElementById("updateNicknameBtn").onclick = async () => {
+    document.getElementById("updateProfileBtn").onclick = async () => {
       const nick = document.getElementById("settingsNicknameInput").value.trim();
+      const uname = normalizeUsername(document.getElementById("settingsUsernameInput").value);
       const statusEl = document.getElementById("settingsStatus");
       const errEl = document.getElementById("settingsError");
       statusEl.textContent = "";
@@ -750,17 +878,31 @@
         errEl.textContent = "Никнейм должен содержать минимум 2 символа";
         return;
       }
+      if (uname.length < 3) {
+        errEl.textContent = "Юзернейм должен содержать минимум 3 символа (a-z, 0-9, _)";
+        return;
+      }
+
+      const unameCheck = await getDocs(query(collection(db, "users"), where("username", "==", uname)));
+      if (!unameCheck.empty && unameCheck.docs[0].id !== currentUser.uid) {
+        errEl.textContent = "Этот юзернейм уже занят";
+        return;
+      }
 
       await setDoc(doc(db, "users", currentUser.uid), {
+        avatar: settingsAvatarData,
         nickname: nick,
         name: nick,
+        username: uname,
         updatedAt: serverTimestamp()
       }, { merge: true });
 
+      currentProfile.avatar = settingsAvatarData;
       currentProfile.nickname = nick;
       currentProfile.name = nick;
+      currentProfile.username = uname;
       renderProfileHeader();
-      statusEl.textContent = "Никнейм сохранён";
+      statusEl.textContent = "Профиль обновлён";
     };
 
     document.getElementById("logoutBtn").onclick = () => signOut(auth);
@@ -774,29 +916,58 @@
 
       unsubChats = onSnapshot(q, (snapshot) => {
         const chatList = document.getElementById("chatList");
-        if (snapshot.empty) {
-          chatList.innerHTML = `<div class="empty-state">Чатов пока нет.<br>Нажми <b>+</b> вверху, чтобы найти собеседника по номеру телефона.</div>`;
-          return;
+        const allChats = [];
+        snapshot.forEach(docSnap => allChats.push({ id: docSnap.id, ...docSnap.data() }));
+
+        const favId = getFavoritesChatId(currentUser.uid);
+        let favChat = allChats.find(c => c.id === favId || c.isFavorites);
+        if (!favChat) {
+          favChat = {
+            id: favId,
+            isFavorites: true,
+            title: "Избранное",
+            subtitle: "Личные сохранённые сообщения",
+            lastMessage: "Сохраняй сюда важные сообщения и фото",
+            updatedAt: null
+          };
+        } else {
+          favChat = {
+            ...favChat,
+            id: favId,
+            isFavorites: true,
+            title: "Избранное",
+            subtitle: "Личные сохранённые сообщения"
+          };
         }
 
-        const chats = [];
-        snapshot.forEach(docSnap => chats.push({ id: docSnap.id, ...docSnap.data() }));
-        chats.sort((a, b) => (b.updatedAt?.seconds || 0) - (a.updatedAt?.seconds || 0));
+        const otherChats = allChats
+          .filter(c => c.id !== favId && !c.isFavorites)
+          .sort((a, b) => (b.updatedAt?.seconds || 0) - (a.updatedAt?.seconds || 0))
+          .map(chat => {
+            const peerUid = chat.participants.find(id => id !== currentUser.uid);
+            const peerInfo = (chat.participantInfo && chat.participantInfo[peerUid]) || { name: "Пользователь", username: "", avatar: "" };
+            const peerTitle = peerInfo.nickname || peerInfo.name || peerInfo.username || "Пользователь";
+            return {
+              ...chat,
+              title: peerTitle,
+              subtitle: peerInfo.username ? `@${peerInfo.username}` : "",
+              avatar: peerInfo.avatar || ""
+            };
+          });
 
+        cachedChats = [favChat, ...otherChats];
         chatList.innerHTML = "";
-        chats.forEach(chat => {
-          const peerUid = chat.participants.find(id => id !== currentUser.uid);
-          const peerInfo = (chat.participantInfo && chat.participantInfo[peerUid]) || { name: "Пользователь", phone: "" };
-          const peerTitle = peerInfo.nickname || peerInfo.name || peerInfo.phone || "Пользователь";
+
+        cachedChats.forEach(chat => {
           const timeStr = chat.updatedAt
             ? new Date(chat.updatedAt.seconds * 1000).toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" })
             : "";
 
-          if (chat.lastSenderId && chat.lastSenderId !== currentUser.uid && chat.lastMsgId && !lastKnownMsgIds.has(chat.lastMsgId)) {
+          if (!chat.isFavorites && chat.lastSenderId && chat.lastSenderId !== currentUser.uid && chat.lastMsgId && !lastKnownMsgIds.has(chat.lastMsgId)) {
             lastKnownMsgIds.add(chat.lastMsgId);
             if ("Notification" in window && Notification.permission === "granted" && document.hidden) {
               navigator.serviceWorker.ready.then(reg => {
-                reg.showNotification(peerTitle, {
+                reg.showNotification(chat.title, {
                   body: chat.lastMessage || "Новое сообщение",
                   icon: "https://cdn-icons-png.flaticon.com/512/1041/1041916.png"
                 });
@@ -806,68 +977,87 @@
 
           const item = document.createElement("div");
           item.className = "chat-item";
+          const avatarHtml = chat.isFavorites
+            ? FAV_FLAG_SVG
+            : (chat.avatar ? `<img src="${chat.avatar}" alt="Аватар" />` : chat.title.slice(0, 1).toUpperCase());
+
           item.innerHTML = `
-            <div class="avatar">${peerTitle.slice(0, 1).toUpperCase()}</div>
+            <div class="avatar ${chat.isFavorites ? "fav-avatar" : ""}">${avatarHtml}</div>
             <div class="chat-info">
               <div class="chat-top">
-                <div class="chat-name">${escapeHtml(peerTitle)}</div>
+                <div class="chat-name">${escapeHtml(chat.title)}</div>
                 <div class="chat-time">${timeStr}</div>
               </div>
               <div class="chat-last">${escapeHtml(chat.lastMessage || "Нет сообщений")}</div>
             </div>
           `;
-          item.onclick = () => openChat(chat.id, { ...peerInfo, title: peerTitle });
+          item.onclick = () => openChat(chat.id, chat);
           chatList.appendChild(item);
         });
       });
     }
 
     const searchModal = document.getElementById("searchModal");
+    const searchUsernameInput = document.getElementById("searchUsernameInput");
     const searchError = document.getElementById("searchError");
 
     document.getElementById("newChatBtn").onclick = () => {
       searchError.textContent = "";
-      searchPhoneInput.value = "+7 (";
+      searchUsernameInput.value = "@";
       searchModal.classList.add("open");
     };
     document.getElementById("cancelSearchBtn").onclick = () => searchModal.classList.remove("open");
 
     document.getElementById("startChatBtn").onclick = async () => {
       searchError.textContent = "";
-      const targetPhone = getCleanPhone(searchPhoneInput.value);
-      if (targetPhone.length < 12) {
-        searchError.textContent = "Введи полный номер телефона";
-        return;
-      }
-      if (targetPhone === currentUser.phoneNumber) {
-        searchError.textContent = "Нельзя написать самому себе";
+      const targetUname = normalizeUsername(searchUsernameInput.value);
+      if (targetUname.length < 3) {
+        searchError.textContent = "Введи корректный @юзернейм (минимум 3 символа)";
         return;
       }
 
-      const usersQ = query(collection(db, "users"), where("phone", "==", targetPhone));
-      const snap = await getDocs(usersQ);
-
+      const snap = await getDocs(query(collection(db, "users"), where("username", "==", targetUname)));
       if (snap.empty) {
-        searchError.textContent = "Этот номер ещё не зарегистрирован в NoxCool";
+        searchError.textContent = "Пользователь с таким юзернеймом не найден";
         return;
       }
 
       const peerDoc = snap.docs[0].data();
-      const myNick = currentProfile?.nickname || currentUser.phoneNumber;
-      const peerTitle = peerDoc.nickname || peerDoc.name || peerDoc.phone;
+      if (peerDoc.uid === currentUser.uid) {
+        searchError.textContent = "Для личных заметок используй чат «Избранное»";
+        return;
+      }
+
+      const myTitle = currentProfile?.nickname || currentProfile?.username || currentUser.email;
+      const peerTitle = peerDoc.nickname || peerDoc.name || peerDoc.username || "Пользователь";
 
       const chatId = [currentUser.uid, peerDoc.uid].sort().join("_");
       await setDoc(doc(db, "chats", chatId), {
         participants: [currentUser.uid, peerDoc.uid],
         participantInfo: {
-          [currentUser.uid]: { name: myNick, nickname: myNick, phone: currentUser.phoneNumber },
-          [peerDoc.uid]: { name: peerTitle, nickname: peerDoc.nickname || "", phone: peerDoc.phone }
+          [currentUser.uid]: {
+            name: myTitle,
+            nickname: currentProfile?.nickname || "",
+            username: currentProfile?.username || "",
+            avatar: currentProfile?.avatar || ""
+          },
+          [peerDoc.uid]: {
+            name: peerTitle,
+            nickname: peerDoc.nickname || "",
+            username: peerDoc.username || "",
+            avatar: peerDoc.avatar || ""
+          }
         },
         updatedAt: serverTimestamp()
       }, { merge: true });
 
       searchModal.classList.remove("open");
-      openChat(chatId, { ...peerDoc, title: peerTitle });
+      openChat(chatId, {
+        title: peerTitle,
+        subtitle: peerDoc.username ? `@${peerDoc.username}` : "",
+        avatar: peerDoc.avatar || "",
+        isFavorites: false
+      });
     };
 
     const messageInput = document.getElementById("messageInput");
@@ -887,36 +1077,11 @@
       galleryInput.click();
     };
 
-    function compressImage(file) {
-      return new Promise((resolve) => {
-        const reader = new FileReader();
-        reader.onload = (e) => {
-          const img = new Image();
-          img.onload = () => {
-            const canvas = document.createElement("canvas");
-            const maxDim = 900;
-            let w = img.width;
-            let h = img.height;
-            if (w > maxDim || h > maxDim) {
-              if (w > h) { h = Math.round(h * maxDim / w); w = maxDim; }
-              else { w = Math.round(w * maxDim / h); h = maxDim; }
-            }
-            canvas.width = w;
-            canvas.height = h;
-            canvas.getContext("2d").drawImage(img, 0, 0, w, h);
-            resolve(canvas.toDataURL("image/jpeg", 0.72));
-          };
-          img.src = e.target.result;
-        };
-        reader.readAsDataURL(file);
-      });
-    }
-
     galleryInput.onchange = async (e) => {
       const file = e.target.files[0];
       if (!file || !currentChatId) return;
-      const base64Img = await compressImage(file);
-      await sendMessagePayload({ type: "image", imageData: base64Img }, "📷 Фото");
+      const base64Img = await compressImage(file, 900, 0.72);
+      await sendMessageToChat(currentChatId, { type: "image", imageData: base64Img }, "📷 Фото");
     };
 
     let mediaRecorder = null;
@@ -938,7 +1103,7 @@
             const blob = new Blob(audioChunks, { type: mediaRecorder.mimeType || "audio/mp4" });
             const reader = new FileReader();
             reader.onloadend = async () => {
-              await sendMessagePayload({ type: "audio", audioData: reader.result }, "🎤 Голосовое сообщение");
+              await sendMessageToChat(currentChatId, { type: "audio", audioData: reader.result }, "🎤 Голосовое сообщение");
             };
             reader.readAsDataURL(blob);
           };
@@ -957,25 +1122,114 @@
       }
     };
 
-    async function sendMessagePayload(payload, previewText) {
-      const msgRef = await addDoc(collection(db, "chats", currentChatId, "messages"), {
+    function getPreviewForPayload(payload) {
+      if (payload.type === "image") return "📷 Фото";
+      if (payload.type === "audio") return "🎤 Голосовое сообщение";
+      return payload.text || "Сообщение";
+    }
+
+    async function sendMessageToChat(targetChatId, payload, previewText) {
+      const msgRef = await addDoc(collection(db, "chats", targetChatId, "messages"), {
         senderId: currentUser.uid,
         ...payload,
         createdAt: serverTimestamp()
       });
 
-      await setDoc(doc(db, "chats", currentChatId), {
-        lastMessage: previewText,
+      await setDoc(doc(db, "chats", targetChatId), {
+        lastMessage: previewText || getPreviewForPayload(payload),
         lastSenderId: currentUser.uid,
         lastMsgId: msgRef.id,
         updatedAt: serverTimestamp()
       }, { merge: true });
     }
 
-    function openChat(chatId, peerInfo) {
+    const msgActionsModal = document.getElementById("msgActionsModal");
+    const copyMsgBtn = document.getElementById("copyMsgBtn");
+    const favMsgBtn = document.getElementById("favMsgBtn");
+    const forwardMsgBtn = document.getElementById("forwardMsgBtn");
+    const deleteMsgBtn = document.getElementById("deleteMsgBtn");
+    const closeMsgMenuBtn = document.getElementById("closeMsgMenuBtn");
+
+    function openMessageMenu(msgObj) {
+      selectedMessage = msgObj;
+      copyMsgBtn.style.display = msgObj.type === "text" ? "block" : "none";
+      favMsgBtn.style.display = currentChatId === getFavoritesChatId(currentUser.uid) ? "none" : "block";
+      msgActionsModal.classList.add("open");
+    }
+
+    closeMsgMenuBtn.onclick = () => {
+      msgActionsModal.classList.remove("open");
+      selectedMessage = null;
+    };
+
+    copyMsgBtn.onclick = async () => {
+      if (!selectedMessage || selectedMessage.type !== "text") return;
+      try {
+        await navigator.clipboard.writeText(selectedMessage.text || "");
+      } catch (_) {}
+      msgActionsModal.classList.remove("open");
+    };
+
+    favMsgBtn.onclick = async () => {
+      if (!selectedMessage) return;
+      const favId = getFavoritesChatId(currentUser.uid);
+      const payload = {
+        type: selectedMessage.type || "text",
+        text: selectedMessage.text || "",
+        imageData: selectedMessage.imageData || "",
+        audioData: selectedMessage.audioData || "",
+        forwardedFrom: currentPeerInfo?.title || "Чат"
+      };
+      await sendMessageToChat(favId, payload, getPreviewForPayload(payload));
+      msgActionsModal.classList.remove("open");
+    };
+
+    const forwardTargetModal = document.getElementById("forwardTargetModal");
+    const forwardTargetsList = document.getElementById("forwardTargetsList");
+    document.getElementById("cancelForwardBtn").onclick = () => forwardTargetModal.classList.remove("open");
+
+    forwardMsgBtn.onclick = () => {
+      if (!selectedMessage) return;
+      msgActionsModal.classList.remove("open");
+      forwardTargetsList.innerHTML = "";
+
+      cachedChats.forEach(targetChat => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "menu-action-btn";
+        btn.textContent = targetChat.isFavorites ? "Избранное" : `💬 ${targetChat.title}`;
+        btn.onclick = async () => {
+          const payload = {
+            type: selectedMessage.type || "text",
+            text: selectedMessage.text || "",
+            imageData: selectedMessage.imageData || "",
+            audioData: selectedMessage.audioData || "",
+            forwardedFrom: currentPeerInfo?.title || "Чат"
+          };
+          await sendMessageToChat(targetChat.id, payload, getPreviewForPayload(payload));
+          forwardTargetModal.classList.remove("open");
+          selectedMessage = null;
+        };
+        forwardTargetsList.appendChild(btn);
+      });
+
+      forwardTargetModal.classList.add("open");
+    };
+
+    deleteMsgBtn.onclick = async () => {
+      if (!selectedMessage || !currentChatId) return;
+      await deleteDoc(doc(db, "chats", currentChatId, "messages", selectedMessage.id));
+      msgActionsModal.classList.remove("open");
+      selectedMessage = null;
+    };
+
+    function openChat(chatId, chatInfo) {
       currentChatId = chatId;
-      document.getElementById("roomTitle").textContent = peerInfo.title || peerInfo.nickname || peerInfo.name || "Чат";
-      document.getElementById("roomSub").textContent = peerInfo.phone || "";
+      currentPeerInfo = chatInfo;
+      const title = chatInfo.title || "Чат";
+      document.getElementById("roomTitle").textContent = title;
+      document.getElementById("roomSub").textContent = chatInfo.subtitle || (chatInfo.isFavorites ? "Личные сохранённые сообщения" : "");
+      renderAvatarEl(document.getElementById("roomAvatar"), chatInfo.avatar, title, chatInfo.isFavorites);
       showScreen("room");
 
       if (unsubMessages) unsubMessages();
@@ -988,14 +1242,19 @@
         const area = document.getElementById("messagesArea");
         area.innerHTML = "";
         snap.forEach(mDoc => {
-          const m = mDoc.data();
-          const isOut = m.senderId === currentUser.uid;
+          const m = { id: mDoc.id, ...mDoc.data() };
+          const isOut = chatInfo.isFavorites || m.senderId === currentUser.uid;
           const time = m.createdAt
             ? new Date(m.createdAt.seconds * 1000).toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" })
             : "...";
 
           const div = document.createElement("div");
           div.className = `msg ${isOut ? "out" : "in"}`;
+          div.ondblclick = () => openMessageMenu(m);
+
+          const fwdHtml = m.forwardedFrom
+            ? `<div class="msg-forwarded">↪ Переслано из: ${escapeHtml(m.forwardedFrom)}</div>`
+            : "";
 
           let contentHtml = "";
           if (m.type === "image" && m.imageData) {
@@ -1006,7 +1265,7 @@
             contentHtml = `<div>${escapeHtml(m.text || "")}</div>`;
           }
 
-          div.innerHTML = `${contentHtml}<div class="msg-meta">${time}</div>`;
+          div.innerHTML = `${fwdHtml}${contentHtml}<div class="msg-meta">${time}</div>`;
           area.appendChild(div);
         });
         area.scrollTop = area.scrollHeight;
@@ -1016,6 +1275,7 @@
     document.getElementById("backChatsBtn").onclick = () => {
       if (unsubMessages) unsubMessages();
       currentChatId = null;
+      currentPeerInfo = null;
       showScreen("chats");
     };
 
@@ -1026,7 +1286,7 @@
       messageInput.value = "";
       sendBtn.style.display = "none";
       micBtn.style.display = "flex";
-      await sendMessagePayload({ type: "text", text }, text);
+      await sendMessageToChat(currentChatId, { type: "text", text }, text);
     };
 
     function escapeHtml(str) {
