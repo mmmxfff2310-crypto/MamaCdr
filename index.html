@@ -501,6 +501,40 @@
       background-size: 200px 200px, cover;
     }
 
+    /* ПАНЕЛЬ МАССОВОГО УДАЛЕНИЯ */
+    .select-mode-bar {
+      display: none;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 10px 14px;
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      flex-shrink: 0;
+      z-index: 6;
+    }
+    .select-mode-bar.active { display: flex; }
+    .select-mode-count {
+      font-size: 16px;
+      font-weight: 700;
+      color: var(--text);
+    }
+    .select-mode-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .btn-delete-selected {
+      background: #ef4444 !important;
+      color: #ffffff !important;
+      border: none;
+      border-radius: 12px;
+      padding: 9px 14px;
+      font-size: 14px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
     /* УВЕЛИЧЕННЫЕ СООБЩЕНИЯ */
     .messages-area {
       flex: 1;
@@ -512,6 +546,38 @@
       flex-direction: column;
       gap: 14px;
     }
+    .msg-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      width: 100%;
+    }
+    .msg-row.out { justify-content: flex-end; }
+    .msg-row.in { justify-content: flex-start; }
+    .msg-row.select-mode { cursor: pointer; }
+    .msg-check-circle {
+      width: 26px;
+      height: 26px;
+      border-radius: 50%;
+      border: 2px solid #9ca3af;
+      background: rgba(20, 22, 27, 0.55);
+      color: #ffffff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 14px;
+      font-weight: 700;
+      flex-shrink: 0;
+    }
+    .msg-row.selected .msg-check-circle {
+      background: var(--accent);
+      border-color: var(--accent);
+    }
+    .msg-row.selected .msg {
+      outline: 2.5px solid var(--accent);
+      filter: brightness(1.08);
+    }
+
     .msg {
       max-width: 90%;
       padding: 14px 18px;
@@ -521,7 +587,7 @@
       word-wrap: break-word;
       cursor: pointer;
       animation: msgPopIn 0.24s cubic-bezier(0.22, 1, 0.36, 1) both;
-      transition: transform 0.14s cubic-bezier(0.22, 1, 0.36, 1), filter 0.14s ease;
+      transition: transform 0.14s cubic-bezier(0.22, 1, 0.36, 1), filter 0.14s ease, outline 0.12s ease;
     }
     .msg:active {
       transform: scale(0.95);
@@ -878,7 +944,7 @@
     input:checked + .slider { background-color: var(--accent); }
     input:checked + .slider:before { transform: translateX(20px); }
 
-    /* ЭКРАН ЗВОНКА ТОЧНО ПО ПРИМЕРУ */
+    /* ЭКРАН ЗВОНКА */
     .call-screen {
       position: fixed;
       inset: 0;
@@ -1527,6 +1593,14 @@
       </div>
     </div>
 
+    <div id="selectModeBar" class="select-mode-bar">
+      <span id="selectModeCount" class="select-mode-count">Выбрано: 0</span>
+      <div class="select-mode-actions">
+        <button type="button" id="deleteSelectedMsgsBtn" class="btn-delete-selected">🗑 Удалить</button>
+        <button type="button" id="cancelSelectModeBtn" class="btn-small">Отмена</button>
+      </div>
+    </div>
+
     <div id="messagesArea" class="messages-area chat-wallpaper"></div>
 
     <div id="replyEditBanner" class="reply-edit-banner">
@@ -1617,7 +1691,7 @@
     </div>
   </div>
 
-  <!-- 12. ЭКРАН ЗВОНКА ПО ПРИМЕРУ -->
+  <!-- 12. ЭКРАН ЗВОНКА -->
   <div id="callScreen" class="call-screen">
     <div class="call-topbar">
       <button type="button" id="minimizeCallBtn" class="call-top-btn" title="Свернуть">
@@ -1725,6 +1799,7 @@
       <button type="button" id="replyMsgBtn" class="menu-action-btn">↩ Ответить</button>
       <button type="button" id="editMsgBtn" class="menu-action-btn">✏️ Редактировать</button>
       <button type="button" id="forwardMsgBtn" class="menu-action-btn">↪ Переслать</button>
+      <button type="button" id="selectMultiMsgBtn" class="menu-action-btn">☑️ Выбрать несколько</button>
       <button type="button" id="markUnreadMsgBtn" class="menu-action-btn">💬 Отметить непрочитанным</button>
       <button type="button" id="copyMsgBtn" class="menu-action-btn">📋 Копировать текст</button>
       <button type="button" id="favMsgBtn" class="menu-action-btn">🔖 В избранное</button>
@@ -2050,6 +2125,57 @@
     let contextTargetChat = null;
     let activeFolder = "Все";
     let callsFilter = "all";
+
+    let isMultiSelectMode = false;
+    let selectedMsgIds = new Set();
+
+    const selectModeBar = document.getElementById("selectModeBar");
+    const selectModeCount = document.getElementById("selectModeCount");
+    const deleteSelectedMsgsBtn = document.getElementById("deleteSelectedMsgsBtn");
+    const cancelSelectModeBtn = document.getElementById("cancelSelectModeBtn");
+
+    function updateSelectModeUI() {
+      selectModeBar.classList.toggle("active", isMultiSelectMode);
+      selectModeCount.textContent = `Выбрано: ${selectedMsgIds.size}`;
+      deleteSelectedMsgsBtn.disabled = selectedMsgIds.size === 0;
+    }
+
+    function enterMultiSelectMode(initialMsgId = null) {
+      isMultiSelectMode = true;
+      selectedMsgIds.clear();
+      if (initialMsgId) selectedMsgIds.add(initialMsgId);
+      updateSelectModeUI();
+      if (currentChatInfo) renderMessagesList(currentMessages, currentChatInfo);
+    }
+
+    function exitMultiSelectMode() {
+      isMultiSelectMode = false;
+      selectedMsgIds.clear();
+      updateSelectModeUI();
+      if (currentChatInfo) renderMessagesList(currentMessages, currentChatInfo);
+    }
+
+    cancelSelectModeBtn.onclick = exitMultiSelectMode;
+
+    deleteSelectedMsgsBtn.onclick = async () => {
+      if (!currentChatId || selectedMsgIds.size === 0) return;
+      const idsToDelete = [...selectedMsgIds];
+      for (const msgId of idsToDelete) {
+        await deleteDoc(doc(db, "chats", currentChatId, "messages", msgId)).catch(() => {});
+      }
+      const remaining = currentMessages.filter(m => !idsToDelete.includes(m.id));
+      currentMessages = remaining;
+      localStorage.setItem(`noxcool_msgs_${currentChatId}`, JSON.stringify(remaining.slice(-80)));
+
+      const lastRemaining = remaining[remaining.length - 1];
+      await setDoc(doc(db, "chats", currentChatId), {
+        lastMessage: lastRemaining ? getPreviewForPayload(lastRemaining) : "Нет сообщений",
+        lastMsgId: lastRemaining ? lastRemaining.id : "",
+        updatedAt: serverTimestamp()
+      }, { merge: true }).catch(() => {});
+
+      exitMultiSelectMode();
+    };
 
     function isProfileComplete(p) { return Boolean(p && p.nickname && p.username); }
 
@@ -3596,6 +3722,13 @@
       msgActionsModal.classList.add("open");
     }
 
+    document.getElementById("selectMultiMsgBtn").onclick = () => {
+      const targetId = selectedMessage?.id || null;
+      msgActionsModal.classList.remove("open");
+      selectedMessage = null;
+      enterMultiSelectMode(targetId);
+    };
+
     document.querySelectorAll(".reaction-emoji-btn").forEach(btn => {
       btn.onclick = async () => {
         if (!selectedMessage || !currentChatId) return;
@@ -3705,6 +3838,9 @@
 
     function openChat(chatId, chatInfo) {
       stopCurrentVoicePlayback();
+      isMultiSelectMode = false;
+      selectedMsgIds.clear();
+      updateSelectModeUI();
       replyToMessage = null;
       editingMessage = null;
       updateReplyEditBanner();
@@ -3724,7 +3860,10 @@
 
       const localCacheKey = `noxcool_msgs_${chatId}`;
       const cachedMsgs = JSON.parse(localStorage.getItem(localCacheKey) || "[]");
-      if (cachedMsgs.length) renderMessagesList(cachedMsgs, chatInfo);
+      if (cachedMsgs.length) {
+        currentMessages = cachedMsgs;
+        renderMessagesList(cachedMsgs, chatInfo);
+      }
 
       if (unsubMessages) unsubMessages();
       const msgQ = query(collection(db, "chats", chatId, "messages"), orderBy("createdAt", "asc"));
@@ -3759,10 +3898,36 @@
         const isOut = chatInfo.isFavorites || m.senderId === currentUser?.uid;
         const time = m.createdSec ? new Date(m.createdSec * 1000).toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" }) : "";
         const isVoice = m.type === "audio" && m.audioData;
+        const isChecked = selectedMsgIds.has(m.id);
+
+        const row = document.createElement("div");
+        row.className = `msg-row ${isOut ? "out" : "in"} ${isMultiSelectMode ? "select-mode" : ""} ${isChecked ? "selected" : ""}`;
+
+        if (isMultiSelectMode) {
+          const checkEl = document.createElement("div");
+          checkEl.className = "msg-check-circle";
+          checkEl.textContent = isChecked ? "✓" : "";
+          row.appendChild(checkEl);
+        }
 
         const div = document.createElement("div");
         div.className = `msg ${isOut ? "out" : "in"} ${isVoice ? "voice-msg-bubble" : ""}`;
-        div.ondblclick = () => openMessageMenu(m);
+
+        const toggleSelection = (ev) => {
+          ev.stopPropagation();
+          if (selectedMsgIds.has(m.id)) selectedMsgIds.delete(m.id);
+          else selectedMsgIds.add(m.id);
+          updateSelectModeUI();
+          renderMessagesList(currentMessages, chatInfo);
+        };
+
+        if (isMultiSelectMode) {
+          row.onclick = toggleSelection;
+          div.onclick = toggleSelection;
+        } else {
+          div.ondblclick = () => openMessageMenu(m);
+          div.oncontextmenu = (e) => { e.preventDefault(); openMessageMenu(m); };
+        }
 
         const fwdHtml = m.forwardedFrom ? `<div class="msg-forwarded">↪ Переслано из: ${escapeHtml(m.forwardedFrom)}</div>` : "";
         const replyHtml = m.replyToText ? `<div class="msg-reply-quote">${escapeHtml(m.replyToText)}</div>` : "";
@@ -3840,6 +4005,7 @@
 
           playBtn.onclick = (ev) => {
             ev.stopPropagation();
+            if (isMultiSelectMode) { toggleSelection(ev); return; }
             if (activeAudioEl && activeAudioEl !== audioEl) {
               stopCurrentVoicePlayback();
             }
@@ -3858,11 +4024,13 @@
 
           trBtn.onclick = (ev) => {
             ev.stopPropagation();
+            if (isMultiSelectMode) { toggleSelection(ev); return; }
             trBox.style.display = trBox.style.display === "none" ? "block" : "none";
           };
 
           waveEl.onclick = (ev) => {
             ev.stopPropagation();
+            if (isMultiSelectMode) { toggleSelection(ev); return; }
             const dur = isFinite(audioEl.duration) && audioEl.duration > 0 ? audioEl.duration : (m.durationSec || 0);
             if (!dur) return;
             const rect = waveEl.getBoundingClientRect();
@@ -3871,7 +4039,8 @@
           };
         }
 
-        area.appendChild(div);
+        row.appendChild(div);
+        area.appendChild(row);
       });
       area.scrollTop = area.scrollHeight;
     }
@@ -4001,6 +4170,9 @@
 
     document.getElementById("backChatsBtn").onclick = () => {
       stopCurrentVoicePlayback();
+      isMultiSelectMode = false;
+      selectedMsgIds.clear();
+      updateSelectModeUI();
       replyToMessage = null;
       editingMessage = null;
       updateReplyEditBanner();
