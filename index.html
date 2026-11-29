@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
   <title>NoxCool</title>
 
-  <!-- Настройки PWA для iPhone (ярлык на экран Домой) -->
+  <!-- Полноэкранный режим ярлыка на iPhone без кнопок браузера -->
   <link rel="manifest" href="manifest.json" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
@@ -36,42 +36,51 @@
       padding: 0;
       font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Segoe UI", Roboto, sans-serif;
       -webkit-tap-highlight-color: transparent;
+      user-select: none;
     }
 
-    body {
+    input, textarea {
+      user-select: text;
+    }
+
+    /* Жёсткая фиксация экрана, чтобы страница не ездила и не пружинила на iPhone */
+    html, body {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      overscroll-behavior: none;
       background: var(--bg);
       color: var(--text);
-      height: 100dvh;
-      overflow: hidden;
-      display: flex;
-      flex-direction: column;
+      touch-action: manipulation;
     }
 
-    /* Экраны */
     .screen {
       display: none;
       flex-direction: column;
-      height: 100%;
+      position: fixed;
+      inset: 0;
       width: 100%;
       max-width: 600px;
       margin: 0 auto;
       background: var(--bg);
-      position: relative;
+      overflow: hidden;
     }
     .screen.active { display: flex; }
 
-    /* Экран авторизации */
+    /* Экран входа */
     .auth-container {
       flex: 1;
       display: flex;
       flex-direction: column;
       justify-content: center;
       padding: 28px;
-      gap: 18px;
+      gap: 16px;
     }
     .logo-box {
-      width: 76px;
-      height: 76px;
+      width: 74px;
+      height: 74px;
       border-radius: 22px;
       background: linear-gradient(135deg, #2b85ff, #00d2ff);
       display: flex;
@@ -80,13 +89,12 @@
       font-size: 34px;
       font-weight: 800;
       color: #fff;
-      margin-bottom: 6px;
       box-shadow: 0 10px 30px rgba(43, 133, 255, 0.35);
     }
     .auth-title { font-size: 28px; font-weight: 700; }
-    .auth-sub { font-size: 15px; color: var(--text-muted); line-height: 1.4; }
+    .auth-sub { font-size: 14px; color: var(--text-muted); line-height: 1.4; }
 
-    .input-group { display: flex; flex-direction: column; gap: 8px; }
+    .input-group { display: flex; flex-direction: column; gap: 10px; }
     .input-group label { font-size: 13px; color: var(--text-muted); }
     input {
       background: var(--surface);
@@ -97,7 +105,6 @@
       color: var(--text);
       outline: none;
       width: 100%;
-      transition: border-color 0.2s;
     }
     input:focus { border-color: var(--accent); }
 
@@ -110,25 +117,33 @@
       font-size: 16px;
       font-weight: 600;
       cursor: pointer;
-      transition: background 0.15s, transform 0.1s;
       width: 100%;
     }
-    .btn:active { transform: scale(0.98); background: var(--accent-dark); }
-    .btn:disabled { opacity: 0.5; cursor: not-allowed; }
+    .btn:active { background: var(--accent-dark); }
+    .btn:disabled { opacity: 0.5; }
     .btn-ghost { background: transparent; color: var(--accent); padding: 10px; }
 
     .error-text { color: var(--danger); font-size: 13px; min-height: 18px; }
 
+    /* Скрытый контейнер reCAPTCHA, чтобы не мешал на экране */
+    #recaptcha-container {
+      position: fixed;
+      left: -9999px;
+      top: -9999px;
+      opacity: 0;
+      pointer-events: none;
+    }
+
     /* Шапка */
     .header {
-      padding: calc(var(--safe-top) + 10px) 16px 12px;
+      padding: calc(var(--safe-top) + 8px) 16px 12px;
       background: var(--surface);
       border-bottom: 1px solid var(--border);
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 12px;
-      z-index: 10;
+      flex-shrink: 0;
     }
     .header-title { font-size: 20px; font-weight: 700; }
     .icon-btn {
@@ -138,40 +153,19 @@
       width: 38px;
       height: 38px;
       border-radius: 50%;
-      font-size: 22px;
+      font-size: 20px;
       display: flex;
       align-items: center;
       justify-content: center;
       cursor: pointer;
-    }
-
-    /* Баннер уведомлений для iPhone */
-    .push-banner {
-      background: #1d2b3a;
-      padding: 10px 16px;
-      display: none;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-      font-size: 13px;
-      border-bottom: 1px solid var(--border);
-    }
-    .push-banner.show { display: flex; }
-    .push-banner button {
-      background: var(--accent);
-      color: #fff;
-      border: none;
-      border-radius: 8px;
-      padding: 6px 12px;
-      font-weight: 600;
-      font-size: 12px;
-      white-space: nowrap;
+      flex-shrink: 0;
     }
 
     /* Список чатов */
     .chat-list {
       flex: 1;
       overflow-y: auto;
+      -webkit-overflow-scrolling: touch;
       padding-bottom: var(--safe-bottom);
     }
     .chat-item {
@@ -181,7 +175,6 @@
       padding: 12px 16px;
       border-bottom: 1px solid var(--border);
       cursor: pointer;
-      transition: background 0.15s;
     }
     .chat-item:active { background: var(--surface-hover); }
     .avatar {
@@ -215,6 +208,7 @@
     .messages-area {
       flex: 1;
       overflow-y: auto;
+      -webkit-overflow-scrolling: touch;
       padding: 14px 12px;
       display: flex;
       flex-direction: column;
@@ -223,12 +217,11 @@
     }
     .msg {
       max-width: 78%;
-      padding: 9px 13px;
+      padding: 9px 12px;
       border-radius: 16px;
       font-size: 15px;
       line-height: 1.4;
       word-wrap: break-word;
-      position: relative;
     }
     .msg.out {
       align-self: flex-end;
@@ -240,6 +233,19 @@
       background: var(--msg-in);
       border-bottom-left-radius: 4px;
     }
+    .msg img {
+      max-width: 100%;
+      max-height: 260px;
+      border-radius: 12px;
+      display: block;
+      margin-bottom: 4px;
+    }
+    .msg audio {
+      max-width: 220px;
+      height: 36px;
+      display: block;
+      margin-bottom: 2px;
+    }
     .msg-meta {
       font-size: 11px;
       color: rgba(255, 255, 255, 0.55);
@@ -247,28 +253,56 @@
       margin-top: 3px;
     }
 
+    /* Нижняя панель ввода как в Max */
     .composer {
       background: var(--surface);
-      padding: 10px 12px calc(var(--safe-bottom) + 6px);
+      padding: 8px 10px calc(var(--safe-bottom) + 6px);
       display: flex;
       align-items: center;
       gap: 8px;
       border-top: 1px solid var(--border);
+      flex-shrink: 0;
     }
-    .composer input {
+    .composer input[type="text"] {
       border-radius: 20px;
-      padding: 11px 16px;
-      font-size: 15px;
+      padding: 10px 14px;
+      font-size: 16px;
       background: var(--bg);
+      flex: 1;
+      min-width: 0;
+    }
+    .action-btn {
+      background: transparent;
+      color: var(--text-muted);
+      border: none;
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      font-size: 20px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      cursor: pointer;
+    }
+    .action-btn.recording {
+      background: var(--danger);
+      color: #fff;
+      animation: pulse 1s infinite;
+    }
+    @keyframes pulse {
+      0% { transform: scale(1); }
+      50% { transform: scale(1.1); }
+      100% { transform: scale(1); }
     }
     .send-btn {
       background: var(--accent);
       color: #fff;
       border: none;
-      width: 42px;
-      height: 42px;
+      width: 40px;
+      height: 40px;
       border-radius: 50%;
-      font-size: 18px;
+      font-size: 17px;
       display: flex;
       align-items: center;
       justify-content: center;
@@ -280,7 +314,7 @@
     .modal-backdrop {
       position: fixed;
       inset: 0;
-      background: rgba(0, 0, 0, 0.7);
+      background: rgba(0, 0, 0, 0.72);
       display: none;
       align-items: center;
       justify-content: center;
@@ -298,29 +332,27 @@
       flex-direction: column;
       gap: 14px;
     }
-    .modal h3 { font-size: 19px; }
   </style>
 </head>
 <body>
 
-  <!-- 1. ЭКРАН ВХОДА ПО СМС -->
+  <!-- 1. ЭКРАН ВХОДА ПО СМС С МАСКОЙ +7 (___) ___-__-__ -->
   <div id="authScreen" class="screen active">
     <div class="auth-container">
       <div class="logo-box">N</div>
       <div class="auth-title">NoxCool</div>
-      <div class="auth-sub">Введи свой номер телефона — на него придёт настоящее СМС с кодом подтверждения.</div>
+      <div class="auth-sub">Введи номер телефона — код придёт в СМС.</div>
 
       <div id="stepPhone" class="input-group">
-        <label>Номер телефона (с кодом страны)</label>
-        <input type="tel" id="phoneInput" placeholder="+79991234567" autocomplete="tel" />
-        <input type="text" id="nameInput" placeholder="Твоё имя в NoxCool (например, Макс)" />
-        <div id="recaptcha-container"></div>
+        <label>Номер телефона</label>
+        <input type="tel" id="phoneInput" value="+7 (" inputmode="tel" autocomplete="tel" />
+        <input type="text" id="nameInput" placeholder="Твоё имя в NoxCool" />
         <button id="sendSmsBtn" class="btn">Получить код в СМС</button>
       </div>
 
       <div id="stepCode" class="input-group" style="display:none;">
         <label>Код из СМС (6 цифр)</label>
-        <input type="number" id="codeInput" placeholder="123456" inputmode="numeric" />
+        <input type="number" id="codeInput" placeholder="••••••" inputmode="numeric" />
         <button id="verifyCodeBtn" class="btn">Войти в NoxCool</button>
         <button id="backPhoneBtn" class="btn btn-ghost">Изменить номер</button>
       </div>
@@ -328,6 +360,9 @@
       <div id="authError" class="error-text"></div>
     </div>
   </div>
+
+  <!-- Скрытый технический блок reCAPTCHA -->
+  <div id="recaptcha-container"></div>
 
   <!-- 2. ЭКРАН СПИСКА ЧАТОВ -->
   <div id="chatsScreen" class="screen">
@@ -338,13 +373,8 @@
       </div>
       <div style="display:flex; gap:8px;">
         <button id="newChatBtn" class="icon-btn" title="Найти по номеру">+</button>
-        <button id="logoutBtn" class="icon-btn" style="font-size:14px;" title="Выйти">Выход</button>
+        <button id="logoutBtn" class="icon-btn" style="font-size:13px; width:auto; padding:0 12px; border-radius:18px;">Выйти</button>
       </div>
-    </div>
-
-    <div id="pushBanner" class="push-banner">
-      <span>Включи уведомления, чтобы сообщения приходили на экран iPhone</span>
-      <button id="enablePushBtn">Включить</button>
     </div>
 
     <div id="chatList" class="chat-list">
@@ -366,18 +396,23 @@
 
     <div id="messagesArea" class="messages-area"></div>
 
+    <!-- Скрытый выбор фото из галереи -->
+    <input type="file" id="galleryInput" accept="image/*" style="display:none;" />
+
     <form id="messageForm" class="composer">
+      <button type="button" id="attachBtn" class="action-btn" title="Фото из галереи">📎</button>
       <input type="text" id="messageInput" placeholder="Сообщение..." autocomplete="off" />
-      <button type="submit" class="send-btn">➤</button>
+      <button type="button" id="micBtn" class="action-btn" title="Голосовое сообщение">🎤</button>
+      <button type="submit" id="sendBtn" class="send-btn" style="display:none;">➤</button>
     </form>
   </div>
 
-  <!-- МОДАЛКА: НАЙТИ ПОЛЬЗОВАТЕЛЯ ПО НОМЕРУ -->
+  <!-- МОДАЛКА: ПОИСК ПО НОМЕРУ С МАСКОЙ +7 -->
   <div id="searchModal" class="modal-backdrop">
     <div class="modal">
       <h3>Новый чат по номеру</h3>
-      <p style="font-size:13px; color:var(--text-muted);">Введи номер телефона друга, который уже зарегистрировался в NoxCool:</p>
-      <input type="tel" id="searchPhoneInput" placeholder="+79991234567" />
+      <p style="font-size:13px; color:var(--text-muted);">Введи номер друга из NoxCool:</p>
+      <input type="tel" id="searchPhoneInput" value="+7 (" inputmode="tel" />
       <div id="searchError" class="error-text"></div>
       <div style="display:flex; gap:8px;">
         <button id="cancelSearchBtn" class="btn btn-ghost">Отмена</button>
@@ -386,7 +421,6 @@
     </div>
   </div>
 
-  <!-- ПОДКЛЮЧЕНИЕ FIREBASE (MODULAR SDK) -->
   <script type="module">
     import { initializeApp } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js";
     import {
@@ -426,12 +460,56 @@
     auth.languageCode = "ru";
     const db = getFirestore(app);
 
-    // Регистрация Service Worker для iPhone PWA
     if ("serviceWorker" in navigator) {
       navigator.serviceWorker.register("./sw.js").catch(() => {});
     }
 
-    // Элементы DOM
+    // Жёсткая маска номера телефона: +7 (XXX) XXX-XX-XX (префикс +7 нельзя стереть)
+    function applyRuPhoneMask(inputEl) {
+      const format = (val) => {
+        let digits = val.replace(/\D/g, "");
+        if (digits.startsWith("7") || digits.startsWith("8")) {
+          digits = digits.slice(1);
+        }
+        digits = digits.slice(0, 10);
+        let res = "+7 (";
+        if (digits.length > 0) res += digits.slice(0, 3);
+        if (digits.length >= 3) res += ") " + digits.slice(3, 6);
+        if (digits.length >= 6) res += "-" + digits.slice(6, 8);
+        if (digits.length >= 8) res += "-" + digits.slice(8, 10);
+        return res;
+      };
+
+      inputEl.addEventListener("input", () => {
+        inputEl.value = format(inputEl.value);
+      });
+
+      inputEl.addEventListener("keydown", (e) => {
+        if ((e.key === "Backspace" || e.key === "Delete") && inputEl.selectionStart <= 4) {
+          e.preventDefault();
+        }
+      });
+
+      inputEl.addEventListener("focus", () => {
+        if (!inputEl.value.startsWith("+7 (")) {
+          inputEl.value = "+7 (";
+        }
+      });
+    }
+
+    function getCleanPhone(masked) {
+      let digits = masked.replace(/\D/g, "");
+      if (digits.startsWith("8")) digits = "7" + digits.slice(1);
+      if (!digits.startsWith("7")) digits = "7" + digits;
+      return "+" + digits.slice(0, 11);
+    }
+
+    const phoneInput = document.getElementById("phoneInput");
+    const searchPhoneInput = document.getElementById("searchPhoneInput");
+    applyRuPhoneMask(phoneInput);
+    applyRuPhoneMask(searchPhoneInput);
+
+    // Навигация экранов
     const screens = {
       auth: document.getElementById("authScreen"),
       chats: document.getElementById("chatsScreen"),
@@ -442,7 +520,6 @@
       screens[name].classList.add("active");
     };
 
-    const phoneInput = document.getElementById("phoneInput");
     const nameInput = document.getElementById("nameInput");
     const codeInput = document.getElementById("codeInput");
     const sendSmsBtn = document.getElementById("sendSmsBtn");
@@ -459,50 +536,53 @@
     let unsubMessages = null;
     let lastKnownMsgIds = new Set();
 
-    // Проверка разрешения уведомлений на iPhone
-    const pushBanner = document.getElementById("pushBanner");
-    const enablePushBtn = document.getElementById("enablePushBtn");
-    if ("Notification" in window && Notification.permission === "default") {
-      pushBanner.classList.add("show");
-    }
-    enablePushBtn.onclick = async () => {
-      const perm = await Notification.requestPermission();
-      if (perm === "granted") {
-        pushBanner.classList.remove("show");
-        new Notification("NoxCool", { body: "Уведомления успешно включены!" });
+    // Инициализация невидимой reCAPTCHA (нужна Firebase SDK под капотом)
+    function getRecaptcha() {
+      if (!window.recaptchaVerifier) {
+        window.recaptchaVerifier = new RecaptchaVerifier(auth, "recaptcha-container", {
+          size: "invisible"
+        });
       }
-    };
-
-    // Нормализация номера телефона (+79991234567)
-    function normalizePhone(raw) {
-      let digits = raw.replace(/\D/g, "");
-      if (digits.startsWith("8") && digits.length === 11) {
-        digits = "7" + digits.slice(1);
-      }
-      return "+" + digits;
+      return window.recaptchaVerifier;
     }
 
-    // Инициализация невидимой reCAPTCHA для отправки СМС
-    window.recaptchaVerifier = new RecaptchaVerifier(auth, "recaptcha-container", {
-      size: "invisible"
-    });
+    // Запрос разрешений сразу после авторизации (Уведомления + Микрофон)
+    async function requestPermissionsAfterLogin() {
+      try {
+        if ("Notification" in window && Notification.permission === "default") {
+          await Notification.requestPermission();
+        }
+      } catch (_) {}
 
-    // Шаг 1: Отправка реального СМС
+      try {
+        if (navigator.mediaDevices && navigator.mediaDevices.getUserMedia) {
+          const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+          stream.getTracks().forEach(track => track.stop());
+        }
+      } catch (_) {}
+    }
+
+    // Шаг 1: Отправка СМС
     sendSmsBtn.onclick = async () => {
       authError.textContent = "";
-      const phone = normalizePhone(phoneInput.value.trim());
-      if (phone.length < 11) {
-        authError.textContent = "Введи корректный номер с кодом страны (например, +79991234567)";
+      const phone = getCleanPhone(phoneInput.value);
+      if (phone.length < 12) {
+        authError.textContent = "Введи все 10 цифр номера после +7";
         return;
       }
       sendSmsBtn.disabled = true;
       sendSmsBtn.textContent = "Отправляем СМС...";
       try {
-        confirmationResult = await signInWithPhoneNumber(auth, phone, window.recaptchaVerifier);
+        const verifier = getRecaptcha();
+        confirmationResult = await signInWithPhoneNumber(auth, phone, verifier);
         stepPhone.style.display = "none";
         stepCode.style.display = "flex";
       } catch (err) {
-        authError.textContent = "Ошибка СМС: " + err.message;
+        authError.textContent = "Ошибка отправки СМС: " + err.message;
+        if (window.recaptchaVerifier) {
+          window.recaptchaVerifier.clear();
+          window.recaptchaVerifier = null;
+        }
       } finally {
         sendSmsBtn.disabled = false;
         sendSmsBtn.textContent = "Получить код в СМС";
@@ -518,18 +598,19 @@
         return;
       }
       verifyCodeBtn.disabled = true;
-      verifyCodeBtn.textContent = "Проверяем...";
+      verifyCodeBtn.textContent = "Входим...";
       try {
         const result = await confirmationResult.confirm(code);
         const user = result.user;
-        const displayName = nameInput.value.trim() || user.phoneNumber;
-        // Сохраняем профиль пользователя в Firestore, чтобы его можно было найти по номеру
+        const displayName = nameInput.value.trim() || phoneInput.value;
         await setDoc(doc(db, "users", user.uid), {
           uid: user.uid,
           phone: user.phoneNumber,
           name: displayName,
           updatedAt: serverTimestamp()
         }, { merge: true });
+
+        await requestPermissionsAfterLogin();
       } catch (err) {
         authError.textContent = "Неверный код: " + err.message;
       } finally {
@@ -544,13 +625,13 @@
       authError.textContent = "";
     };
 
-    // Отслеживание состояния входа
+    // Сохранение сессии и авто-вход
     onAuthStateChanged(auth, async (user) => {
       if (user) {
         currentUser = user;
         const userSnap = await getDoc(doc(db, "users", user.uid));
         const profile = userSnap.exists() ? userSnap.data() : { name: user.phoneNumber, phone: user.phoneNumber };
-        document.getElementById("myProfileSub").textContent = `${profile.name} (${profile.phone})`;
+        document.getElementById("myProfileSub").textContent = `${profile.name} • ${profile.phone}`;
         showScreen("chats");
         listenMyChats();
       } else {
@@ -563,7 +644,7 @@
 
     document.getElementById("logoutBtn").onclick = () => signOut(auth);
 
-    // Загрузка списка реальных чатов из Firestore
+    // Список чатов в реальном времени
     function listenMyChats() {
       const q = query(
         collection(db, "chats"),
@@ -573,7 +654,7 @@
       unsubChats = onSnapshot(q, (snapshot) => {
         const chatList = document.getElementById("chatList");
         if (snapshot.empty) {
-          chatList.innerHTML = `<div class="empty-state">У тебя пока нет чатов.<br>Нажми <b>+</b> вверху, чтобы найти друга по номеру телефона!</div>`;
+          chatList.innerHTML = `<div class="empty-state">Чатов пока нет.<br>Нажми <b>+</b> вверху, чтобы найти друга по номеру телефона!</div>`;
           return;
         }
 
@@ -589,7 +670,6 @@
             ? new Date(chat.updatedAt.seconds * 1000).toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" })
             : "";
 
-          // Уведомление при новом входящем сообщении
           if (chat.lastSenderId && chat.lastSenderId !== currentUser.uid && chat.lastMsgId && !lastKnownMsgIds.has(chat.lastMsgId)) {
             lastKnownMsgIds.add(chat.lastMsgId);
             if ("Notification" in window && Notification.permission === "granted" && document.hidden) {
@@ -608,10 +688,10 @@
             <div class="avatar">${peerInfo.name.slice(0, 1).toUpperCase()}</div>
             <div class="chat-info">
               <div class="chat-top">
-                <div class="chat-name">${peerInfo.name}</div>
+                <div class="chat-name">${escapeHtml(peerInfo.name)}</div>
                 <div class="chat-time">${timeStr}</div>
               </div>
-              <div class="chat-last">${chat.lastMessage || "Нет сообщений"}</div>
+              <div class="chat-last">${escapeHtml(chat.lastMessage || "Нет сообщений")}</div>
             </div>
           `;
           item.onclick = () => openChat(chat.id, peerInfo);
@@ -620,23 +700,26 @@
       });
     }
 
-    // Поиск собеседника по номеру телефона
+    // Поиск по номеру телефона
     const searchModal = document.getElementById("searchModal");
-    const searchPhoneInput = document.getElementById("searchPhoneInput");
     const searchError = document.getElementById("searchError");
 
     document.getElementById("newChatBtn").onclick = () => {
       searchError.textContent = "";
-      searchPhoneInput.value = "";
+      searchPhoneInput.value = "+7 (";
       searchModal.classList.add("open");
     };
     document.getElementById("cancelSearchBtn").onclick = () => searchModal.classList.remove("open");
 
     document.getElementById("startChatBtn").onclick = async () => {
       searchError.textContent = "";
-      const targetPhone = normalizePhone(searchPhoneInput.value.trim());
+      const targetPhone = getCleanPhone(searchPhoneInput.value);
+      if (targetPhone.length < 12) {
+        searchError.textContent = "Введи полный номер телефона";
+        return;
+      }
       if (targetPhone === currentUser.phoneNumber) {
-        searchError.textContent = "Нельзя создать чат с самим собой";
+        searchError.textContent = "Нельзя написать самому себе";
         return;
       }
 
@@ -644,7 +727,7 @@
       const snap = await getDocs(usersQ);
 
       if (snap.empty) {
-        searchError.textContent = "Пользователь с таким номером ещё не вошёл в NoxCool";
+        searchError.textContent = "Этот номер ещё не зарегистрирован в NoxCool";
         return;
       }
 
@@ -652,7 +735,6 @@
       const mySnap = await getDoc(doc(db, "users", currentUser.uid));
       const myDoc = mySnap.data();
 
-      // Единый ID чата для двух пользователей
       const chatId = [currentUser.uid, peerDoc.uid].sort().join("_");
       await setDoc(doc(db, "chats", chatId), {
         participants: [currentUser.uid, peerDoc.uid],
@@ -667,7 +749,113 @@
       openChat(chatId, peerDoc);
     };
 
-    // Открытие комнаты чата и подписка на сообщения в реальном времени
+    // Переписка (текст, фото из галереи, голосовые)
+    const messageInput = document.getElementById("messageInput");
+    const sendBtn = document.getElementById("sendBtn");
+    const micBtn = document.getElementById("micBtn");
+    const attachBtn = document.getElementById("attachBtn");
+    const galleryInput = document.getElementById("galleryInput");
+
+    // Переключение кнопки микрофона / отправки текста как в Max
+    messageInput.addEventListener("input", () => {
+      const hasText = messageInput.value.trim().length > 0;
+      sendBtn.style.display = hasText ? "flex" : "none";
+      micBtn.style.display = hasText ? "none" : "flex";
+    });
+
+    // Кнопка скрепки -> сразу открывает галерею iPhone
+    attachBtn.onclick = () => {
+      galleryInput.value = "";
+      galleryInput.click();
+    };
+
+    // Сжатие фото перед сохранением в Firestore, чтобы не упереться в лимит 1 МБ
+    function compressImage(file) {
+      return new Promise((resolve) => {
+        const reader = new FileReader();
+        reader.onload = (e) => {
+          const img = new Image();
+          img.onload = () => {
+            const canvas = document.createElement("canvas");
+            const maxDim = 900;
+            let w = img.width;
+            let h = img.height;
+            if (w > maxDim || h > maxDim) {
+              if (w > h) { h = Math.round(h * maxDim / w); w = maxDim; }
+              else { w = Math.round(w * maxDim / h); h = maxDim; }
+            }
+            canvas.width = w;
+            canvas.height = h;
+            canvas.getContext("2d").drawImage(img, 0, 0, w, h);
+            resolve(canvas.toDataURL("image/jpeg", 0.72));
+          };
+          img.src = e.target.result;
+        };
+        reader.readAsDataURL(file);
+      });
+    }
+
+    galleryInput.onchange = async (e) => {
+      const file = e.target.files[0];
+      if (!file || !currentChatId) return;
+      const base64Img = await compressImage(file);
+      await sendMessagePayload({ type: "image", imageData: base64Img }, "📷 Фото");
+    };
+
+    // Запись голосовых сообщений по нажатию на микрофон
+    let mediaRecorder = null;
+    let audioChunks = [];
+    let isRecording = false;
+
+    micBtn.onclick = async () => {
+      if (!currentChatId) return;
+      if (!isRecording) {
+        try {
+          const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+          mediaRecorder = new MediaRecorder(stream);
+          audioChunks = [];
+          mediaRecorder.ondataavailable = (e) => {
+            if (e.data.size > 0) audioChunks.push(e.data);
+          };
+          mediaRecorder.onstop = async () => {
+            stream.getTracks().forEach(t => t.stop());
+            const blob = new Blob(audioChunks, { type: mediaRecorder.mimeType || "audio/mp4" });
+            const reader = new FileReader();
+            reader.onloadend = async () => {
+              await sendMessagePayload({ type: "audio", audioData: reader.result }, "🎤 Голосовое сообщение");
+            };
+            reader.readAsDataURL(blob);
+          };
+          mediaRecorder.start();
+          isRecording = true;
+          micBtn.classList.add("recording");
+          messageInput.placeholder = "Запись голосового... Нажми 🎤 чтобы отправить";
+        } catch (err) {
+          alert("Нет доступа к микрофону: " + err.message);
+        }
+      } else {
+        mediaRecorder.stop();
+        isRecording = false;
+        micBtn.classList.remove("recording");
+        messageInput.placeholder = "Сообщение...";
+      }
+    };
+
+    async function sendMessagePayload(payload, previewText) {
+      const msgRef = await addDoc(collection(db, "chats", currentChatId, "messages"), {
+        senderId: currentUser.uid,
+        ...payload,
+        createdAt: serverTimestamp()
+      });
+
+      await setDoc(doc(db, "chats", currentChatId), {
+        lastMessage: previewText,
+        lastSenderId: currentUser.uid,
+        lastMsgId: msgRef.id,
+        updatedAt: serverTimestamp()
+      }, { merge: true });
+    }
+
     function openChat(chatId, peerInfo) {
       currentChatId = chatId;
       document.getElementById("roomTitle").textContent = peerInfo.name;
@@ -692,10 +880,17 @@
 
           const div = document.createElement("div");
           div.className = `msg ${isOut ? "out" : "in"}`;
-          div.innerHTML = `
-            <div>${escapeHtml(m.text)}</div>
-            <div class="msg-meta">${time}</div>
-          `;
+
+          let contentHtml = "";
+          if (m.type === "image" && m.imageData) {
+            contentHtml = `<img src="${m.imageData}" alt="Фото" />`;
+          } else if (m.type === "audio" && m.audioData) {
+            contentHtml = `<audio controls src="${m.audioData}"></audio>`;
+          } else {
+            contentHtml = `<div>${escapeHtml(m.text || "")}</div>`;
+          }
+
+          div.innerHTML = `${contentHtml}<div class="msg-meta">${time}</div>`;
           area.appendChild(div);
         });
         area.scrollTop = area.scrollHeight;
@@ -708,26 +903,14 @@
       showScreen("chats");
     };
 
-    // Отправка сообщения в Firestore
     document.getElementById("messageForm").onsubmit = async (e) => {
       e.preventDefault();
-      const input = document.getElementById("messageInput");
-      const text = input.value.trim();
+      const text = messageInput.value.trim();
       if (!text || !currentChatId) return;
-      input.value = "";
-
-      const msgRef = await addDoc(collection(db, "chats", currentChatId, "messages"), {
-        senderId: currentUser.uid,
-        text: text,
-        createdAt: serverTimestamp()
-      });
-
-      await setDoc(doc(db, "chats", currentChatId), {
-        lastMessage: text,
-        lastSenderId: currentUser.uid,
-        lastMsgId: msgRef.id,
-        updatedAt: serverTimestamp()
-      }, { merge: true });
+      messageInput.value = "";
+      sendBtn.style.display = "none";
+      micBtn.style.display = "flex";
+      await sendMessagePayload({ type: "text", text }, text);
     };
 
     function escapeHtml(str) {
