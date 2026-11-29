@@ -21,7 +21,6 @@
       --accent-dark: #2563eb;
       --text: #f5f7fa;
       --text-muted: #8c919a;
-      --online: #34d399;
       --msg-out: #234578;
       --msg-in: #1e2128;
       --border: #252830;
@@ -40,7 +39,6 @@
       --accent-dark: #2563eb;
       --text: #111827;
       --text-muted: #7c828d;
-      --online: #16a34a;
       --msg-out: #dbeafe;
       --msg-in: #ffffff;
       --border: #e5e7eb;
@@ -67,11 +65,6 @@
       background: var(--bg);
       color: var(--text);
       touch-action: manipulation;
-    }
-
-    .status-online {
-      color: var(--online) !important;
-      font-weight: 600;
     }
 
     button,
@@ -217,7 +210,7 @@
     }
     .avatar-preview img { width: 100%; height: 100%; object-fit: cover; }
 
-    button:not(.nav-item):not(.folder-tab):not(.subtab-btn):not(.menu-row):not(.btn-ghost):not(#attachBtn):not(.vp-play-btn):not(.vp-tr-btn):not(.react-pill-btn):not(.call-top-btn):not(.call-dock-circle):not(.call-dock-mini),
+    button:not(.nav-item):not(.folder-tab):not(.subtab-btn):not(.menu-row):not(.btn-ghost):not(#attachBtn):not(#micBtn):not(.vp-play-btn):not(.vp-tr-btn):not(.react-pill-btn):not(.call-top-btn):not(.call-dock-circle):not(.call-dock-mini),
     .btn,
     .btn-small,
     .btn-secondary,
@@ -253,6 +246,45 @@
       display: block;
       stroke: var(--text);
       fill: none;
+    }
+
+    /* КНОПКА МИКРОФОНА КАК В MAX */
+    #micBtn {
+      width: 40px;
+      height: 40px;
+      background: transparent;
+      border: none;
+      outline: none;
+      box-shadow: none;
+      border-radius: 50%;
+      padding: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      flex-shrink: 0;
+      color: #8c919a;
+    }
+    #micBtn:hover {
+      color: #b4b9c2;
+      background: rgba(255, 255, 255, 0.06);
+    }
+    body.light-theme #micBtn {
+      color: #7c828d;
+    }
+    body.light-theme #micBtn:hover {
+      color: #374151;
+      background: rgba(0, 0, 0, 0.05);
+    }
+    #micBtn .max-mic-svg {
+      width: 25px;
+      height: 25px;
+      display: block;
+    }
+    #micBtn.is-recording {
+      background: var(--accent) !important;
+      color: #ffffff !important;
+      box-shadow: 0 2px 10px rgba(59, 130, 246, 0.35);
     }
 
     .btn-small {
@@ -317,6 +349,24 @@
     }
     .header-title { font-size: 24px; font-weight: 700; letter-spacing: -0.35px; }
     .header-title-sm { font-size: 18px; font-weight: 700; }
+
+    .presence-online {
+      color: #34d399 !important;
+      font-weight: 600;
+    }
+    .presence-offline {
+      color: var(--text-muted);
+      font-weight: 400;
+    }
+    .online-dot {
+      display: inline-block;
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: #34d399;
+      margin-right: 5px;
+      vertical-align: middle;
+    }
 
     .plus-circle-btn {
       width: 36px;
@@ -963,7 +1013,6 @@
     input:checked + .slider { background-color: var(--accent); }
     input:checked + .slider:before { transform: translateX(20px); }
 
-    /* ЭКРАН ЗВОНКА */
     .call-screen {
       position: fixed;
       inset: 0;
@@ -1602,7 +1651,7 @@
           <div id="roomAvatar" class="avatar" style="width:42px; height:42px; font-size:15px;">U</div>
           <div style="min-width:0;">
             <div id="roomTitle" class="header-title-sm" style="white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">Чат</div>
-            <div id="roomSub" style="font-size:12px; color:var(--text-muted); white-space:nowrap; overflow:hidden; text-overflow:ellipsis;"></div>
+            <div id="roomSub" style="font-size:12px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;"></div>
           </div>
         </div>
       </div>
@@ -1646,7 +1695,13 @@
         </svg>
       </button>
       <input type="text" id="messageInput" placeholder="Сообщение" autocomplete="off" />
-      <button type="button" id="micBtn" class="action-btn" title="Голосовое">🎤</button>
+      <button type="button" id="micBtn" title="Голосовое сообщение">
+        <svg class="max-mic-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+          <rect x="9" y="2.5" width="6" height="11" rx="3"></rect>
+          <path d="M5 10.5a7 7 0 0 0 14 0"></path>
+          <line x1="12" y1="17.5" x2="12" y2="21"></line>
+        </svg>
+      </button>
       <button type="submit" id="sendBtn" class="send-btn" style="display:none;">➤</button>
     </form>
   </div>
@@ -1665,7 +1720,7 @@
       <div id="peerHeroSection" class="peer-hero">
         <div id="peerInfoAvatar" class="avatar">U</div>
         <div id="peerInfoName" style="font-size:21px; font-weight:700; margin-top:4px;"></div>
-        <div id="peerInfoSubStatus" style="font-size:13px; color:var(--text-muted);">был-(а) только что</div>
+        <div id="peerInfoSubStatus" style="font-size:13px;">был-(а) только что</div>
       </div>
 
       <div id="peerGridActions" class="peer-grid-4">
@@ -1844,4 +1899,2594 @@
       <button type="button" id="clearHistoryBtn" class="menu-action-btn">🧹 Стереть переписку</button>
       <button type="button" id="blockPeerBtn" class="menu-action-btn">🚫 Заблокировать</button>
       <button type="button" id="deleteChatFromInfoBtn" class="menu-action-btn danger-row">🗑 Удалить чат</button>
-      <button type="button" id="closePeerMore
+      <button type="button" id="closePeerMoreBtn" class="btn-ghost">Отмена</button>
+    </div>
+  </div>
+
+  <div id="chatContextModal" class="modal-backdrop">
+    <div class="modal">
+      <div class="sheet-handle"></div>
+      <button type="button" id="ctxFolderBtn" class="menu-action-btn">📁 Добавить в папку</button>
+      <button type="button" id="ctxPinBtn" class="menu-action-btn">📌 Закрепить</button>
+      <button type="button" id="ctxUnreadBtn" class="menu-action-btn">💬 Отметить непрочитанным</button>
+      <button type="button" id="ctxMuteBtn" class="menu-action-btn">🔕 Отключить уведомления</button>
+      <button type="button" id="ctxClearBtn" class="menu-action-btn">🧹 Стереть переписку</button>
+      <button type="button" id="ctxBlockBtn" class="menu-action-btn">🚫 Заблокировать</button>
+      <button type="button" id="ctxDeleteBtn" class="menu-action-btn danger-row">🗑 Удалить чат</button>
+      <button type="button" id="closeChatCtxBtn" class="btn-ghost">Отмена</button>
+    </div>
+  </div>
+
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js";
+    import {
+      getAuth,
+      setPersistence,
+      indexedDBLocalPersistence,
+      browserLocalPersistence,
+      signInWithEmailAndPassword,
+      createUserWithEmailAndPassword,
+      onAuthStateChanged,
+      signOut
+    } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js";
+    import {
+      initializeFirestore,
+      persistentLocalCache,
+      persistentMultipleTabManager,
+      doc,
+      setDoc,
+      getDoc,
+      getDocs,
+      updateDoc,
+      deleteDoc,
+      collection,
+      query,
+      where,
+      orderBy,
+      addDoc,
+      onSnapshot,
+      serverTimestamp
+    } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js";
+
+    const firebaseConfig = {
+      apiKey: "AIzaSyArOVDjvccNhH_TQABwbJre-yOoAGiznDA",
+      authDomain: "noxcool.firebaseapp.com",
+      projectId: "noxcool",
+      storageBucket: "noxcool.firebasestorage.app",
+      messagingSenderId: "1075716155546",
+      appId: "1:1075716155546:web:7eaa010d0d96d4ab8f5723",
+      measurementId: "G-SQDMVHEG0R"
+    };
+
+    const app = initializeApp(firebaseConfig);
+    const auth = getAuth(app);
+    auth.languageCode = "ru";
+
+    setPersistence(auth, indexedDBLocalPersistence)
+      .catch(() => setPersistence(auth, browserLocalPersistence))
+      .catch(() => {});
+
+    const db = initializeFirestore(app, {
+      localCache: persistentLocalCache({ tabManager: persistentMultipleTabManager() })
+    });
+
+    if ("serviceWorker" in navigator) {
+      navigator.serviceWorker.register("./sw.js").catch(() => {});
+    }
+
+    document.addEventListener("pointerdown", (e) => {
+      const target = e.target.closest("button, .msg, .list-row, .menu-row, .profile-banner, .switch");
+      if (!target) return;
+      const ripple = document.createElement("span");
+      ripple.className = "tap-ripple";
+      ripple.style.left = `${e.clientX}px`;
+      ripple.style.top = `${e.clientY}px`;
+      document.body.appendChild(ripple);
+      setTimeout(() => ripple.remove(), 460);
+    }, { passive: true });
+
+    class SoundEngine {
+      constructor() {
+        this.ctx = null;
+        this.timer = null;
+        this.vibTimer = null;
+      }
+      ensureCtx() {
+        if (!this.ctx) {
+          const AudioCtx = window.AudioContext || window.webkitAudioContext;
+          if (!AudioCtx) return;
+          this.ctx = new AudioCtx();
+        }
+        if (this.ctx.state === "suspended") this.ctx.resume().catch(() => {});
+      }
+      playNote(freq, startTime, duration, vol = 0.22, type = "triangle") {
+        try {
+          this.ensureCtx();
+          if (!this.ctx) return;
+          const osc = this.ctx.createOscillator();
+          const gain = this.ctx.createGain();
+          osc.type = type;
+          osc.frequency.setValueAtTime(freq, startTime);
+          gain.gain.setValueAtTime(0.001, startTime);
+          gain.gain.exponentialRampToValueAtTime(vol, startTime + 0.015);
+          gain.gain.exponentialRampToValueAtTime(0.0001, startTime + duration);
+          osc.connect(gain);
+          gain.connect(this.ctx.destination);
+          osc.start(startTime);
+          osc.stop(startTime + duration + 0.02);
+        } catch (_) {}
+      }
+      playSentMessageSound() {
+        if (!appPrefs.notifSound) return;
+        this.ensureCtx();
+        if (!this.ctx) return;
+        const now = this.ctx.currentTime + 0.01;
+        this.playNote(587.33, now, 0.09, 0.14, "sine");
+        this.playNote(880.00, now + 0.055, 0.13, 0.16, "sine");
+      }
+      playIncomingMessageSound() {
+        if (!appPrefs.notifSound) return;
+        this.ensureCtx();
+        if (!this.ctx) return;
+        const now = this.ctx.currentTime + 0.01;
+        this.playNote(783.99, now, 0.14, 0.22, "sine");
+        this.playNote(1046.50, now + 0.11, 0.24, 0.24, "sine");
+        if (navigator.vibrate) navigator.vibrate([120, 60, 120]);
+      }
+      playClassicIphoneRingtoneBurst() {
+        this.ensureCtx();
+        if (!this.ctx) return;
+        const now = this.ctx.currentTime + 0.02;
+        const notes = [
+          [783.99, 0.00, 0.14], [1046.50, 0.13, 0.14], [1318.51, 0.26, 0.14], [1567.98, 0.39, 0.22],
+          [1318.51, 0.58, 0.14], [1046.50, 0.72, 0.14], [1174.66, 0.86, 0.14], [1318.51, 1.00, 0.26],
+          [783.99, 1.32, 0.14], [1046.50, 1.45, 0.14], [1318.51, 1.58, 0.14], [1567.98, 1.71, 0.32]
+        ];
+        notes.forEach(([f, offset, dur]) => this.playNote(f, now + offset, dur, 0.25, "sine"));
+      }
+      startIncomingRingtone() {
+        this.stop();
+        this.playClassicIphoneRingtoneBurst();
+        if (navigator.vibrate) navigator.vibrate([600, 300, 600, 300, 800]);
+        this.timer = setInterval(() => this.playClassicIphoneRingtoneBurst(), 2600);
+        this.vibTimer = setInterval(() => {
+          if (navigator.vibrate) navigator.vibrate([600, 300, 600, 300, 800]);
+        }, 2600);
+      }
+      startOutgoingRingback() {
+        this.stop();
+        const burst = () => {
+          this.ensureCtx();
+          if (!this.ctx) return;
+          const now = this.ctx.currentTime + 0.02;
+          this.playNote(425, now, 1.05, 0.16, "sine");
+          this.playNote(450, now, 1.05, 0.10, "sine");
+        };
+        burst();
+        this.timer = setInterval(burst, 4000);
+      }
+      stop() {
+        if (this.timer) { clearInterval(this.timer); this.timer = null; }
+        if (this.vibTimer) { clearInterval(this.vibTimer); this.vibTimer = null; }
+        if (navigator.vibrate) navigator.vibrate(0);
+      }
+    }
+    const soundFX = new SoundEngine();
+
+    document.addEventListener("touchstart", () => soundFX.ensureCtx(), { once: true, passive: true });
+    document.addEventListener("click", () => soundFX.ensureCtx(), { once: true, passive: true });
+
+    const FAV_FLAG_SVG = `<svg class="fav-flag-svg" viewBox="0 0 24 24" fill="#ffffff" xmlns="http://www.w3.org/2000/svg"><path d="M6 3C4.89543 3 4 3.89543 4 5V21L12 16.5L20 21V5C20 3.89543 19.1046 3 18 3H6Z"/></svg>`;
+
+    const MIC_IDLE_SVG = `<svg class="max-mic-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="2.5" width="6" height="11" rx="3"></rect><path d="M5 10.5a7 7 0 0 0 14 0"></path><line x1="12" y1="17.5" x2="12" y2="21"></line></svg>`;
+
+    const defaultState = {
+      theme: "dark",
+      lang: "Русский",
+      notifAll: true,
+      notifPreview: true,
+      notifSound: true,
+      sendByEnter: true,
+      securityFind: "могут все",
+      securityCall: "могут контакты",
+      securityInvite: "могут контакты",
+      folders: ["Новые", "Личные"],
+      chatFolders: {},
+      pinnedChats: {},
+      mutedChats: {},
+      unreadChats: {},
+      blockedUids: [],
+      contactAliases: {}
+    };
+    let appPrefs = { ...defaultState, ...JSON.parse(localStorage.getItem("noxcool_prefs_v2") || "{}") };
+    function savePrefs() {
+      localStorage.setItem("noxcool_prefs_v2", JSON.stringify(appPrefs));
+      document.body.classList.toggle("light-theme", appPrefs.theme === "light");
+      document.getElementById("themeValLabel").textContent = (appPrefs.theme === "light" ? "Светлая" : "Тёмная") + " ›";
+      document.getElementById("langValLabel").textContent = appPrefs.lang + " ›";
+    }
+    savePrefs();
+
+    function getFavoritesChatId(uid) { return `fav_${uid}`; }
+    function normalizeUsername(raw) { return raw.trim().replace(/^@+/, "").toLowerCase().replace(/[^a-z0-9_]/g, ""); }
+    function formatSec(sec) {
+      const s = Math.max(0, Math.floor(Number(sec) || 0));
+      const m = Math.floor(s / 60);
+      const r = s % 60;
+      return `${m < 10 ? "0" : ""}${m}:${r < 10 ? "0" : ""}${r}`;
+    }
+
+    function formatLastSeen(userData) {
+      if (!userData) {
+        return { text: "был-(а) только что", online: false };
+      }
+
+      let lastMs = 0;
+      if (typeof userData.lastSeenMs === "number" && userData.lastSeenMs > 0) {
+        lastMs = userData.lastSeenMs;
+      } else if (userData.lastSeen && typeof userData.lastSeen.toMillis === "function") {
+        lastMs = userData.lastSeen.toMillis();
+      } else if (userData.lastSeen && typeof userData.lastSeen.seconds === "number") {
+        lastMs = userData.lastSeen.seconds * 1000;
+      } else if (userData.updatedAt && typeof userData.updatedAt.seconds === "number") {
+        lastMs = userData.updatedAt.seconds * 1000;
+      }
+
+      const now = Date.now();
+      const diffSec = lastMs ? Math.max(0, Math.floor((now - lastMs) / 1000)) : 999999;
+
+      if (userData.isOnline && diffSec < 65) {
+        return { text: "в сети", online: true };
+      }
+
+      if (!lastMs || diffSec < 60) {
+        return { text: "был-(а) только что", online: false };
+      }
+
+      const diffMin = Math.floor(diffSec / 60);
+      if (diffMin < 60) {
+        return { text: `был-(а) ${diffMin} мин. назад`, online: false };
+      }
+
+      const d = new Date(lastMs);
+      const hh = String(d.getHours()).padStart(2, "0");
+      const mm = String(d.getMinutes()).padStart(2, "0");
+      const timeStr = `${hh}:${mm}`;
+
+      const nowDate = new Date(now);
+      const todayStart = new Date(nowDate.getFullYear(), nowDate.getMonth(), nowDate.getDate()).getTime();
+      const yesterdayStart = todayStart - 86400000;
+
+      if (lastMs >= todayStart) {
+        return { text: `был-(а) в ${timeStr}`, online: false };
+      }
+
+      if (lastMs >= yesterdayStart) {
+        return { text: `был-(а) вчера в ${timeStr}`, online: false };
+      }
+
+      const dd = String(d.getDate()).padStart(2, "0");
+      const mo = String(d.getMonth() + 1).padStart(2, "0");
+      if (d.getFullYear() === nowDate.getFullYear()) {
+        return { text: `был-(а) ${dd}.${mo} в ${timeStr}`, online: false };
+      }
+      return { text: `был-(а) ${dd}.${mo}.${d.getFullYear()} в ${timeStr}`, online: false };
+    }
+
+    function applyPresenceToElement(el, userData, fallbackText = "") {
+      if (!el) return;
+      if (!userData) {
+        el.classList.remove("presence-online");
+        el.classList.add("presence-offline");
+        el.textContent = fallbackText;
+        return;
+      }
+      const status = formatLastSeen(userData);
+      if (status.online) {
+        el.classList.remove("presence-offline");
+        el.classList.add("presence-online");
+        el.innerHTML = `<span class="online-dot"></span>${status.text}`;
+      } else {
+        el.classList.remove("presence-online");
+        el.classList.add("presence-offline");
+        el.textContent = status.text;
+      }
+    }
+
+    function compressImage(file, maxDim = 600, quality = 0.72) {
+      return new Promise((resolve) => {
+        const reader = new FileReader();
+        reader.onload = (e) => {
+          const img = new Image();
+          img.onload = () => {
+            const canvas = document.createElement("canvas");
+            let w = img.width, h = img.height;
+            if (w > maxDim || h > maxDim) {
+              if (w > h) { h = Math.round(h * maxDim / w); w = maxDim; }
+              else { w = Math.round(w * maxDim / h); h = maxDim; }
+            }
+            canvas.width = w;
+            canvas.height = h;
+            canvas.getContext("2d").drawImage(img, 0, 0, w, h);
+            resolve(canvas.toDataURL("image/jpeg", quality));
+          };
+          img.src = e.target.result;
+        };
+        reader.readAsDataURL(file);
+      });
+    }
+
+    function renderAvatarEl(el, avatarData, fallbackLetter, isFav = false) {
+      el.classList.toggle("fav-avatar", Boolean(isFav));
+      if (isFav) el.innerHTML = FAV_FLAG_SVG;
+      else if (avatarData) el.innerHTML = `<img src="${avatarData}" alt="Аватар" />`;
+      else el.textContent = (fallbackLetter || "N").slice(0, 1).toUpperCase();
+    }
+
+    const screens = {
+      auth: document.getElementById("authScreen"),
+      setup: document.getElementById("setupScreen"),
+      chats: document.getElementById("chatsScreen"),
+      contacts: document.getElementById("contactsScreen"),
+      calls: document.getElementById("callsScreen"),
+      settings: document.getElementById("settingsScreen"),
+      editProfile: document.getElementById("editProfileScreen"),
+      subSettings: document.getElementById("subSettingsScreen"),
+      room: document.getElementById("roomScreen"),
+      peerInfo: document.getElementById("peerInfoScreen"),
+      contactSettings: document.getElementById("contactSettingsScreen")
+    };
+    const showScreen = (name) => {
+      Object.values(screens).forEach(s => s.classList.remove("active"));
+      screens[name].classList.add("active");
+    };
+
+    document.querySelectorAll(".bottom-nav .nav-item").forEach(btn => {
+      btn.onclick = () => {
+        const tab = btn.dataset.tab;
+        if (tab === "chats") showScreen("chats");
+        if (tab === "contacts") { renderContactsList(); showScreen("contacts"); }
+        if (tab === "calls") { renderCallsHistory(); showScreen("calls"); }
+        if (tab === "settings") { renderSettingsBanner(); showScreen("settings"); }
+      };
+    });
+
+    const emailInput = document.getElementById("emailInput");
+    const passwordInput = document.getElementById("passwordInput");
+    const emailAuthBtn = document.getElementById("emailAuthBtn");
+    const authError = document.getElementById("authError");
+
+    let currentUser = null;
+    let currentProfile = JSON.parse(localStorage.getItem("noxcool_cached_profile") || "null");
+    let currentChatId = null;
+    let currentChatInfo = null;
+    let currentMessages = [];
+    let cachedChats = JSON.parse(localStorage.getItem("noxcool_cached_chats") || "[]");
+    let callLogs = JSON.parse(localStorage.getItem("noxcool_call_logs") || "[]");
+    let unsubChats = null;
+    let unsubMessages = null;
+    let unsubIncomingCalls = null;
+    let unsubPeerPresence = null;
+    let currentPeerUserData = null;
+    let peerPresenceCache = {};
+    let presenceHeartbeatTimer = null;
+    let lastKnownMsgIds = new Set();
+    let initialChatSnapshotDone = false;
+    let initialMsgSnapshotDone = false;
+
+    let setupAvatarData = "";
+    let editAvatarData = "";
+    let selectedMessage = null;
+    let replyToMessage = null;
+    let editingMessage = null;
+    let contextTargetChat = null;
+    let activeFolder = "Все";
+    let callsFilter = "all";
+
+    let isMultiSelectMode = false;
+    let selectedMsgIds = new Set();
+
+    async function updateMyPresence(isOnline) {
+      if (!currentUser) return;
+      try {
+        await setDoc(doc(db, "users", currentUser.uid), {
+          isOnline: Boolean(isOnline),
+          lastSeen: serverTimestamp(),
+          lastSeenMs: Date.now()
+        }, { merge: true });
+      } catch (_) {}
+    }
+
+    function startPresenceHeartbeat() {
+      stopPresenceHeartbeat();
+      updateMyPresence(!document.hidden);
+      presenceHeartbeatTimer = setInterval(() => {
+        if (currentUser && !document.hidden) {
+          updateMyPresence(true);
+        }
+      }, 25000);
+    }
+
+    function stopPresenceHeartbeat() {
+      if (presenceHeartbeatTimer) {
+        clearInterval(presenceHeartbeatTimer);
+        presenceHeartbeatTimer = null;
+      }
+    }
+
+    window.addEventListener("beforeunload", () => {
+      if (currentUser) updateMyPresence(false);
+    });
+
+    window.addEventListener("pagehide", () => {
+      if (currentUser) updateMyPresence(false);
+    });
+
+    function subscribeToPeerPresence(peerUid) {
+      if (unsubPeerPresence) {
+        unsubPeerPresence();
+        unsubPeerPresence = null;
+      }
+      currentPeerUserData = peerPresenceCache[peerUid] || null;
+      if (!peerUid) return;
+
+      unsubPeerPresence = onSnapshot(doc(db, "users", peerUid), (snap) => {
+        if (!snap.exists()) return;
+        const data = snap.data();
+        peerPresenceCache[peerUid] = data;
+        currentPeerUserData = data;
+        refreshVisiblePeerPresence();
+      });
+    }
+
+    function refreshVisiblePeerPresence() {
+      if (currentChatInfo && !currentChatInfo.isFavorites && currentPeerUserData) {
+        applyPresenceToElement(document.getElementById("roomSub"), currentPeerUserData, currentChatInfo.subtitle || "");
+        applyPresenceToElement(document.getElementById("peerInfoSubStatus"), currentPeerUserData, "был-(а) только что");
+      }
+      if (screens.contacts.classList.contains("active")) {
+        renderContactsList();
+      }
+    }
+
+    setInterval(refreshVisiblePeerPresence, 10000);
+
+    const selectModeBar = document.getElementById("selectModeBar");
+    const selectModeCount = document.getElementById("selectModeCount");
+    const deleteSelectedMsgsBtn = document.getElementById("deleteSelectedMsgsBtn");
+    const cancelSelectModeBtn = document.getElementById("cancelSelectModeBtn");
+
+    function updateSelectModeUI() {
+      selectModeBar.classList.toggle("active", isMultiSelectMode);
+      selectModeCount.textContent = `Выбрано: ${selectedMsgIds.size}`;
+      deleteSelectedMsgsBtn.disabled = selectedMsgIds.size === 0;
+    }
+
+    function enterMultiSelectMode(initialMsgId = null) {
+      isMultiSelectMode = true;
+      selectedMsgIds.clear();
+      if (initialMsgId) selectedMsgIds.add(initialMsgId);
+      updateSelectModeUI();
+      if (currentChatInfo) renderMessagesList(currentMessages, currentChatInfo);
+    }
+
+    function exitMultiSelectMode() {
+      isMultiSelectMode = false;
+      selectedMsgIds.clear();
+      updateSelectModeUI();
+      if (currentChatInfo) renderMessagesList(currentMessages, currentChatInfo);
+    }
+
+    cancelSelectModeBtn.onclick = exitMultiSelectMode;
+
+    deleteSelectedMsgsBtn.onclick = async () => {
+      if (!currentChatId || selectedMsgIds.size === 0) return;
+      const idsToDelete = [...selectedMsgIds];
+      for (const msgId of idsToDelete) {
+        await deleteDoc(doc(db, "chats", currentChatId, "messages", msgId)).catch(() => {});
+      }
+      const remaining = currentMessages.filter(m => !idsToDelete.includes(m.id));
+      currentMessages = remaining;
+      localStorage.setItem(`noxcool_msgs_${currentChatId}`, JSON.stringify(remaining.slice(-80)));
+
+      const lastRemaining = remaining[remaining.length - 1];
+      await setDoc(doc(db, "chats", currentChatId), {
+        lastMessage: lastRemaining ? getPreviewForPayload(lastRemaining) : "Нет сообщений",
+        lastMsgId: lastRemaining ? lastRemaining.id : "",
+        updatedAt: serverTimestamp()
+      }, { merge: true }).catch(() => {});
+
+      exitMultiSelectMode();
+    };
+
+    function isProfileComplete(p) { return Boolean(p && p.nickname && p.username); }
+
+    if (currentProfile && currentProfile.uid && isProfileComplete(currentProfile)) {
+      renderSettingsBanner();
+      renderFolderTabs();
+      renderChatsList();
+      showScreen("chats");
+    } else {
+      showScreen("auth");
+    }
+
+    async function requestAllPermissions() {
+      try { if ("Notification" in window && Notification.permission === "default") await Notification.requestPermission(); } catch (_) {}
+      try {
+        if (navigator.mediaDevices?.getUserMedia) {
+          const s = await navigator.mediaDevices.getUserMedia({
+            audio: { echoCancellation: true, noiseSuppression: true, autoGainControl: true }
+          });
+          s.getTracks().forEach(t => t.stop());
+        }
+      } catch (_) {}
+    }
+
+    async function pushSystemNotification(title, body, tag = "noxcool-msg", isCall = false) {
+      if (!appPrefs.notifAll && !isCall) return;
+      if (!("Notification" in window)) return;
+      if (Notification.permission === "default") {
+        await Notification.requestPermission().catch(() => {});
+      }
+      if (Notification.permission !== "granted") return;
+      const text = (appPrefs.notifPreview || isCall) ? body : "Новое сообщение";
+      try {
+        const reg = await navigator.serviceWorker.ready;
+        await reg.showNotification(title, {
+          body: text,
+          icon: "https://cdn-icons-png.flaticon.com/512/1041/1041916.png",
+          vibrate: isCall ? [600, 300, 600, 300, 800] : (appPrefs.notifSound ? [200, 100, 200] : []),
+          requireInteraction: isCall,
+          tag,
+          renotify: true
+        });
+      } catch (_) {
+        try { new Notification(title, { body: text, tag }); } catch (_) {}
+      }
+    }
+
+    async function ensureFavoritesChatExists() {
+      if (!currentUser) return;
+      const favId = getFavoritesChatId(currentUser.uid);
+      const favRef = doc(db, "chats", favId);
+      const snap = await getDoc(favRef).catch(() => null);
+      if (!snap || !snap.exists()) {
+        await setDoc(favRef, {
+          isFavorites: true,
+          ownerUid: currentUser.uid,
+          participants: [currentUser.uid],
+          lastMessage: "Сообщения для себя",
+          updatedAt: serverTimestamp()
+        }, { merge: true }).catch(() => {});
+      }
+    }
+
+    emailAuthBtn.onclick = async () => {
+      authError.textContent = "";
+      const email = emailInput.value.trim();
+      const pass = passwordInput.value;
+      if (!email || !email.includes("@")) { authError.textContent = "Введи корректную почту"; return; }
+      if (pass.length < 6) { authError.textContent = "Пароль должен содержать минимум 6 символов"; return; }
+
+      emailAuthBtn.disabled = true;
+      emailAuthBtn.textContent = "Входим...";
+      try {
+        await setPersistence(auth, indexedDBLocalPersistence).catch(() => setPersistence(auth, browserLocalPersistence));
+        await signInWithEmailAndPassword(auth, email, pass);
+        await requestAllPermissions();
+      } catch (err) {
+        if (err.code === "auth/user-not-found" || err.code === "auth/invalid-credential") {
+          try {
+            await createUserWithEmailAndPassword(auth, email, pass);
+            await requestAllPermissions();
+          } catch (regErr) {
+            authError.textContent = regErr.code === "auth/email-already-in-use"
+              ? "Неверный пароль для этой почты"
+              : "Ошибка: " + regErr.message;
+          }
+        } else {
+          authError.textContent = "Ошибка входа: " + err.message;
+        }
+      } finally {
+        emailAuthBtn.disabled = false;
+        emailAuthBtn.textContent = "Продолжить";
+      }
+    };
+
+    document.getElementById("setupPickAvatarBtn").onclick = () => {
+      document.getElementById("setupAvatarFile").value = "";
+      document.getElementById("setupAvatarFile").click();
+    };
+    document.getElementById("setupAvatarFile").onchange = async (e) => {
+      const f = e.target.files[0];
+      if (!f) return;
+      setupAvatarData = await compressImage(f, 360, 0.75);
+      renderAvatarEl(document.getElementById("setupAvatarPreview"), setupAvatarData, document.getElementById("setupNicknameInput").value || "N");
+    };
+
+    document.getElementById("saveSetupBtn").onclick = async () => {
+      const errEl = document.getElementById("setupError");
+      errEl.textContent = "";
+      const nick = document.getElementById("setupNicknameInput").value.trim();
+      const uname = normalizeUsername(document.getElementById("setupUsernameInput").value);
+
+      if (!setupAvatarData) { errEl.textContent = "Поставь аватарку — это обязательно"; return; }
+      if (nick.length < 2) { errEl.textContent = "Введи имя (минимум 2 символа)"; return; }
+      if (uname.length < 3) { errEl.textContent = "Юзернейм должен содержать минимум 3 символа"; return; }
+
+      const unameCheck = await getDocs(query(collection(db, "users"), where("username", "==", uname)));
+      if (!unameCheck.empty && unameCheck.docs[0].id !== currentUser.uid) {
+        errEl.textContent = "Этот юзернейм уже занят";
+        return;
+      }
+
+      const profileDoc = {
+        uid: currentUser.uid,
+        email: currentUser.email,
+        avatar: setupAvatarData,
+        nickname: nick,
+        lastName: "",
+        bio: "",
+        name: nick,
+        username: uname,
+        isOnline: true,
+        lastSeen: serverTimestamp(),
+        lastSeenMs: Date.now(),
+        updatedAt: serverTimestamp()
+      };
+      await setDoc(doc(db, "users", currentUser.uid), profileDoc, { merge: true });
+      await ensureFavoritesChatExists();
+      currentProfile = { ...profileDoc };
+      localStorage.setItem("noxcool_cached_profile", JSON.stringify(currentProfile));
+      renderSettingsBanner();
+      showScreen("chats");
+      startPresenceHeartbeat();
+      listenMyChats();
+      listenIncomingCalls();
+    };
+
+    function renderSettingsBanner() {
+      const fullName = [currentProfile?.nickname, currentProfile?.lastName].filter(Boolean).join(" ") || currentUser?.email || "NoxCool";
+      const uname = currentProfile?.username ? `@${currentProfile.username}` : "";
+      document.getElementById("settingsBannerName").textContent = fullName;
+      document.getElementById("settingsBannerUname").textContent = uname;
+      renderAvatarEl(document.getElementById("settingsBannerAvatar"), currentProfile?.avatar, fullName);
+    }
+
+    onAuthStateChanged(auth, async (user) => {
+      if (user) {
+        currentUser = user;
+        const snap = await getDoc(doc(db, "users", user.uid)).catch(() => null);
+        const profile = snap && snap.exists() ? snap.data() : (currentProfile || {});
+        currentProfile = { ...profile, uid: user.uid, email: user.email };
+        localStorage.setItem("noxcool_cached_profile", JSON.stringify(currentProfile));
+
+        if (!isProfileComplete(currentProfile)) {
+          setupAvatarData = currentProfile.avatar || "";
+          renderAvatarEl(document.getElementById("setupAvatarPreview"), setupAvatarData, currentProfile.nickname || "N");
+          document.getElementById("setupNicknameInput").value = currentProfile.nickname || "";
+          document.getElementById("setupUsernameInput").value = currentProfile.username || "";
+          showScreen("setup");
+        } else {
+          await ensureFavoritesChatExists();
+          renderSettingsBanner();
+          showScreen("chats");
+          startPresenceHeartbeat();
+          listenMyChats();
+          listenIncomingCalls();
+        }
+      } else {
+        const explicitLogout = sessionStorage.getItem("noxcool_explicit_logout") === "1";
+        if (!explicitLogout && currentProfile && currentProfile.uid && isProfileComplete(currentProfile)) {
+          return;
+        }
+        sessionStorage.removeItem("noxcool_explicit_logout");
+        stopPresenceHeartbeat();
+        currentUser = null;
+        currentProfile = null;
+        localStorage.removeItem("noxcool_cached_profile");
+        localStorage.removeItem("noxcool_cached_chats");
+        cachedChats = [];
+        if (unsubChats) unsubChats();
+        if (unsubMessages) unsubMessages();
+        if (unsubIncomingCalls) unsubIncomingCalls();
+        if (unsubPeerPresence) unsubPeerPresence();
+        showScreen("auth");
+      }
+    });
+
+    document.getElementById("settingsProfileBanner").onclick = () => {
+      editAvatarData = currentProfile?.avatar || "";
+      renderAvatarEl(document.getElementById("editAvatarPreview"), editAvatarData, currentProfile?.nickname || "N");
+      document.getElementById("editNicknameInput").value = currentProfile?.nickname || "";
+      document.getElementById("editLastNameInput").value = currentProfile?.lastName || "";
+      document.getElementById("editUsernameInput").value = currentProfile?.username || "";
+      document.getElementById("editBioInput").value = currentProfile?.bio || "";
+      document.getElementById("editProfileStatus").textContent = "";
+      document.getElementById("editProfileError").textContent = "";
+      showScreen("editProfile");
+    };
+    document.getElementById("backFromEditProfileBtn").onclick = () => { renderSettingsBanner(); showScreen("settings"); };
+    document.getElementById("cancelEditProfileBtn").onclick = () => { renderSettingsBanner(); showScreen("settings"); };
+    document.getElementById("editPickAvatarBtn").onclick = () => {
+      document.getElementById("editAvatarFile").value = "";
+      document.getElementById("editAvatarFile").click();
+    };
+    document.getElementById("editAvatarFile").onchange = async (e) => {
+      const f = e.target.files[0];
+      if (!f) return;
+      editAvatarData = await compressImage(f, 360, 0.75);
+      renderAvatarEl(document.getElementById("editAvatarPreview"), editAvatarData, document.getElementById("editNicknameInput").value || "N");
+    };
+    document.getElementById("saveEditedProfileBtn").onclick = async () => {
+      const nick = document.getElementById("editNicknameInput").value.trim();
+      const lastName = document.getElementById("editLastNameInput").value.trim();
+      const uname = normalizeUsername(document.getElementById("editUsernameInput").value);
+      const bio = document.getElementById("editBioInput").value.trim();
+      const statusEl = document.getElementById("editProfileStatus");
+      const errEl = document.getElementById("editProfileError");
+      statusEl.textContent = ""; errEl.textContent = "";
+      if (nick.length < 2) { errEl.textContent = "Минимум 2 символа"; return; }
+      if (uname.length < 3) { errEl.textContent = "Минимум 3 символа"; return; }
+
+      const unameCheck = await getDocs(query(collection(db, "users"), where("username", "==", uname)));
+      if (!unameCheck.empty && unameCheck.docs[0].id !== currentUser.uid) { errEl.textContent = "Юзернейм занят"; return; }
+
+      await setDoc(doc(db, "users", currentUser.uid), {
+        avatar: editAvatarData, nickname: nick, lastName, bio, name: nick, username: uname, updatedAt: serverTimestamp()
+      }, { merge: true });
+      currentProfile = { ...currentProfile, avatar: editAvatarData, nickname: nick, lastName, bio, name: nick, username: uname };
+      localStorage.setItem("noxcool_cached_profile", JSON.stringify(currentProfile));
+      renderSettingsBanner();
+      statusEl.textContent = "Сохранено";
+      setTimeout(() => showScreen("settings"), 400);
+    };
+
+    document.getElementById("logoutProfileBtn").onclick = async () => {
+      await updateMyPresence(false);
+      stopPresenceHeartbeat();
+      sessionStorage.setItem("noxcool_explicit_logout", "1");
+      localStorage.removeItem("noxcool_cached_profile");
+      localStorage.removeItem("noxcool_cached_chats");
+      currentProfile = null;
+      await signOut(auth).catch(() => {});
+      showScreen("auth");
+    };
+
+    document.getElementById("inviteFriendsRow").onclick = async () => {
+      const shareText = `Напиши мне в NoxCool! Мой юзернейм: @${currentProfile?.username || ""} — ${window.location.href}`;
+      if (navigator.share) navigator.share({ title: "NoxCool", text: shareText }).catch(() => {});
+      else { await navigator.clipboard.writeText(shareText).catch(() => {}); alert("Ссылка скопирована!"); }
+    };
+    document.getElementById("openSubThemeBtn").onclick = () => {
+      appPrefs.theme = appPrefs.theme === "light" ? "dark" : "light";
+      savePrefs();
+    };
+
+    document.querySelectorAll(".sub-nav-trigger").forEach(btn => {
+      btn.onclick = () => openSubSettings(btn.dataset.sub);
+    });
+    document.getElementById("backFromSubSettingsBtn").onclick = () => { savePrefs(); showScreen("settings"); };
+
+    function openSubSettings(type) {
+      const titleEl = document.getElementById("subSettingsTitle");
+      const bodyEl = document.getElementById("subSettingsBody");
+
+      if (type === "notifications") {
+        titleEl.textContent = "Настройки уведомлений";
+        bodyEl.innerHTML = `
+          <div class="settings-section">
+            <div class="menu-card">
+              <div class="menu-row">
+                <span>Все уведомления</span>
+                <label class="switch"><input type="checkbox" id="chkNotifAll" ${appPrefs.notifAll ? "checked" : ""}><span class="slider"></span></label>
+              </div>
+              <div class="menu-row">
+                <span>Предпросмотр сообщения</span>
+                <label class="switch"><input type="checkbox" id="chkNotifPrev" ${appPrefs.notifPreview ? "checked" : ""}><span class="slider"></span></label>
+              </div>
+              <div class="menu-row">
+                <span>Звук сообщений</span>
+                <label class="switch"><input type="checkbox" id="chkNotifSound" ${appPrefs.notifSound ? "checked" : ""}><span class="slider"></span></label>
+              </div>
+            </div>
+            <button type="button" id="reqPushPermBtn" class="btn">Разрешить уведомления о звонках и чатах</button>
+          </div>
+        `;
+        bodyEl.querySelector("#chkNotifAll").onchange = e => { appPrefs.notifAll = e.target.checked; savePrefs(); };
+        bodyEl.querySelector("#chkNotifPrev").onchange = e => { appPrefs.notifPreview = e.target.checked; savePrefs(); };
+        bodyEl.querySelector("#chkNotifSound").onchange = e => { appPrefs.notifSound = e.target.checked; savePrefs(); };
+        bodyEl.querySelector("#reqPushPermBtn").onclick = async () => { await requestAllPermissions(); alert("Статус уведомлений: " + Notification.permission); };
+      } else if (type === "messages") {
+        titleEl.textContent = "Сообщения";
+        bodyEl.innerHTML = `
+          <div class="settings-section">
+            <div class="menu-card">
+              <div class="menu-row">
+                <span>Отправка по Enter</span>
+                <label class="switch"><input type="checkbox" id="chkSendEnter" ${appPrefs.sendByEnter ? "checked" : ""}><span class="slider"></span></label>
+              </div>
+            </div>
+          </div>
+        `;
+        bodyEl.querySelector("#chkSendEnter").onchange = e => { appPrefs.sendByEnter = e.target.checked; savePrefs(); };
+      } else if (type === "security") {
+        titleEl.textContent = "Безопасность";
+        bodyEl.innerHTML = `
+          <div class="settings-section">
+            <div class="menu-card">
+              <div class="menu-row"><span>🔑 Почта входа</span><span class="menu-row-right">${escapeHtml(currentUser?.email || currentProfile?.email || "")}</span></div>
+              <button type="button" id="secFindBtn" class="menu-row"><span>Найти меня по юзернейму</span><span class="menu-row-right">${appPrefs.securityFind} ›</span></button>
+              <button type="button" id="secCallBtn" class="menu-row"><span>Позвонить</span><span class="menu-row-right">${appPrefs.securityCall} ›</span></button>
+              <button type="button" id="secInviteBtn" class="menu-row"><span>Пригласить в чат</span><span class="menu-row-right">${appPrefs.securityInvite} ›</span></button>
+            </div>
+            <div class="menu-card">
+              <div class="menu-row"><span>Чёрный список</span><span class="menu-row-right">${appPrefs.blockedUids.length}</span></div>
+            </div>
+          </div>
+        `;
+        const cycle = (val) => val === "могут все" ? "могут контакты" : val === "могут контакты" ? "никто" : "могут все";
+        bodyEl.querySelector("#secFindBtn").onclick = () => { appPrefs.securityFind = cycle(appPrefs.securityFind); savePrefs(); openSubSettings("security"); };
+        bodyEl.querySelector("#secCallBtn").onclick = () => { appPrefs.securityCall = cycle(appPrefs.securityCall); savePrefs(); openSubSettings("security"); };
+        bodyEl.querySelector("#secInviteBtn").onclick = () => { appPrefs.securityInvite = cycle(appPrefs.securityInvite); savePrefs(); openSubSettings("security"); };
+      } else if (type === "devices") {
+        titleEl.textContent = "Устройства";
+        bodyEl.innerHTML = `
+          <div class="settings-section">
+            <div class="menu-card">
+              <div class="menu-row">
+                <div>
+                  <div class="row-title">Текущее устройство (NoxCool)</div>
+                  <div class="row-sub">${escapeHtml(navigator.platform || "Браузер")} • Вход сохранён</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        `;
+      } else if (type === "folders") {
+        titleEl.textContent = "Папки";
+        bodyEl.innerHTML = `
+          <div class="settings-section">
+            <div style="text-align:center; padding:12px;">
+              <div style="font-size:36px; margin-bottom:8px;">📁</div>
+              <div style="font-size:14px; color:var(--text-muted); margin-bottom:12px;">Создавайте папки для чатов и легко переключайтесь между ними</div>
+              <button type="button" id="createFolderBtn" class="btn">+ Создать папку</button>
+            </div>
+            <div class="menu-card">
+              <div class="menu-row"><span>💬 Все</span><span class="menu-row-right">По умолчанию</span></div>
+              ${appPrefs.folders.map((f, idx) => `
+                <div class="menu-row">
+                  <span>📁 ${escapeHtml(f)}</span>
+                  <button type="button" data-del-folder="${idx}" class="btn-small">Удалить</button>
+                </div>
+              `).join("")}
+            </div>
+          </div>
+        `;
+        bodyEl.querySelector("#createFolderBtn").onclick = () => {
+          const name = prompt("Название новой папки:");
+          if (name && name.trim()) {
+            appPrefs.folders.push(name.trim());
+            savePrefs();
+            renderFolderTabs();
+            openSubSettings("folders");
+          }
+        };
+        bodyEl.querySelectorAll("[data-del-folder]").forEach(b => {
+          b.onclick = () => {
+            appPrefs.folders.splice(Number(b.dataset.delFolder), 1);
+            savePrefs();
+            renderFolderTabs();
+            openSubSettings("folders");
+          };
+        });
+      } else if (type === "language") {
+        titleEl.textContent = "Язык приложения";
+        const langs = ["Русский", "English", "Español", "O'zbekcha", "Беларуская"];
+        bodyEl.innerHTML = `
+          <div class="settings-section">
+            <div class="menu-card">
+              ${langs.map(l => `
+                <button type="button" class="menu-row" data-lang="${l}">
+                  <span>${l}</span>
+                  <span style="font-weight:700;">${appPrefs.lang === l ? "●" : "○"}</span>
+                </button>
+              `).join("")}
+            </div>
+          </div>
+        `;
+        bodyEl.querySelectorAll("[data-lang]").forEach(b => {
+          b.onclick = () => { appPrefs.lang = b.dataset.lang; savePrefs(); openSubSettings("language"); };
+        });
+      } else if (type === "about") {
+        titleEl.textContent = "О приложении";
+        bodyEl.innerHTML = `
+          <div class="settings-section">
+            <div class="menu-card">
+              <div class="menu-row"><span>NoxCool Messenger</span><span class="menu-row-right">Max Edition</span></div>
+              <div class="menu-row"><span>Автоматический вход</span><span class="menu-row-right" style="color:var(--success);">Включён</span></div>
+            </div>
+          </div>
+        `;
+      }
+
+      showScreen("subSettings");
+    }
+
+    function renderFolderTabs() {
+      const wrap = document.getElementById("folderTabsRow");
+      const allTabs = ["Все", ...appPrefs.folders];
+      wrap.innerHTML = allTabs.map(name => {
+        const count = name === "Все"
+          ? cachedChats.length
+          : cachedChats.filter(c => appPrefs.chatFolders[c.id] === name).length;
+        return `<button type="button" class="folder-tab ${activeFolder === name ? "active" : ""}" data-fname="${escapeHtml(name)}">${escapeHtml(name)} <span class="folder-pill">${count}</span></button>`;
+      }).join("");
+      wrap.querySelectorAll(".folder-tab").forEach(btn => {
+        btn.onclick = () => { activeFolder = btn.dataset.fname; renderFolderTabs(); renderChatsList(); };
+      });
+    }
+
+    function listenMyChats() {
+      if (!currentUser) return;
+      if (unsubChats) unsubChats();
+      initialChatSnapshotDone = false;
+      const q = query(collection(db, "chats"), where("participants", "array-contains", currentUser.uid));
+
+      unsubChats = onSnapshot(q, (snapshot) => {
+        const allChats = [];
+        snapshot.forEach(docSnap => allChats.push({ id: docSnap.id, ...docSnap.data() }));
+
+        const favId = getFavoritesChatId(currentUser.uid);
+        let favChat = allChats.find(c => c.id === favId || c.isFavorites);
+        if (!favChat) {
+          favChat = { id: favId, isFavorites: true, title: "Избранное", subtitle: "Сообщения для себя", lastMessage: "Сообщения для себя", updatedSec: 0 };
+        } else {
+          favChat = {
+            ...favChat,
+            id: favId,
+            isFavorites: true,
+            title: "Избранное",
+            subtitle: "Сообщения для себя",
+            updatedSec: favChat.updatedAt?.seconds || 0
+          };
+        }
+
+        const otherChats = allChats
+          .filter(c => c.id !== favId && !c.isFavorites && Array.isArray(c.participants))
+          .map(chat => {
+            const peerUid = chat.participants.find(id => id !== currentUser.uid);
+            const peerInfo = (chat.participantInfo && chat.participantInfo[peerUid]) || { name: "Пользователь", username: "", avatar: "" };
+            const alias = appPrefs.contactAliases[peerUid];
+            const peerTitle = alias
+              ? [alias.firstName, alias.lastName].filter(Boolean).join(" ")
+              : (peerInfo.nickname || peerInfo.name || peerInfo.username || "Пользователь");
+            return {
+              ...chat,
+              peerUid,
+              title: peerTitle,
+              subtitle: peerInfo.username ? `@${peerInfo.username}` : "",
+              avatar: peerInfo.avatar || "",
+              updatedSec: chat.updatedAt?.seconds || 0
+            };
+          });
+
+        cachedChats = [favChat, ...otherChats];
+        localStorage.setItem("noxcool_cached_chats", JSON.stringify(cachedChats));
+
+        otherChats.forEach(chat => {
+          if (chat.lastMsgId && !lastKnownMsgIds.has(chat.lastMsgId)) {
+            lastKnownMsgIds.add(chat.lastMsgId);
+            if (initialChatSnapshotDone && chat.lastSenderId && chat.lastSenderId !== currentUser.uid) {
+              if (!appPrefs.mutedChats[chat.id]) {
+                soundFX.playIncomingMessageSound();
+                if (currentChatId !== chat.id) {
+                  appPrefs.unreadChats[chat.id] = (appPrefs.unreadChats[chat.id] || 0) + 1;
+                  savePrefs();
+                } else {
+                  delete appPrefs.unreadChats[chat.id];
+                  savePrefs();
+                }
+                if (document.hidden || currentChatId !== chat.id) {
+                  pushSystemNotification(chat.title, chat.lastMessage || "Новое сообщение", `msg-${chat.id}`, false);
+                }
+              }
+            }
+          }
+        });
+        initialChatSnapshotDone = true;
+
+        renderFolderTabs();
+        renderChatsList();
+      });
+    }
+
+    function renderChatsList() {
+      const chatList = document.getElementById("chatList");
+      const queryText = document.getElementById("chatSearchFilter").value.trim().toLowerCase();
+
+      const totalUnread = Object.values(appPrefs.unreadChats).reduce((a, b) => a + b, 0);
+      const navBadge = document.getElementById("navUnreadBadge");
+      navBadge.style.display = totalUnread > 0 ? "inline-block" : "none";
+      navBadge.textContent = totalUnread;
+
+      const filtered = cachedChats
+        .filter(c => activeFolder === "Все" || appPrefs.chatFolders[c.id] === activeFolder)
+        .filter(c => !queryText || (c.title || "").toLowerCase().includes(queryText) || (c.subtitle || "").toLowerCase().includes(queryText))
+        .sort((a, b) => {
+          const pinA = appPrefs.pinnedChats[a.id] ? 1 : 0;
+          const pinB = appPrefs.pinnedChats[b.id] ? 1 : 0;
+          if (pinA !== pinB) return pinB - pinA;
+          if (a.isFavorites) return -1;
+          if (b.isFavorites) return 1;
+          return (b.updatedSec || 0) - (a.updatedSec || 0);
+        });
+
+      chatList.innerHTML = "";
+      filtered.forEach(chat => {
+        const timeStr = chat.updatedSec
+          ? new Date(chat.updatedSec * 1000).toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" })
+          : "";
+        const unreadCount = appPrefs.unreadChats[chat.id] || 0;
+        const isPinned = Boolean(appPrefs.pinnedChats[chat.id]);
+        const isMuted = Boolean(appPrefs.mutedChats[chat.id]);
+
+        const item = document.createElement("div");
+        item.className = "list-row";
+        const avatarHtml = chat.isFavorites
+          ? FAV_FLAG_SVG
+          : (chat.avatar ? `<img src="${chat.avatar}" alt="Аватар" />` : chat.title.slice(0, 1).toUpperCase());
+
+        item.innerHTML = `
+          <div class="avatar ${chat.isFavorites ? "fav-avatar" : ""}">${avatarHtml}</div>
+          <div class="row-main">
+            <div class="row-top">
+              <div class="row-title">${escapeHtml(chat.title)} ${isMuted ? "🔕" : ""}</div>
+              <div class="row-time">${timeStr}</div>
+            </div>
+            <div class="row-bottom">
+              <div class="row-sub">${escapeHtml(chat.lastMessage || "Нет сообщений")}</div>
+              ${unreadCount > 0 ? `<span class="unread-badge">${unreadCount}</span>` : (isPinned ? `<span class="pin-mark">📌</span>` : "")}
+            </div>
+          </div>
+        `;
+        item.onclick = () => openChat(chat.id, chat);
+        item.oncontextmenu = (e) => { e.preventDefault(); openChatContextMenu(chat); };
+        chatList.appendChild(item);
+      });
+    }
+    document.getElementById("chatSearchFilter").oninput = renderChatsList;
+
+    const chatContextModal = document.getElementById("chatContextModal");
+    function openChatContextMenu(chat) {
+      contextTargetChat = chat;
+      document.getElementById("ctxPinBtn").textContent = appPrefs.pinnedChats[chat.id] ? "📌 Открепить" : "📌 Закрепить";
+      document.getElementById("ctxMuteBtn").textContent = appPrefs.mutedChats[chat.id] ? "🔔 Включить уведомления" : "🔕 Отключить уведомления";
+      chatContextModal.classList.add("open");
+    }
+    document.getElementById("closeChatCtxBtn").onclick = () => chatContextModal.classList.remove("open");
+    document.getElementById("ctxFolderBtn").onclick = () => {
+      if (!contextTargetChat) return;
+      const folder = prompt(`В какую папку добавить? Доступные: ${appPrefs.folders.join(", ")}`, appPrefs.folders[0] || "Личные");
+      if (folder && folder.trim()) {
+        if (!appPrefs.folders.includes(folder.trim())) appPrefs.folders.push(folder.trim());
+        appPrefs.chatFolders[contextTargetChat.id] = folder.trim();
+        savePrefs();
+        renderFolderTabs();
+        renderChatsList();
+      }
+      chatContextModal.classList.remove("open");
+    };
+    document.getElementById("ctxPinBtn").onclick = () => {
+      if (!contextTargetChat) return;
+      appPrefs.pinnedChats[contextTargetChat.id] = !appPrefs.pinnedChats[contextTargetChat.id];
+      savePrefs(); renderChatsList(); chatContextModal.classList.remove("open");
+    };
+    document.getElementById("ctxUnreadBtn").onclick = () => {
+      if (!contextTargetChat) return;
+      appPrefs.unreadChats[contextTargetChat.id] = (appPrefs.unreadChats[contextTargetChat.id] || 0) + 1;
+      savePrefs(); renderChatsList(); chatContextModal.classList.remove("open");
+    };
+    document.getElementById("ctxMuteBtn").onclick = () => {
+      if (!contextTargetChat) return;
+      appPrefs.mutedChats[contextTargetChat.id] = !appPrefs.mutedChats[contextTargetChat.id];
+      savePrefs(); renderChatsList(); chatContextModal.classList.remove("open");
+    };
+    document.getElementById("ctxClearBtn").onclick = async () => {
+      if (!contextTargetChat) return;
+      const snap = await getDocs(collection(db, "chats", contextTargetChat.id, "messages"));
+      for (const d of snap.docs) await deleteDoc(d.ref);
+      chatContextModal.classList.remove("open");
+    };
+    document.getElementById("ctxBlockBtn").onclick = () => {
+      if (contextTargetChat?.peerUid && !appPrefs.blockedUids.includes(contextTargetChat.peerUid)) {
+        appPrefs.blockedUids.push(contextTargetChat.peerUid);
+        savePrefs();
+      }
+      chatContextModal.classList.remove("open");
+    };
+    document.getElementById("ctxDeleteBtn").onclick = async () => {
+      if (!contextTargetChat || contextTargetChat.isFavorites) { chatContextModal.classList.remove("open"); return; }
+      await deleteDoc(doc(db, "chats", contextTargetChat.id)).catch(() => {});
+      chatContextModal.classList.remove("open");
+    };
+
+    function renderContactsList() {
+      const list = document.getElementById("contactsList");
+      const filter = document.getElementById("contactSearchInput").value.trim().toLowerCase();
+      const peers = cachedChats.filter(c => !c.isFavorites);
+      if (!peers.length) {
+        list.innerHTML = `<div class="empty-state">Контактов пока нет.<br>Нажми кнопку <b>+</b> вверху, чтобы найти человека по <b>@юзернейму</b>.</div>`;
+        return;
+      }
+      list.innerHTML = "";
+      peers
+        .filter(p => !filter || p.title.toLowerCase().includes(filter) || p.subtitle.toLowerCase().includes(filter))
+        .forEach(p => {
+          const cachedUser = p.peerUid ? peerPresenceCache[p.peerUid] : null;
+          if (!cachedUser && p.peerUid) {
+            getDoc(doc(db, "users", p.peerUid)).then(s => {
+              if (s.exists()) {
+                peerPresenceCache[p.peerUid] = s.data();
+                if (screens.contacts.classList.contains("active")) renderContactsList();
+              }
+            }).catch(() => {});
+          }
+          const st = cachedUser ? formatLastSeen(cachedUser) : { text: p.subtitle || "был-(а) только что", online: false };
+          const row = document.createElement("div");
+          row.className = "list-row";
+          const avatarHtml = p.avatar ? `<img src="${p.avatar}" alt="Аватар" />` : p.title.slice(0, 1).toUpperCase();
+          row.innerHTML = `
+            <div class="avatar">${avatarHtml}</div>
+            <div class="row-main">
+              <div class="row-title">${escapeHtml(p.title)}</div>
+              <div class="row-sub ${st.online ? "presence-online" : "presence-offline"}">${st.online ? `<span class="online-dot"></span>` : ""}${escapeHtml(st.text)}</div>
+            </div>
+          `;
+          row.onclick = () => openChat(p.id, p);
+          list.appendChild(row);
+        });
+    }
+    document.getElementById("contactSearchInput").oninput = renderContactsList;
+
+    document.getElementById("callsTabAll").onclick = () => {
+      callsFilter = "all";
+      document.getElementById("callsTabAll").classList.add("active");
+      document.getElementById("callsTabMissed").classList.remove("active");
+      renderCallsHistory();
+    };
+    document.getElementById("callsTabMissed").onclick = () => {
+      callsFilter = "missed";
+      document.getElementById("callsTabMissed").classList.add("active");
+      document.getElementById("callsTabAll").classList.remove("active");
+      renderCallsHistory();
+    };
+    document.getElementById("createGroupCallHintBtn").onclick = async () => {
+      const link = window.location.href;
+      await navigator.clipboard.writeText(link).catch(() => {});
+      alert("Ссылка на комнату звонка скопирована!");
+    };
+    document.getElementById("testRingtoneBtn").onclick = () => soundFX.playClassicIphoneRingtoneBurst();
+
+    function addCallLog(peerName, direction, isVideo) {
+      callLogs.unshift({
+        peerName,
+        direction,
+        isVideo,
+        time: new Date().toLocaleDateString("ru-RU", { day: "numeric", month: "short" })
+      });
+      callLogs = callLogs.slice(0, 40);
+      localStorage.setItem("noxcool_call_logs", JSON.stringify(callLogs));
+    }
+
+    function renderCallsHistory() {
+      const box = document.getElementById("callsHistoryList");
+      const items = callsFilter === "missed" ? callLogs.filter(c => c.direction === "missed") : callLogs;
+      if (!items.length) {
+        box.innerHTML = `<div class="empty-state">Список звонков пуст.<br>Открой чат и нажми 📞 или 📹 вверху экрана.</div>`;
+        return;
+      }
+      box.innerHTML = "";
+      items.forEach(c => {
+        const row = document.createElement("div");
+        row.className = "list-row";
+        row.innerHTML = `
+          <div class="avatar">${escapeHtml((c.peerName || "U").slice(0, 1).toUpperCase())}</div>
+          <div class="row-main">
+            <div class="row-title">${escapeHtml(c.peerName)}</div>
+            <div class="row-sub">${c.direction === "out" ? "↗ Исходящий" : "↙ Входящий"} • ${c.isVideo ? "Видео / 4K" : "Звонок"}</div>
+          </div>
+          <div class="row-time">${c.time}</div>
+        `;
+        box.appendChild(row);
+      });
+    }
+
+    const searchModal = document.getElementById("searchModal");
+    const searchUsernameInput = document.getElementById("searchUsernameInput");
+    const searchError = document.getElementById("searchError");
+    const openSearchModal = () => { searchError.textContent = ""; searchUsernameInput.value = "@"; searchModal.classList.add("open"); };
+    document.getElementById("newChatBtn").onclick = openSearchModal;
+    document.getElementById("contactsAddBtn").onclick = openSearchModal;
+    document.getElementById("cancelSearchBtn").onclick = () => searchModal.classList.remove("open");
+
+    document.getElementById("startChatBtn").onclick = async () => {
+      searchError.textContent = "";
+      const targetUname = normalizeUsername(searchUsernameInput.value);
+      if (targetUname.length < 3) { searchError.textContent = "Минимум 3 символа"; return; }
+
+      const snap = await getDocs(query(collection(db, "users"), where("username", "==", targetUname)));
+      if (snap.empty) { searchError.textContent = "Пользователь не найден"; return; }
+
+      const peerDoc = snap.docs[0].data();
+      if (peerDoc.uid === currentUser.uid) { searchError.textContent = "Используй «Избранное»"; return; }
+
+      peerPresenceCache[peerDoc.uid] = peerDoc;
+
+      const myTitle = [currentProfile?.nickname, currentProfile?.lastName].filter(Boolean).join(" ") || currentProfile?.username || currentUser.email;
+      const peerTitle = [peerDoc.nickname, peerDoc.lastName].filter(Boolean).join(" ") || peerDoc.username || "Пользователь";
+      const chatId = [currentUser.uid, peerDoc.uid].sort().join("_");
+
+      await setDoc(doc(db, "chats", chatId), {
+        participants: [currentUser.uid, peerDoc.uid],
+        participantInfo: {
+          [currentUser.uid]: { name: myTitle, nickname: currentProfile?.nickname || "", username: currentProfile?.username || "", avatar: currentProfile?.avatar || "" },
+          [peerDoc.uid]: { name: peerTitle, nickname: peerDoc.nickname || "", username: peerDoc.username || "", avatar: peerDoc.avatar || "" }
+        },
+        updatedAt: serverTimestamp()
+      }, { merge: true });
+
+      searchModal.classList.remove("open");
+      openChat(chatId, {
+        peerUid: peerDoc.uid,
+        title: peerTitle,
+        subtitle: peerDoc.username ? `@${peerDoc.username}` : "",
+        avatar: peerDoc.avatar || "",
+        isFavorites: false
+      });
+    };
+
+    const rtcServers = { iceServers: [{ urls: ["stun:stun1.l.google.com:19302", "stun:stun2.l.google.com:19302"] }] };
+    let pc = null;
+    let localStream = null;
+    let screenStream = null;
+    let remoteStream = null;
+    let isSharingScreen = false;
+    let isCameraOff = true;
+    let activeCallDocId = null;
+    let unsubActiveCall = null;
+    let unsubRemoteCandidates = null;
+    let isMicMuted = false;
+    let callElapsedSec = 0;
+    let callTimerInterval = null;
+    let isNegotiating = false;
+    let isCallConnected = false;
+
+    const callScreen = document.getElementById("callScreen");
+    const callVideosBox = document.getElementById("callVideosBox");
+    const callPeerBox = document.getElementById("callPeerBox");
+    const callSelfCard = document.getElementById("callSelfCard");
+    const callExtraRow = document.getElementById("callExtraRow");
+    const remoteVideo = document.getElementById("remoteVideo");
+    const localVideo = document.getElementById("localVideo");
+    const remoteAudio = document.getElementById("remoteAudio");
+    const acceptCallBtn = document.getElementById("acceptCallBtn");
+    const shareScreenCallBtn = document.getElementById("shareScreenCallBtn");
+    const pipScreenCallBtn = document.getElementById("pipScreenCallBtn");
+    const unmuteRemoteAudioBtn = document.getElementById("unmuteRemoteAudioBtn");
+    const toggleCameraCallBtn = document.getElementById("toggleCameraCallBtn");
+    const callStatusText = document.getElementById("callStatusText");
+
+    function syncSelfCardAvatar() {
+      renderAvatarEl(
+        document.getElementById("callSelfAvatar"),
+        currentProfile?.avatar || "",
+        currentProfile?.nickname || "Я"
+      );
+    }
+
+    function updateCallStatusLabel() {
+      if (!callStatusText) return;
+      if (isCallConnected) {
+        callStatusText.textContent = formatSec(callElapsedSec);
+      } else if (acceptCallBtn.style.display === "flex") {
+        callStatusText.textContent = "Входящий вызов...";
+      } else {
+        callStatusText.textContent = "Вызов...";
+      }
+    }
+
+    function startCallTimer() {
+      stopCallTimer();
+      isCallConnected = true;
+      callElapsedSec = 0;
+      updateCallStatusLabel();
+      callTimerInterval = setInterval(() => {
+        callElapsedSec++;
+        updateCallStatusLabel();
+      }, 1000);
+    }
+
+    function stopCallTimer() {
+      if (callTimerInterval) { clearInterval(callTimerInterval); callTimerInterval = null; }
+      callElapsedSec = 0;
+      isCallConnected = false;
+    }
+
+    function attachRemoteMedia() {
+      if (!remoteStream) remoteStream = new MediaStream();
+      const hasRemoteVideo = remoteStream.getVideoTracks().some(t => t.readyState === "live" && t.enabled !== false);
+      const hasRemoteAudio = remoteStream.getAudioTracks().length > 0;
+      const hasLocalVideo = Boolean(localVideo.srcObject && localVideo.srcObject.getVideoTracks().some(t => t.enabled));
+
+      if (hasRemoteVideo) {
+        remoteVideo.srcObject = remoteStream;
+        remoteVideo.muted = false;
+        remoteVideo.play().catch(() => {});
+        callVideosBox.classList.add("active");
+        callPeerBox.classList.add("compact-overlay");
+      } else if (!hasLocalVideo) {
+        remoteVideo.srcObject = null;
+        callVideosBox.classList.remove("active");
+        callPeerBox.classList.remove("compact-overlay");
+      }
+
+      if (hasRemoteAudio) {
+        const audioOnlyStream = new MediaStream(remoteStream.getAudioTracks());
+        remoteAudio.srcObject = audioOnlyStream;
+        remoteAudio.muted = false;
+        remoteAudio.volume = 1.0;
+        remoteAudio.play().catch(() => {});
+      }
+    }
+
+    function setupPeerConnection(callRef, isCaller) {
+      if (pc) {
+        try { pc.close(); } catch (_) {}
+      }
+      remoteStream = new MediaStream();
+      pc = new RTCPeerConnection(rtcServers);
+
+      if (localStream) {
+        localStream.getTracks().forEach(track => pc.addTrack(track, localStream));
+      }
+
+      pc.ontrack = (event) => {
+        if (!remoteStream) remoteStream = new MediaStream();
+        if (event.streams && event.streams[0]) {
+          event.streams[0].getTracks().forEach(t => {
+            if (!remoteStream.getTracks().some(existing => existing.id === t.id)) {
+              remoteStream.addTrack(t);
+            }
+          });
+        } else if (event.track) {
+          if (!remoteStream.getTracks().some(existing => existing.id === event.track.id)) {
+            remoteStream.addTrack(event.track);
+          }
+        }
+        if (event.track) {
+          event.track.onunmute = () => attachRemoteMedia();
+          event.track.onended = () => attachRemoteMedia();
+        }
+        attachRemoteMedia();
+      };
+
+      const localCandCol = collection(callRef, isCaller ? "offerCandidates" : "answerCandidates");
+      const remoteCandCol = collection(callRef, isCaller ? "answerCandidates" : "offerCandidates");
+
+      pc.onicecandidate = (event) => {
+        if (event.candidate) {
+          addDoc(localCandCol, event.candidate.toJSON()).catch(() => {});
+        }
+      };
+
+      if (unsubRemoteCandidates) {
+        unsubRemoteCandidates();
+        unsubRemoteCandidates = null;
+      }
+      unsubRemoteCandidates = onSnapshot(remoteCandCol, (snapshot) => {
+        snapshot.docChanges().forEach(change => {
+          if (change.type === "added" && pc && pc.remoteDescription) {
+            pc.addIceCandidate(new RTCIceCandidate(change.doc.data())).catch(() => {});
+          }
+        });
+      });
+
+      return pc;
+    }
+
+    async function renegotiateCall() {
+      if (!pc || !activeCallDocId || isNegotiating) return;
+      isNegotiating = true;
+      try {
+        const callRef = doc(db, "calls", activeCallDocId);
+        const offer = await pc.createOffer();
+        await pc.setLocalDescription(offer);
+        await updateDoc(callRef, {
+          offer: { type: offer.type, sdp: offer.sdp },
+          answer: null
+        });
+      } catch (_) {
+      } finally {
+        isNegotiating = false;
+      }
+    }
+
+    document.getElementById("minimizeCallBtn").onclick = () => {
+      callExtraRow.classList.remove("open");
+      callScreen.classList.remove("active");
+    };
+
+    document.getElementById("callMoreMenuBtn").onclick = () => {
+      callExtraRow.classList.toggle("open");
+    };
+
+    unmuteRemoteAudioBtn.onclick = async () => {
+      soundFX.ensureCtx();
+      if (remoteAudio.srcObject) {
+        remoteAudio.muted = false;
+        remoteAudio.volume = 1.0;
+        await remoteAudio.play().catch(() => {});
+      }
+      if (remoteVideo.srcObject) {
+        remoteVideo.muted = false;
+        remoteVideo.volume = 1.0;
+        await remoteVideo.play().catch(() => {});
+      }
+      unmuteRemoteAudioBtn.textContent = "🔊 Включён";
+    };
+
+    async function requestPiP() {
+      try {
+        const videoEl = isSharingScreen ? localVideo : (remoteVideo.srcObject ? remoteVideo : localVideo);
+        if (videoEl && videoEl.srcObject && document.pictureInPictureEnabled && !document.pictureInPictureElement) {
+          await videoEl.requestPictureInPicture().catch(() => {});
+        }
+      } catch (_) {}
+    }
+
+    document.addEventListener("visibilitychange", () => {
+      if (currentUser) {
+        updateMyPresence(!document.hidden);
+      }
+      if (document.hidden && activeCallDocId) {
+        requestPiP();
+      }
+    });
+
+    function listenIncomingCalls() {
+      if (!currentUser) return;
+      if (unsubIncomingCalls) unsubIncomingCalls();
+      const q = query(collection(db, "calls"), where("calleeUid", "==", currentUser.uid), where("status", "==", "ringing"));
+      unsubIncomingCalls = onSnapshot(q, (snap) => {
+        snap.docChanges().forEach(change => {
+          if (change.type === "added" && !activeCallDocId) {
+            showIncomingCallUI(change.doc.id, change.doc.data());
+          }
+        });
+      });
+    }
+
+    function showIncomingCallUI(callId, callData) {
+      activeCallDocId = callId;
+      stopCallTimer();
+      syncSelfCardAvatar();
+      callSelfCard.style.display = "flex";
+      callExtraRow.classList.remove("open");
+      document.getElementById("callPeerName").textContent = callData.callerName || "Входящий звонок";
+      callStatusText.textContent = "Вызов...";
+      renderAvatarEl(document.getElementById("callPeerAvatar"), callData.callerAvatar || "", callData.callerName || "N");
+      acceptCallBtn.style.display = "flex";
+      callVideosBox.classList.remove("active");
+      callPeerBox.classList.remove("compact-overlay");
+      callScreen.classList.add("active");
+
+      soundFX.startIncomingRingtone();
+      pushSystemNotification(
+        `📞 Тебе звонит ${callData.callerName || "NoxCool"}`,
+        callData.isVideo ? "Входящий видеозвонок — открой NoxCool, чтобы ответить" : "Входящий звонок — открой NoxCool, чтобы ответить",
+        "noxcool-call",
+        true
+      );
+      addCallLog(callData.callerName || "Пользователь", "in", Boolean(callData.isVideo));
+
+      if (unsubActiveCall) unsubActiveCall();
+      unsubActiveCall = onSnapshot(doc(db, "calls", callId), (docSnap) => {
+        if (!docSnap.exists() || docSnap.data().status === "ended") cleanupCall();
+      });
+    }
+
+    async function startCall(isVideo) {
+      if (!currentChatInfo || currentChatInfo.isFavorites || !currentChatInfo.peerUid) return;
+      soundFX.ensureCtx();
+      try {
+        localStream = await navigator.mediaDevices.getUserMedia({
+          audio: { echoCancellation: true, noiseSuppression: true, autoGainControl: true },
+          video: isVideo ? { width: { ideal: 1920 }, height: { ideal: 1080 }, frameRate: { ideal: 60 } } : false
+        });
+      } catch (err) {
+        alert("Разреши доступ к микрофону/камере: " + err.message);
+        return;
+      }
+
+      const callRef = doc(collection(db, "calls"));
+      activeCallDocId = callRef.id;
+      setupPeerConnection(callRef, true);
+
+      syncSelfCardAvatar();
+      callExtraRow.classList.remove("open");
+
+      if (isVideo) {
+        isCameraOff = false;
+        toggleCameraCallBtn.style.opacity = "1";
+        callSelfCard.style.display = "none";
+        localVideo.srcObject = localStream;
+        localVideo.play().catch(() => {});
+        callVideosBox.classList.add("active");
+        callPeerBox.classList.add("compact-overlay");
+      } else {
+        isCameraOff = true;
+        toggleCameraCallBtn.style.opacity = "0.55";
+        callSelfCard.style.display = "flex";
+        callVideosBox.classList.remove("active");
+        callPeerBox.classList.remove("compact-overlay");
+      }
+
+      const offerDescription = await pc.createOffer();
+      await pc.setLocalDescription(offerDescription);
+
+      await setDoc(callRef, {
+        callerUid: currentUser.uid,
+        callerName: currentProfile?.nickname || currentProfile?.username || "Пользователь",
+        callerAvatar: currentProfile?.avatar || "",
+        calleeUid: currentChatInfo.peerUid,
+        isVideo,
+        status: "ringing",
+        offer: { type: offerDescription.type, sdp: offerDescription.sdp },
+        createdAt: serverTimestamp()
+      });
+
+      const chatId = [currentUser.uid, currentChatInfo.peerUid].sort().join("_");
+      await setDoc(doc(db, "chats", chatId), {
+        lastMessage: isVideo ? "📹 Входящий видеозвонок..." : "📞 Тебе звонят...",
+        lastSenderId: currentUser.uid,
+        lastMsgId: `call_${callRef.id}`,
+        updatedAt: serverTimestamp()
+      }, { merge: true }).catch(() => {});
+
+      stopCallTimer();
+      document.getElementById("callPeerName").textContent = currentChatInfo.title;
+      callStatusText.textContent = "Вызов...";
+      renderAvatarEl(document.getElementById("callPeerAvatar"), currentChatInfo.avatar, currentChatInfo.title);
+      acceptCallBtn.style.display = "none";
+      callScreen.classList.add("active");
+
+      soundFX.startOutgoingRingback();
+      addCallLog(currentChatInfo.title, "out", isVideo);
+
+      if (unsubActiveCall) unsubActiveCall();
+      unsubActiveCall = onSnapshot(callRef, async (snapshot) => {
+        const data = snapshot.data();
+        if (!data || !pc) return;
+        if (data.status === "ended") { cleanupCall(); return; }
+        if (data.answer && (!pc.currentRemoteDescription || pc.currentRemoteDescription.sdp !== data.answer.sdp)) {
+          soundFX.stop();
+          if (!callTimerInterval) startCallTimer();
+          await pc.setRemoteDescription(new RTCSessionDescription(data.answer)).catch(() => {});
+        }
+      });
+    }
+
+    acceptCallBtn.onclick = async () => {
+      if (!activeCallDocId) return;
+      soundFX.stop();
+      acceptCallBtn.style.display = "none";
+      callStatusText.textContent = "Вызов...";
+
+      const callRef = doc(db, "calls", activeCallDocId);
+      const callSnap = await getDoc(callRef);
+      if (!callSnap.exists()) { cleanupCall(); return; }
+      const callData = callSnap.data();
+      const isVideo = Boolean(callData.isVideo);
+
+      try {
+        localStream = await navigator.mediaDevices.getUserMedia({
+          audio: { echoCancellation: true, noiseSuppression: true, autoGainControl: true },
+          video: isVideo ? { width: { ideal: 1920 }, height: { ideal: 1080 }, frameRate: { ideal: 60 } } : false
+        });
+      } catch (err) {
+        alert("Нет доступа к микрофону: " + err.message);
+        await hangupCall();
+        return;
+      }
+
+      setupPeerConnection(callRef, false);
+
+      if (isVideo) {
+        isCameraOff = false;
+        toggleCameraCallBtn.style.opacity = "1";
+        callSelfCard.style.display = "none";
+        localVideo.srcObject = localStream;
+        localVideo.play().catch(() => {});
+        callVideosBox.classList.add("active");
+        callPeerBox.classList.add("compact-overlay");
+      }
+
+      await pc.setRemoteDescription(new RTCSessionDescription(callData.offer));
+      const answerDescription = await pc.createAnswer();
+      await pc.setLocalDescription(answerDescription);
+
+      await updateDoc(callRef, {
+        status: "connected",
+        answer: { type: answerDescription.type, sdp: answerDescription.sdp }
+      });
+      startCallTimer();
+
+      if (unsubActiveCall) unsubActiveCall();
+      unsubActiveCall = onSnapshot(callRef, async (snap) => {
+        const latest = snap.data();
+        if (!latest || !pc) return;
+        if (latest.status === "ended") { cleanupCall(); return; }
+        if (latest.offer && (!pc.currentRemoteDescription || pc.currentRemoteDescription.sdp !== latest.offer.sdp)) {
+          await pc.setRemoteDescription(new RTCSessionDescription(latest.offer)).catch(() => {});
+          const ans = await pc.createAnswer();
+          await pc.setLocalDescription(ans);
+          await updateDoc(callRef, {
+            answer: { type: ans.type, sdp: ans.sdp }
+          }).catch(() => {});
+        }
+      });
+    };
+
+    async function stopScreenSharing() {
+      if (!isSharingScreen) return;
+      if (screenStream) {
+        screenStream.getTracks().forEach(t => t.stop());
+        screenStream = null;
+      }
+      isSharingScreen = false;
+      shareScreenCallBtn.textContent = "🖥 Экран 4K";
+
+      const camTrack = localStream?.getVideoTracks()?.[0] || null;
+      if (pc) {
+        const sender = pc.getSenders().find(s => s.track && s.track.kind === "video");
+        if (sender) {
+          await sender.replaceTrack(camTrack).catch(() => {});
+        }
+      }
+      if (camTrack && !isCameraOff) {
+        callSelfCard.style.display = "none";
+        localVideo.srcObject = localStream;
+        localVideo.play().catch(() => {});
+        callVideosBox.classList.add("active");
+        callPeerBox.classList.add("compact-overlay");
+      } else {
+        localVideo.srcObject = null;
+        callSelfCard.style.display = "flex";
+        attachRemoteMedia();
+      }
+    }
+
+    shareScreenCallBtn.onclick = async () => {
+      callExtraRow.classList.remove("open");
+      if (isSharingScreen) {
+        await stopScreenSharing();
+        return;
+      }
+      if (!navigator.mediaDevices?.getDisplayMedia) {
+        alert("Демонстрация экрана не поддерживается на этом устройстве или в этом браузере.");
+        return;
+      }
+      try {
+        screenStream = await navigator.mediaDevices.getDisplayMedia({
+          video: {
+            width: { ideal: 3840, max: 3840 },
+            height: { ideal: 2160, max: 2160 },
+            frameRate: { ideal: 60, max: 60 }
+          },
+          audio: true
+        });
+        const screenTrack = screenStream.getVideoTracks()[0];
+        if (!screenTrack) return;
+
+        if (screenTrack.contentHint !== undefined) {
+          screenTrack.contentHint = "detail";
+        }
+        await screenTrack.applyConstraints({
+          width: { ideal: 3840 },
+          height: { ideal: 2160 },
+          frameRate: { ideal: 60 }
+        }).catch(() => {});
+
+        isSharingScreen = true;
+        shareScreenCallBtn.textContent = "⏹ Стоп 4K";
+        callSelfCard.style.display = "none";
+        localVideo.srcObject = screenStream;
+        localVideo.play().catch(() => {});
+        callVideosBox.classList.add("active");
+        callPeerBox.classList.add("compact-overlay");
+
+        if (pc) {
+          const sender = pc.getSenders().find(s => s.track && s.track.kind === "video");
+          if (sender) {
+            await sender.replaceTrack(screenTrack).catch(() => {});
+          } else {
+            pc.addTrack(screenTrack, screenStream);
+            await renegotiateCall();
+          }
+          const sysAudioTrack = screenStream.getAudioTracks()[0];
+          if (sysAudioTrack) {
+            pc.addTrack(sysAudioTrack, screenStream);
+            await renegotiateCall();
+          }
+        }
+
+        screenTrack.onended = () => {
+          stopScreenSharing().catch(() => {});
+        };
+      } catch (_) {}
+    };
+
+    pipScreenCallBtn.onclick = () => {
+      callExtraRow.classList.remove("open");
+      requestPiP();
+    };
+
+    toggleCameraCallBtn.onclick = async () => {
+      if (isSharingScreen) {
+        await stopScreenSharing();
+      }
+      if (!localStream) return;
+      let vTrack = localStream.getVideoTracks()[0];
+      if (!vTrack) {
+        try {
+          const camStream = await navigator.mediaDevices.getUserMedia({ video: true });
+          vTrack = camStream.getVideoTracks()[0];
+          if (vTrack) {
+            localStream.addTrack(vTrack);
+            localVideo.srcObject = localStream;
+            localVideo.play().catch(() => {});
+            callSelfCard.style.display = "none";
+            callVideosBox.classList.add("active");
+            callPeerBox.classList.add("compact-overlay");
+            if (pc) {
+              pc.addTrack(vTrack, localStream);
+              await renegotiateCall();
+            }
+            isCameraOff = false;
+            toggleCameraCallBtn.style.opacity = "1";
+          }
+        } catch (_) {
+          alert("Не удалось включить камеру");
+        }
+        return;
+      }
+      isCameraOff = !isCameraOff;
+      vTrack.enabled = !isCameraOff;
+      toggleCameraCallBtn.style.opacity = isCameraOff ? "0.55" : "1";
+      if (!isCameraOff) {
+        callSelfCard.style.display = "none";
+        callVideosBox.classList.add("active");
+        callPeerBox.classList.add("compact-overlay");
+      } else {
+        callSelfCard.style.display = "flex";
+        attachRemoteMedia();
+      }
+    };
+
+    async function hangupCall() {
+      if (activeCallDocId) await updateDoc(doc(db, "calls", activeCallDocId), { status: "ended" }).catch(() => {});
+      cleanupCall();
+    }
+
+    function cleanupCall() {
+      soundFX.stop();
+      stopCallTimer();
+      try {
+        if (document.pictureInPictureElement) document.exitPictureInPicture().catch(() => {});
+      } catch (_) {}
+      if (screenStream) { screenStream.getTracks().forEach(t => t.stop()); screenStream = null; }
+      isSharingScreen = false;
+      isCameraOff = true;
+      shareScreenCallBtn.textContent = "🖥 Экран 4K";
+      callExtraRow.classList.remove("open");
+      toggleCameraCallBtn.style.opacity = "0.55";
+
+      if (unsubActiveCall) { unsubActiveCall(); unsubActiveCall = null; }
+      if (unsubRemoteCandidates) { unsubRemoteCandidates(); unsubRemoteCandidates = null; }
+      if (pc) { try { pc.close(); } catch (_) {} pc = null; }
+      if (localStream) { localStream.getTracks().forEach(t => t.stop()); localStream = null; }
+      remoteStream = null;
+      remoteVideo.srcObject = null;
+      localVideo.srcObject = null;
+      remoteAudio.srcObject = null;
+      callVideosBox.classList.remove("active");
+      callPeerBox.classList.remove("compact-overlay");
+      callSelfCard.style.display = "flex";
+      activeCallDocId = null;
+      isMicMuted = false;
+      document.getElementById("toggleMicCallBtn").style.opacity = "1";
+      callScreen.classList.remove("active");
+    }
+
+    document.getElementById("startAudioCallBtn").onclick = () => startCall(false);
+    document.getElementById("startVideoCallBtn").onclick = () => startCall(true);
+    document.getElementById("peerTileCallBtn").onclick = () => { showScreen("room"); startCall(false); };
+    document.getElementById("peerTileVideoBtn").onclick = () => { showScreen("room"); startCall(true); };
+    document.getElementById("hangupCallBtn").onclick = hangupCall;
+    document.getElementById("toggleMicCallBtn").onclick = () => {
+      if (!localStream) return;
+      isMicMuted = !isMicMuted;
+      localStream.getAudioTracks().forEach(t => t.enabled = !isMicMuted);
+      document.getElementById("toggleMicCallBtn").style.opacity = isMicMuted ? "0.45" : "1";
+    };
+
+    const messageInput = document.getElementById("messageInput");
+    const sendBtn = document.getElementById("sendBtn");
+    const micBtn = document.getElementById("micBtn");
+    const recControlsBar = document.getElementById("recControlsBar");
+    const recTimerText = document.getElementById("recTimerText");
+    const pauseRecBtn = document.getElementById("pauseRecBtn");
+    const discardRecBtn = document.getElementById("discardRecBtn");
+    const replyEditBanner = document.getElementById("replyEditBanner");
+    const replyEditBannerText = document.getElementById("replyEditBannerText");
+
+    const attachModal = document.getElementById("attachModal");
+    const galleryInput = document.getElementById("galleryInput");
+    const docFileInput = document.getElementById("docFileInput");
+
+    function updateReplyEditBanner() {
+      if (editingMessage) {
+        replyEditBannerText.textContent = `✏️ Редактирование: ${editingMessage.text || "Сообщение"}`;
+        replyEditBanner.classList.add("active");
+      } else if (replyToMessage) {
+        replyEditBannerText.textContent = `↩ Ответ на: ${replyToMessage.text || (replyToMessage.type === "audio" ? "Голосовое" : "Вложение")}`;
+        replyEditBanner.classList.add("active");
+      } else {
+        replyEditBanner.classList.remove("active");
+      }
+    }
+
+    document.getElementById("cancelReplyEditBtn").onclick = () => {
+      replyToMessage = null;
+      editingMessage = null;
+      messageInput.value = "";
+      sendBtn.style.display = "none";
+      micBtn.style.display = "flex";
+      updateReplyEditBanner();
+    };
+
+    messageInput.addEventListener("input", () => {
+      const hasText = messageInput.value.trim().length > 0;
+      sendBtn.style.display = hasText ? "flex" : "none";
+      micBtn.style.display = hasText ? "none" : "flex";
+    });
+
+    messageInput.addEventListener("keydown", (e) => {
+      if (e.key === "Enter" && !e.shiftKey && !appPrefs.sendByEnter) {
+        e.preventDefault();
+      }
+    });
+
+    document.getElementById("attachBtn").onclick = () => attachModal.classList.add("open");
+    document.getElementById("closeAttachModalBtn").onclick = () => attachModal.classList.remove("open");
+    document.getElementById("pickPhotoOptionBtn").onclick = () => { attachModal.classList.remove("open"); galleryInput.value = ""; galleryInput.click(); };
+    document.getElementById("pickFileOptionBtn").onclick = () => { attachModal.classList.remove("open"); docFileInput.value = ""; docFileInput.click(); };
+
+    galleryInput.onchange = async (e) => {
+      const file = e.target.files[0];
+      if (!file || !currentChatId) return;
+      const base64Img = await compressImage(file, 900, 0.72);
+      await sendMessageToChat(currentChatId, { type: "image", imageData: base64Img }, "📷 Фото");
+    };
+
+    docFileInput.onchange = (e) => {
+      const file = e.target.files[0];
+      if (!file || !currentChatId) return;
+      if (file.size > 700 * 1024) { alert("Файл должен быть меньше 700 КБ"); return; }
+      const reader = new FileReader();
+      reader.onload = async () => {
+        await sendMessageToChat(currentChatId, {
+          type: "file",
+          fileName: file.name,
+          fileSize: Math.round(file.size / 1024) + " KB",
+          fileData: reader.result
+        }, `📄 ${file.name}`);
+      };
+      reader.readAsDataURL(file);
+    };
+
+    let mediaRecorder = null;
+    let recStream = null;
+    let audioChunks = [];
+    let recState = "idle";
+    let recSeconds = 0;
+    let recInterval = null;
+    let discardRequested = false;
+
+    function startRecTimer() {
+      clearInterval(recInterval);
+      recInterval = setInterval(() => {
+        if (recState === "recording") {
+          recSeconds++;
+          recTimerText.textContent = `Запись ${formatSec(recSeconds)}`;
+        }
+      }, 1000);
+    }
+
+    function stopRecTimer() {
+      clearInterval(recInterval);
+      recInterval = null;
+    }
+
+    function resetRecordingUI() {
+      stopRecTimer();
+      recSeconds = 0;
+      recState = "idle";
+      discardRequested = false;
+      audioChunks = [];
+      recControlsBar.classList.remove("active");
+      pauseRecBtn.textContent = "❚❚ Пауза";
+      micBtn.classList.remove("is-recording");
+      micBtn.innerHTML = MIC_IDLE_SVG;
+      messageInput.placeholder = "Сообщение";
+    }
+
+    micBtn.onclick = async () => {
+      if (!currentChatId) return;
+      if (recState === "idle") {
+        try {
+          recStream = await navigator.mediaDevices.getUserMedia({ audio: true });
+          const mimeType = MediaRecorder.isTypeSupported("audio/webm") ? "audio/webm" : "";
+          mediaRecorder = mimeType ? new MediaRecorder(recStream, { mimeType }) : new MediaRecorder(recStream);
+          audioChunks = [];
+          discardRequested = false;
+
+          mediaRecorder.ondataavailable = (e) => {
+            if (e.data && e.data.size > 0) audioChunks.push(e.data);
+          };
+
+          mediaRecorder.onstop = async () => {
+            if (recStream) { recStream.getTracks().forEach(t => t.stop()); recStream = null; }
+            const shouldDiscard = discardRequested;
+            const finalSec = recSeconds;
+            const chunksCopy = [...audioChunks];
+            const typeCopy = mediaRecorder?.mimeType || "audio/mp4";
+            resetRecordingUI();
+            if (shouldDiscard || !chunksCopy.length) return;
+
+            const blob = new Blob(chunksCopy, { type: typeCopy });
+            const reader = new FileReader();
+            reader.onloadend = async () => {
+              await sendMessageToChat(currentChatId, {
+                type: "audio",
+                audioData: reader.result,
+                durationSec: Math.max(1, finalSec)
+              }, "🎤 Голосовое");
+            };
+            reader.readAsDataURL(blob);
+          };
+
+          mediaRecorder.start();
+          recState = "recording";
+          recSeconds = 0;
+          recTimerText.textContent = "Запись 0:00";
+          pauseRecBtn.textContent = "❚❚ Пауза";
+          micBtn.classList.add("is-recording");
+          micBtn.textContent = "➤";
+          recControlsBar.classList.add("active");
+          startRecTimer();
+        } catch (err) {
+          alert("Нет доступа к микрофону: " + err.message);
+        }
+      } else if (recState === "recording" || recState === "paused") {
+        discardRequested = false;
+        if (mediaRecorder && mediaRecorder.state !== "inactive") {
+          mediaRecorder.stop();
+        }
+      }
+    };
+
+    pauseRecBtn.onclick = () => {
+      if (!mediaRecorder) return;
+      if (recState === "recording" && mediaRecorder.state === "recording") {
+        mediaRecorder.pause();
+        recState = "paused";
+        pauseRecBtn.textContent = "▶ Продолжить";
+        recTimerText.textContent = `Пауза ${formatSec(recSeconds)}`;
+      } else if (recState === "paused" && mediaRecorder.state === "paused") {
+        mediaRecorder.resume();
+        recState = "recording";
+        pauseRecBtn.textContent = "❚❚ Пауза";
+        recTimerText.textContent = `Запись ${formatSec(recSeconds)}`;
+      }
+    };
+
+    discardRecBtn.onclick = () => {
+      discardRequested = true;
+      if (mediaRecorder && mediaRecorder.state !== "inactive") {
+        mediaRecorder.stop();
+      } else {
+        if (recStream) { recStream.getTracks().forEach(t => t.stop()); recStream = null; }
+        resetRecordingUI();
+      }
+    };
+
+    let activeAudioEl = null;
+    let activePlayBtn = null;
+    let activeBarsList = null;
+    let activeTimeEl = null;
+
+    function stopCurrentVoicePlayback() {
+      if (activeAudioEl) {
+        activeAudioEl.pause();
+        activeAudioEl.currentTime = 0;
+      }
+      if (activePlayBtn) activePlayBtn.textContent = "▶";
+      if (activeBarsList) activeBarsList.forEach(b => b.classList.remove("active"));
+      activeAudioEl = null;
+      activePlayBtn = null;
+      activeBarsList = null;
+      activeTimeEl = null;
+    }
+
+    function getPreviewForPayload(payload) {
+      if (payload.type === "image") return "📷 Фото";
+      if (payload.type === "audio") return "🎤 Голосовое";
+      if (payload.type === "file") return `📄 ${payload.fileName || "Файл"}`;
+      return payload.text || "Сообщение";
+    }
+
+    async function sendMessageToChat(targetChatId, payload, previewText) {
+      if (!currentUser || !targetChatId) return;
+      soundFX.playSentMessageSound();
+      updateMyPresence(true);
+      const extra = {};
+      if (replyToMessage) {
+        extra.replyToText = replyToMessage.text || (replyToMessage.type === "audio" ? "Голосовое сообщение" : "Вложение");
+        replyToMessage = null;
+        updateReplyEditBanner();
+      }
+      const isFavTarget = targetChatId === getFavoritesChatId(currentUser.uid);
+      const msgRef = await addDoc(collection(db, "chats", targetChatId, "messages"), {
+        senderId: currentUser.uid,
+        read: isFavTarget,
+        ...payload,
+        ...extra,
+        createdAt: serverTimestamp()
+      });
+      await setDoc(doc(db, "chats", targetChatId), {
+        lastMessage: previewText || getPreviewForPayload(payload),
+        lastSenderId: currentUser.uid,
+        lastMsgId: msgRef.id,
+        updatedAt: serverTimestamp()
+      }, { merge: true });
+    }
+
+    const msgActionsModal = document.getElementById("msgActionsModal");
+    function openMessageMenu(msgObj) {
+      selectedMessage = msgObj;
+      const isText = msgObj.type === "text";
+      document.getElementById("copyMsgBtn").style.display = isText ? "flex" : "none";
+      document.getElementById("editMsgBtn").style.display = (isText && (currentChatInfo?.isFavorites || msgObj.senderId === currentUser.uid)) ? "flex" : "none";
+      document.getElementById("favMsgBtn").style.display = currentChatId === getFavoritesChatId(currentUser.uid) ? "none" : "flex";
+      msgActionsModal.classList.add("open");
+    }
+
+    document.getElementById("selectMultiMsgBtn").onclick = () => {
+      const targetId = selectedMessage?.id || null;
+      msgActionsModal.classList.remove("open");
+      selectedMessage = null;
+      enterMultiSelectMode(targetId);
+    };
+
+    document.querySelectorAll(".reaction-emoji-btn").forEach(btn => {
+      btn.onclick = async () => {
+        if (!selectedMessage || !currentChatId) return;
+        const emoji = btn.dataset.react;
+        const reactions = { ...(selectedMessage.reactions || {}) };
+        reactions[emoji] = (reactions[emoji] || 0) + 1;
+        await updateDoc(doc(db, "chats", currentChatId, "messages", selectedMessage.id), { reactions }).catch(() => {});
+        msgActionsModal.classList.remove("open");
+        selectedMessage = null;
+      };
+    });
+
+    document.getElementById("closeMsgMenuBtn").onclick = () => { msgActionsModal.classList.remove("open"); selectedMessage = null; };
+
+    document.getElementById("replyMsgBtn").onclick = () => {
+      if (!selectedMessage) return;
+      editingMessage = null;
+      replyToMessage = selectedMessage;
+      updateReplyEditBanner();
+      messageInput.focus();
+      msgActionsModal.classList.remove("open");
+      selectedMessage = null;
+    };
+
+    document.getElementById("editMsgBtn").onclick = () => {
+      if (!selectedMessage || selectedMessage.type !== "text") return;
+      replyToMessage = null;
+      editingMessage = selectedMessage;
+      messageInput.value = selectedMessage.text || "";
+      sendBtn.style.display = "flex";
+      micBtn.style.display = "none";
+      updateReplyEditBanner();
+      messageInput.focus();
+      msgActionsModal.classList.remove("open");
+      selectedMessage = null;
+    };
+
+    document.getElementById("markUnreadMsgBtn").onclick = () => {
+      if (currentChatId) {
+        appPrefs.unreadChats[currentChatId] = (appPrefs.unreadChats[currentChatId] || 0) + 1;
+        savePrefs();
+        renderChatsList();
+      }
+      msgActionsModal.classList.remove("open");
+      selectedMessage = null;
+    };
+
+    document.getElementById("copyMsgBtn").onclick = async () => {
+      if (selectedMessage?.type === "text") await navigator.clipboard.writeText(selectedMessage.text || "").catch(() => {});
+      msgActionsModal.classList.remove("open");
+    };
+    document.getElementById("favMsgBtn").onclick = async () => {
+      if (!selectedMessage) return;
+      const payload = {
+        type: selectedMessage.type || "text",
+        text: selectedMessage.text || "",
+        imageData: selectedMessage.imageData || "",
+        audioData: selectedMessage.audioData || "",
+        durationSec: selectedMessage.durationSec || 0,
+        fileName: selectedMessage.fileName || "",
+        fileSize: selectedMessage.fileSize || "",
+        fileData: selectedMessage.fileData || "",
+        forwardedFrom: currentChatInfo?.title || "Чат"
+      };
+      await sendMessageToChat(getFavoritesChatId(currentUser.uid), payload, getPreviewForPayload(payload));
+      msgActionsModal.classList.remove("open");
+    };
+
+    const forwardTargetModal = document.getElementById("forwardTargetModal");
+    const forwardTargetsList = document.getElementById("forwardTargetsList");
+    document.getElementById("cancelForwardBtn").onclick = () => forwardTargetModal.classList.remove("open");
+    document.getElementById("forwardMsgBtn").onclick = () => {
+      if (!selectedMessage) return;
+      msgActionsModal.classList.remove("open");
+      forwardTargetsList.innerHTML = "";
+      cachedChats.forEach(targetChat => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "menu-action-btn";
+        btn.textContent = targetChat.isFavorites ? "🔖 Избранное" : `💬 ${targetChat.title}`;
+        btn.onclick = async () => {
+          const payload = {
+            type: selectedMessage.type || "text",
+            text: selectedMessage.text || "",
+            imageData: selectedMessage.imageData || "",
+            audioData: selectedMessage.audioData || "",
+            durationSec: selectedMessage.durationSec || 0,
+            fileName: selectedMessage.fileName || "",
+            fileSize: selectedMessage.fileSize || "",
+            fileData: selectedMessage.fileData || "",
+            forwardedFrom: currentChatInfo?.title || "Чат"
+          };
+          await sendMessageToChat(targetChat.id, payload, getPreviewForPayload(payload));
+          forwardTargetModal.classList.remove("open");
+          selectedMessage = null;
+        };
+        forwardTargetsList.appendChild(btn);
+      });
+      forwardTargetModal.classList.add("open");
+    };
+    document.getElementById("deleteMsgBtn").onclick = async () => {
+      if (!selectedMessage || !currentChatId) return;
+      await deleteDoc(doc(db, "chats", currentChatId, "messages", selectedMessage.id));
+      msgActionsModal.classList.remove("open");
+      selectedMessage = null;
+    };
+
+    function renderCheckMarks(m, isOut, chatInfo) {
+      if (!isOut) return "";
+      const isRead = Boolean(m.read || chatInfo.isFavorites);
+      return `<span class="msg-check-marks ${isRead ? "read" : ""}">${isRead ? "✓✓" : "✓"}</span>`;
+    }
+
+    function openChat(chatId, chatInfo) {
+      stopCurrentVoicePlayback();
+      isMultiSelectMode = false;
+      selectedMsgIds.clear();
+      updateSelectModeUI();
+      replyToMessage = null;
+      editingMessage = null;
+      updateReplyEditBanner();
+      currentChatId = chatId;
+      currentChatInfo = chatInfo;
+      initialMsgSnapshotDone = false;
+      delete appPrefs.unreadChats[chatId];
+      savePrefs();
+      renderChatsList();
+
+      const title = chatInfo.title || "Чат";
+      document.getElementById("roomTitle").textContent = title;
+      const roomSubEl = document.getElementById("roomSub");
+      if (chatInfo.isFavorites) {
+        if (unsubPeerPresence) { unsubPeerPresence(); unsubPeerPresence = null; }
+        currentPeerUserData = null;
+        roomSubEl.className = "presence-offline";
+        roomSubEl.textContent = "Сообщения для себя";
+      } else {
+        const cachedUser = chatInfo.peerUid ? peerPresenceCache[chatInfo.peerUid] : null;
+        applyPresenceToElement(roomSubEl, cachedUser, "был-(а) только что");
+        subscribeToPeerPresence(chatInfo.peerUid);
+      }
+      document.getElementById("roomCallButtons").style.display = chatInfo.isFavorites ? "none" : "flex";
+      renderAvatarEl(document.getElementById("roomAvatar"), chatInfo.avatar, title, chatInfo.isFavorites);
+      showScreen("room");
+
+      const localCacheKey = `noxcool_msgs_${chatId}`;
+      const cachedMsgs = JSON.parse(localStorage.getItem(localCacheKey) || "[]");
+      if (cachedMsgs.length) {
+        currentMessages = cachedMsgs;
+        renderMessagesList(cachedMsgs, chatInfo);
+      }
+
+      if (unsubMessages) unsubMessages();
+      const msgQ = query(collection(db, "chats", chatId, "messages"), orderBy("createdAt", "asc"));
+
+      unsubMessages = onSnapshot(msgQ, async (snap) => {
+        if (initialMsgSnapshotDone) {
+          snap.docChanges().forEach(ch => {
+            if (ch.type === "added" && ch.doc.data().senderId !== currentUser?.uid) {
+              soundFX.playIncomingMessageSound();
+            }
+          });
+        }
+        initialMsgSnapshotDone = true;
+
+        const list = [];
+        for (const mDoc of snap.docs) {
+          const d = mDoc.data();
+          let isRead = Boolean(d.read || chatInfo.isFavorites);
+          if (!isRead && currentUser && d.senderId && d.senderId !== currentUser.uid) {
+            isRead = true;
+            updateDoc(mDoc.ref, { read: true }).catch(() => {});
+          }
+          list.push({ id: mDoc.id, ...d, read: isRead, createdSec: d.createdAt?.seconds || Math.floor(Date.now() / 1000) });
+        }
+        currentMessages = list;
+        localStorage.setItem(localCacheKey, JSON.stringify(list.slice(-80)));
+        renderMessagesList(list, chatInfo);
+      });
+    }
+
+    const WAVE_HEIGHTS = [24, 42, 78, 32, 68, 92, 54, 28, 74, 86, 48, 30, 62, 88, 96, 64, 38, 72, 50, 26, 58, 76, 44, 28, 40, 24];
+
+    function renderMessagesList(list, chatInfo) {
+      const area = document.getElementById("messagesArea");
+      area.innerHTML = "";
+      list.forEach(m => {
+        const isOut = chatInfo.isFavorites || m.senderId === currentUser?.uid;
+        const time = m.createdSec ? new Date(m.createdSec * 1000).toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" }) : "";
+        const isVoice = m.type === "audio" && m.audioData;
+        const isChecked = selectedMsgIds.has(m.id);
+
+        const row = document.createElement("div");
+        row.className = `msg-row ${isOut ? "out" : "in"} ${isMultiSelectMode ? "select-mode" : ""} ${isChecked ? "selected" : ""}`;
+
+        if (isMultiSelectMode) {
+          const checkEl = document.createElement("div");
+          checkEl.className = "msg-check-circle";
+          checkEl.textContent = isChecked ? "✓" : "";
+          row.appendChild(checkEl);
+        }
+
+        const div = document.createElement("div");
+        div.className = `msg ${isOut ? "out" : "in"} ${isVoice ? "voice-msg-bubble" : ""}`;
+
+        const toggleSelection = (ev) => {
+          ev.stopPropagation();
+          if (selectedMsgIds.has(m.id)) selectedMsgIds.delete(m.id);
+          else selectedMsgIds.add(m.id);
+          updateSelectModeUI();
+          renderMessagesList(currentMessages, chatInfo);
+        };
+
+        if (isMultiSelectMode) {
+          row.onclick = toggleSelection;
+          div.onclick = toggleSelection;
+        } else {
+          div.ondblclick = () => openMessageMenu(m);
+          div.oncontextmenu = (e) => { e.preventDefault(); openMessageMenu(m); };
+        }
+
+        const fwdHtml = m.forwardedFrom ? `<div class="msg-forwarded">↪ Переслано из: ${escapeHtml(m.forwardedFrom)}</div>` : "";
+        const replyHtml = m.replyToText ? `<div class="msg-reply-quote">${escapeHtml(m.replyToText)}</div>` : "";
+        const editedMark = m.edited ? `<span>ред.</span>` : "";
+        const checkMarksHtml = renderCheckMarks(m, isOut, chatInfo);
+
+        let contentHtml = "";
+
+        if (m.type === "image" && m.imageData) {
+          contentHtml = `<img src="${m.imageData}" alt="Фото" />`;
+        } else if (isVoice) {
+          const totalDur = formatSec(m.durationSec || 0);
+          const barsHtml = WAVE_HEIGHTS.map(h => `<span class="vp-wave-bar" style="height:${h}%"></span>`).join("");
+          contentHtml = `
+            <div class="voice-player">
+              <button type="button" class="vp-play-btn" title="Воспроизвести / Пауза">▶</button>
+              <div class="vp-track-col">
+                <div class="vp-wave">${barsHtml}</div>
+                <div class="vp-bottom-row">
+                  <span class="vp-time">${totalDur}</span>
+                  <span>${time} ${checkMarksHtml}</span>
+                </div>
+              </div>
+              <div class="vp-right-actions">
+                <button type="button" class="vp-tr-btn" title="Текст">→T</button>
+              </div>
+              <audio preload="metadata" src="${m.audioData}" style="display:none;"></audio>
+            </div>
+            <div class="vp-transcript-box" style="display:none;">🎤 Голосовое сообщение (${totalDur})</div>
+          `;
+        } else if (m.type === "file" && m.fileData) {
+          contentHtml = `<a class="msg-file-box" href="${m.fileData}" download="${escapeHtml(m.fileName || "file")}"><span>📄</span><div><div style="font-weight:600;">${escapeHtml(m.fileName || "Файл")}</div><div style="font-size:13px; color:var(--text-muted);">${escapeHtml(m.fileSize || "")}</div></div></a>`;
+        } else {
+          contentHtml = `<div>${escapeHtml(m.text || "")}</div>`;
+        }
+
+        const reactionsObj = m.reactions || {};
+        const reactEntries = Object.entries(reactionsObj).filter(([, c]) => c > 0);
+        const reactionsHtml = reactEntries.length
+          ? `<div class="msg-reactions-row">${reactEntries.map(([emo, cnt]) => `<button type="button" class="react-pill-btn">${emo} ${cnt}</button>`).join("")}</div>`
+          : "";
+
+        const metaHtml = isVoice ? "" : `<div class="msg-meta">${editedMark}<span>${time}</span>${checkMarksHtml}</div>`;
+
+        div.innerHTML = `${fwdHtml}${replyHtml}${contentHtml}${reactionsHtml}${metaHtml}`;
+
+        if (isVoice) {
+          const playBtn = div.querySelector(".vp-play-btn");
+          const trBtn = div.querySelector(".vp-tr-btn");
+          const trBox = div.querySelector(".vp-transcript-box");
+          const waveEl = div.querySelector(".vp-wave");
+          const barsList = [...div.querySelectorAll(".vp-wave-bar")];
+          const timeEl = div.querySelector(".vp-time");
+          const audioEl = div.querySelector("audio");
+
+          audioEl.onloadedmetadata = () => {
+            const dur = isFinite(audioEl.duration) && audioEl.duration > 0 ? audioEl.duration : (m.durationSec || 0);
+            timeEl.textContent = formatSec(dur);
+          };
+
+          audioEl.ontimeupdate = () => {
+            const dur = isFinite(audioEl.duration) && audioEl.duration > 0 ? audioEl.duration : (m.durationSec || 1);
+            const ratio = Math.min(1, Math.max(0, audioEl.currentTime / dur));
+            const activeCount = Math.round(ratio * barsList.length);
+            barsList.forEach((b, idx) => b.classList.toggle("active", idx < activeCount));
+            timeEl.textContent = formatSec(audioEl.currentTime);
+          };
+
+          audioEl.onended = () => {
+            playBtn.textContent = "▶";
+            barsList.forEach(b => b.classList.remove("active"));
+            const dur = isFinite(audioEl.duration) && audioEl.duration > 0 ? audioEl.duration : (m.durationSec || 0);
+            timeEl.textContent = formatSec(dur);
+          };
+
+          playBtn.onclick = (ev) => {
+            ev.stopPropagation();
+            if (isMultiSelectMode) { toggleSelection(ev); return; }
+            if (activeAudioEl && activeAudioEl !== audioEl) {
+              stopCurrentVoicePlayback();
+            }
+            if (audioEl.paused) {
+              audioEl.play().catch(() => {});
+              playBtn.textContent = "❚❚";
+              activeAudioEl = audioEl;
+              activePlayBtn = playBtn;
+              activeBarsList = barsList;
+              activeTimeEl = timeEl;
+            } else {
+              audioEl.pause();
+              playBtn.textContent = "▶";
+            }
+          };
+
+          trBtn.onclick = (ev) => {
+            ev.stopPropagation();
+            if (isMultiSelectMode) { toggleSelection(ev); return; }
+            trBox.style.display = trBox.style.display === "none" ? "block" : "none";
+          };
+
+          waveEl.onclick = (ev) => {
+            ev.stopPropagation();
+            if (isMultiSelectMode) { toggleSelection(ev); return; }
+            const dur = isFinite(audioEl.duration) && audioEl.duration > 0 ? audioEl.duration : (m.durationSec || 0);
+            if (!dur) return;
+            const rect = waveEl.getBoundingClientRect();
+            const ratio = Math.max(0, Math.min(1, (ev.clientX - rect.left) / rect.width));
+            audioEl.currentTime = ratio * dur;
+          };
+        }
+
+        row.appendChild(div);
+        area.appendChild(row);
+      });
+      area.scrollTop = area.scrollHeight;
+    }
+
+    document.getElementById("roomHeaderProfileTrigger").onclick = () => {
+      if (!currentChatInfo) return;
+      const isFav = Boolean(currentChatInfo.isFavorites);
+      document.getElementById("peerInfoTopTitle").textContent = isFav ? "Избранное" : "Инфо";
+      document.getElementById("peerHeroSection").style.display = isFav ? "none" : "flex";
+      document.getElementById("peerGridActions").style.display = isFav ? "none" : "grid";
+      document.getElementById("peerUsernameCard").style.display = isFav ? "none" : "block";
+      document.getElementById("editContactPencilBtn").style.display = isFav ? "none" : "flex";
+
+      if (!isFav) {
+        document.getElementById("peerInfoName").textContent = currentChatInfo.title || "";
+        document.getElementById("peerInfoUsername").textContent = currentChatInfo.subtitle || "@username";
+        document.getElementById("peerMuteLabel").textContent = appPrefs.mutedChats[currentChatId] ? "Без звука" : "Звук";
+        applyPresenceToElement(document.getElementById("peerInfoSubStatus"), currentPeerUserData, "был-(а) только что");
+        renderAvatarEl(document.getElementById("peerInfoAvatar"), currentChatInfo.avatar, currentChatInfo.title, false);
+      }
+
+      document.querySelectorAll("#peerInfoScreen .subtab-btn").forEach((b, i) => b.classList.toggle("active", i === 0));
+      renderPeerArchiveTab("media");
+      showScreen("peerInfo");
+    };
+
+    document.querySelectorAll("#peerInfoScreen .subtab-btn").forEach(btn => {
+      btn.onclick = () => {
+        document.querySelectorAll("#peerInfoScreen .subtab-btn").forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+        renderPeerArchiveTab(btn.dataset.peertab);
+      };
+    });
+
+    function renderPeerArchiveTab(tab) {
+      const box = document.getElementById("peerInfoTabContent");
+      if (tab === "media") {
+        const imgs = currentMessages.filter(m => m.type === "image" && m.imageData);
+        box.innerHTML = imgs.length
+          ? `<div class="media-grid">${imgs.map(m => `<img src="${m.imageData}" alt="Фото" />`).join("")}</div>`
+          : `<div class="empty-state">Нет фото</div>`;
+      } else if (tab === "files") {
+        const files = currentMessages.filter(m => m.type === "file" && m.fileData);
+        box.innerHTML = files.length
+          ? files.map(m => `<div class="archive-item"><a href="${m.fileData}" download="${escapeHtml(m.fileName || "file")}" style="color:var(--text); text-decoration:none;">📄 ${escapeHtml(m.fileName || "Файл")}</a></div>`).join("")
+          : `<div class="empty-state">Нет файлов</div>`;
+      } else if (tab === "audio") {
+        const auds = currentMessages.filter(m => m.type === "audio" && m.audioData);
+        box.innerHTML = auds.length
+          ? auds.map(m => `<div class="archive-item">🎤 Голосовое • ${formatSec(m.durationSec || 0)}</div>`).join("")
+          : `<div class="empty-state">Нет голосовых</div>`;
+      } else if (tab === "links") {
+        const links = currentMessages.filter(m => m.type === "text" && /(https?:\/\/[^\s]+)/i.test(m.text || ""));
+        box.innerHTML = links.length
+          ? links.map(m => `<div class="archive-item">${escapeHtml(m.text)}</div>`).join("")
+          : `<div class="empty-state">Нет ссылок</div>`;
+      }
+    }
+
+    document.getElementById("backFromPeerInfoBtn").onclick = () => showScreen("room");
+    document.getElementById("peerTileMuteBtn").onclick = () => {
+      if (!currentChatId) return;
+      appPrefs.mutedChats[currentChatId] = !appPrefs.mutedChats[currentChatId];
+      savePrefs();
+      document.getElementById("peerMuteLabel").textContent = appPrefs.mutedChats[currentChatId] ? "Без звука" : "Звук";
+      renderChatsList();
+    };
+    document.getElementById("peerTileMoreBtn").onclick = () => document.getElementById("peerMoreModal").classList.add("open");
+    document.getElementById("closePeerMoreBtn").onclick = () => document.getElementById("peerMoreModal").classList.remove("open");
+    document.getElementById("shareContactBtn").onclick = async () => {
+      await navigator.clipboard.writeText(currentChatInfo?.subtitle || "").catch(() => {});
+      alert("Юзернейм скопирован: " + (currentChatInfo?.subtitle || ""));
+      document.getElementById("peerMoreModal").classList.remove("open");
+    };
+    document.getElementById("addToFolderFromInfoBtn").onclick = () => {
+      document.getElementById("peerMoreModal").classList.remove("open");
+      contextTargetChat = currentChatInfo;
+      document.getElementById("ctxFolderBtn").click();
+    };
+    document.getElementById("clearHistoryBtn").onclick = async () => {
+      if (!currentChatId) return;
+      const snap = await getDocs(collection(db, "chats", currentChatId, "messages"));
+      for (const d of snap.docs) await deleteDoc(d.ref);
+      localStorage.removeItem(`noxcool_msgs_${currentChatId}`);
+      document.getElementById("peerMoreModal").classList.remove("open");
+    };
+    document.getElementById("blockPeerBtn").onclick = () => {
+      if (currentChatInfo?.peerUid && !appPrefs.blockedUids.includes(currentChatInfo.peerUid)) {
+        appPrefs.blockedUids.push(currentChatInfo.peerUid);
+        savePrefs();
+      }
+      document.getElementById("peerMoreModal").classList.remove("open");
+    };
+    document.getElementById("deleteChatFromInfoBtn").onclick = async () => {
+      if (!currentChatId) return;
+      await deleteDoc(doc(db, "chats", currentChatId)).catch(() => {});
+      document.getElementById("peerMoreModal").classList.remove("open");
+      showScreen("chats");
+    };
+
+    document.getElementById("editContactPencilBtn").onclick = () => {
+      if (!currentChatInfo?.peerUid) return;
+      const alias = appPrefs.contactAliases[currentChatInfo.peerUid] || { firstName: currentChatInfo.title, lastName: "" };
+      document.getElementById("contactAliasFirstInput").value = alias.firstName || "";
+      document.getElementById("contactAliasLastInput").value = alias.lastName || "";
+      renderAvatarEl(document.getElementById("contactEditAvatar"), currentChatInfo.avatar, currentChatInfo.title);
+      showScreen("contactSettings");
+    };
+    document.getElementById("backFromContactSettingsBtn").onclick = () => showScreen("peerInfo");
+    document.getElementById("saveContactAliasBtn").onclick = () => {
+      if (!currentChatInfo?.peerUid) return;
+      const firstName = document.getElementById("contactAliasFirstInput").value.trim();
+      const lastName = document.getElementById("contactAliasLastInput").value.trim();
+      appPrefs.contactAliases[currentChatInfo.peerUid] = { firstName, lastName };
+      savePrefs();
+      const full = [firstName, lastName].filter(Boolean).join(" ") || currentChatInfo.title;
+      currentChatInfo.title = full;
+      document.getElementById("peerInfoName").textContent = full;
+      document.getElementById("roomTitle").textContent = full;
+      renderChatsList();
+      showScreen("peerInfo");
+    };
+    document.getElementById("deleteContactRowBtn").onclick = async () => {
+      if (!currentChatId) return;
+      await deleteDoc(doc(db, "chats", currentChatId)).catch(() => {});
+      showScreen("chats");
+    };
+
+    document.getElementById("backChatsBtn").onclick = () => {
+      stopCurrentVoicePlayback();
+      isMultiSelectMode = false;
+      selectedMsgIds.clear();
+      updateSelectModeUI();
+      replyToMessage = null;
+      editingMessage = null;
+      updateReplyEditBanner();
+      if (recState !== "idle") {
+        discardRequested = true;
+        if (mediaRecorder && mediaRecorder.state !== "inactive") mediaRecorder.stop();
+        else resetRecordingUI();
+      }
+      if (unsubMessages) unsubMessages();
+      if (unsubPeerPresence) { unsubPeerPresence(); unsubPeerPresence = null; }
+      currentPeerUserData = null;
+      currentChatId = null;
+      currentChatInfo = null;
+      showScreen("chats");
+    };
+
+    document.getElementById("messageForm").onsubmit = async (e) => {
+      e.preventDefault();
+      const text = messageInput.value.trim();
+      if (!text || !currentChatId) return;
+      messageInput.value = "";
+      sendBtn.style.display = "none";
+      micBtn.style.display = "flex";
+
+      if (editingMessage) {
+        const targetId = editingMessage.id;
+        editingMessage = null;
+        updateReplyEditBanner();
+        await updateDoc(doc(db, "chats", currentChatId, "messages", targetId), {
+          text,
+          edited: true
+        }).catch(() => {});
+        return;
+      }
+
+      await sendMessageToChat(currentChatId, { type: "text", text }, text);
+    };
+
+    function escapeHtml(str) {
+      return String(str).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+    }
+  </script>
+</body>
+</html>
