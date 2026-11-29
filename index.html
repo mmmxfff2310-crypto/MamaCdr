@@ -13,28 +13,28 @@
 
   <style>
     :root {
-      --bg: #121214;
-      --surface: #1c1c20;
-      --surface-2: #25252b;
-      --surface-hover: #2b2b32;
-      --accent: #3b82f6;
-      --accent-dark: #2563eb;
+      --bg: #121316;
+      --surface: #1b1c20;
+      --surface-2: #24262b;
+      --surface-hover: #2c2e35;
+      --accent: #3385ff;
+      --accent-dark: #1d6ce0;
       --text: #f3f4f6;
-      --text-muted: #9ca3af;
-      --msg-out: #294878;
-      --msg-in: #222228;
-      --border: #2a2a30;
-      --danger: #ef4444;
+      --text-muted: #8e929b;
+      --msg-out: #2a4978;
+      --msg-in: #22242a;
+      --border: #26282e;
+      --danger: #ff4d4f;
       --success: #34d399;
-      --safe-top: env(safe-area-inset-top, 16px);
-      --safe-bottom: env(safe-area-inset-bottom, 14px);
+      --safe-top: env(safe-area-inset-top, 14px);
+      --safe-bottom: env(safe-area-inset-bottom, 12px);
     }
 
     body.light-theme {
-      --bg: #f3f4f6;
+      --bg: #f2f3f5;
       --surface: #ffffff;
-      --surface-2: #eef0f4;
-      --surface-hover: #e5e7eb;
+      --surface-2: #e9ecf0;
+      --surface-hover: #dfe3e8;
       --text: #111827;
       --text-muted: #6b7280;
       --msg-out: #dbeafe;
@@ -71,7 +71,7 @@
       position: fixed;
       inset: 0;
       width: 100%;
-      max-width: 640px;
+      max-width: 680px;
       margin: 0 auto;
       background: var(--bg);
       overflow: hidden;
@@ -79,6 +79,7 @@
     }
     .screen.active { display: flex; }
 
+    /* Вход / Регистрация */
     .auth-container {
       flex: 1;
       display: flex;
@@ -87,45 +88,43 @@
       padding: 24px;
       gap: 14px;
       overflow-y: auto;
-      overscroll-behavior: contain;
     }
     .logo-box {
       width: 72px;
       height: 72px;
       border-radius: 22px;
-      background: linear-gradient(135deg, #3b82f6, #1d4ed8);
+      background: linear-gradient(135deg, #3385ff, #1d4ed8);
       display: flex;
       align-items: center;
       justify-content: center;
       font-size: 32px;
       font-weight: 800;
       color: #fff;
-      box-shadow: 0 10px 28px rgba(59, 130, 246, 0.35);
-      flex-shrink: 0;
+      box-shadow: 0 10px 28px rgba(51, 133, 255, 0.35);
     }
     .auth-title { font-size: 26px; font-weight: 700; }
     .auth-sub { font-size: 14px; color: var(--text-muted); line-height: 1.4; }
 
     .avatar-picker-row { display: flex; align-items: center; gap: 14px; padding: 6px 0; }
     .avatar-preview {
-      width: 72px;
-      height: 72px;
+      width: 74px;
+      height: 74px;
       border-radius: 50%;
-      background: linear-gradient(135deg, #3b82f6, #6366f1);
+      background: linear-gradient(135deg, #3385ff, #6366f1);
       display: flex;
       align-items: center;
       justify-content: center;
-      font-size: 26px;
+      font-size: 28px;
       font-weight: 700;
       color: #fff;
       overflow: hidden;
       flex-shrink: 0;
-      border: 2px solid var(--accent);
+      position: relative;
     }
     .avatar-preview img { width: 100%; height: 100%; object-fit: cover; }
 
     .btn-small {
-      background: rgba(59, 130, 246, 0.16);
+      background: rgba(51, 133, 255, 0.16);
       color: var(--accent);
       border: none;
       border-radius: 12px;
@@ -137,7 +136,7 @@
 
     .input-group { display: flex; flex-direction: column; gap: 8px; }
     .input-group label { font-size: 13px; color: var(--text-muted); }
-    input {
+    input, textarea {
       background: var(--surface);
       border: 1px solid var(--border);
       border-radius: 14px;
@@ -147,7 +146,7 @@
       outline: none;
       width: 100%;
     }
-    input:focus { border-color: var(--accent); }
+    input:focus, textarea:focus { border-color: var(--accent); }
 
     .btn {
       background: var(--accent);
@@ -162,53 +161,110 @@
     }
     .btn:active { background: var(--accent-dark); }
     .btn:disabled { opacity: 0.5; }
-    .btn-ghost { background: transparent; color: var(--accent); padding: 10px; }
+    .btn-secondary {
+      background: var(--surface-2);
+      color: var(--text);
+      border: none;
+      border-radius: 14px;
+      padding: 14px;
+      font-size: 16px;
+      font-weight: 600;
+      cursor: pointer;
+      width: 100%;
+    }
+    .btn-ghost { background: transparent; color: var(--accent); padding: 10px; border: none; font-size: 15px; font-weight: 600; cursor: pointer; }
 
     .error-text { color: var(--danger); font-size: 13px; min-height: 18px; }
     .ok-text { color: var(--success); font-size: 13px; min-height: 18px; }
 
+    /* Шапка как в MAX */
     .header {
       padding: calc(var(--safe-top) + 6px) 16px 10px;
-      background: var(--surface);
-      border-bottom: 1px solid var(--border);
+      background: var(--bg);
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 10px;
       flex-shrink: 0;
     }
-    .header-title { font-size: 20px; font-weight: 700; }
-    .icon-btn {
-      background: var(--surface-2);
-      color: var(--accent);
+    .header-surface { background: var(--surface); border-bottom: 1px solid var(--border); }
+    .header-title { font-size: 24px; font-weight: 700; letter-spacing: -0.3px; }
+    .header-title-sm { font-size: 18px; font-weight: 700; }
+
+    .plus-circle-btn {
+      background: var(--accent);
+      color: #fff;
       border: none;
-      width: 36px;
-      height: 36px;
+      width: 34px;
+      height: 34px;
       border-radius: 50%;
-      font-size: 18px;
+      font-size: 22px;
+      line-height: 1;
       display: flex;
       align-items: center;
       justify-content: center;
       cursor: pointer;
       flex-shrink: 0;
     }
+    .icon-btn {
+      background: transparent;
+      color: var(--text);
+      border: none;
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      font-size: 19px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+    .icon-btn:active { background: var(--surface-2); }
 
-    .search-bar-wrap { padding: 10px 16px 6px; background: var(--bg); flex-shrink: 0; }
-    .search-input { background: var(--surface); border-radius: 12px; padding: 10px 14px; font-size: 15px; }
-    .filter-chips { display: flex; gap: 8px; padding: 6px 16px 10px; overflow-x: auto; flex-shrink: 0; }
-    .chip {
+    /* Поиск и папки в чатах MAX */
+    .search-bar-wrap { padding: 4px 16px 8px; flex-shrink: 0; }
+    .search-input {
       background: var(--surface);
+      border: none;
+      border-radius: 12px;
+      padding: 10px 14px;
+      font-size: 15px;
+      color: var(--text);
+    }
+    .folder-tabs {
+      display: flex;
+      gap: 16px;
+      padding: 4px 16px 0;
+      border-bottom: 1px solid var(--border);
+      overflow-x: auto;
+      flex-shrink: 0;
+    }
+    .folder-tab {
+      background: transparent;
+      border: none;
+      border-bottom: 2.5px solid transparent;
       color: var(--text-muted);
-      border: 1px solid var(--border);
-      border-radius: 18px;
-      padding: 6px 14px;
-      font-size: 13px;
+      padding: 8px 2px 10px;
+      font-size: 14px;
       font-weight: 600;
       cursor: pointer;
       white-space: nowrap;
+      display: flex;
+      align-items: center;
+      gap: 6px;
     }
-    .chip.active { background: var(--accent); color: #fff; border-color: var(--accent); }
+    .folder-tab.active { color: var(--accent); border-bottom-color: var(--accent); }
+    .folder-pill {
+      background: var(--surface-2);
+      color: var(--text-muted);
+      border-radius: 10px;
+      padding: 1px 6px;
+      font-size: 11px;
+    }
+    .folder-tab.active .folder-pill { background: var(--accent); color: #fff; }
 
+    /* Списки */
     .scroll-area {
       flex: 1;
       overflow-y: auto;
@@ -220,38 +276,54 @@
       display: flex;
       align-items: center;
       gap: 12px;
-      padding: 11px 16px;
-      border-bottom: 1px solid rgba(255, 255, 255, 0.04);
+      padding: 10px 16px;
       cursor: pointer;
     }
     .list-row:active { background: var(--surface-hover); }
 
     .avatar {
-      width: 48px;
-      height: 48px;
+      width: 50px;
+      height: 50px;
       border-radius: 50%;
-      background: linear-gradient(135deg, #3b82f6, #6366f1);
+      background: linear-gradient(135deg, #3385ff, #6366f1);
       display: flex;
       align-items: center;
       justify-content: center;
       font-weight: 700;
-      font-size: 17px;
+      font-size: 18px;
       flex-shrink: 0;
       color: #fff;
       overflow: hidden;
     }
-    .avatar.fav-avatar { background: linear-gradient(135deg, #3b82f6, #1d4ed8); }
+    .avatar.fav-avatar { background: linear-gradient(135deg, #2b85ff, #1665d8); }
     .avatar img { width: 100%; height: 100%; object-fit: cover; }
-    .fav-flag-svg { width: 48%; height: 48%; display: block; }
+    .fav-flag-svg { width: 46%; height: 46%; display: block; }
 
     .row-main { flex: 1; min-width: 0; }
     .row-top { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 3px; }
     .row-title { font-weight: 600; font-size: 15px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
     .row-time { font-size: 12px; color: var(--text-muted); flex-shrink: 0; }
-    .row-sub { font-size: 13px; color: var(--text-muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .row-bottom { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+    .row-sub { font-size: 14px; color: var(--text-muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; flex: 1; }
+    .unread-badge {
+      background: var(--accent);
+      color: #fff;
+      border-radius: 12px;
+      min-width: 20px;
+      height: 20px;
+      padding: 0 6px;
+      font-size: 11px;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+    .pin-mark { color: var(--text-muted); font-size: 13px; flex-shrink: 0; }
 
-    .empty-state { text-align: center; padding: 50px 24px; color: var(--text-muted); font-size: 14px; line-height: 1.5; }
+    .empty-state { text-align: center; padding: 48px 24px; color: var(--text-muted); font-size: 14px; line-height: 1.5; }
 
+    /* Нижнее меню MAX (Контакты, Звонки, Чаты, Настройки) */
     .bottom-nav {
       display: flex;
       background: var(--surface);
@@ -265,7 +337,7 @@
       flex-direction: column;
       align-items: center;
       justify-content: center;
-      padding: 8px 4px;
+      padding: 7px 4px;
       gap: 3px;
       color: var(--text-muted);
       font-size: 11px;
@@ -273,29 +345,31 @@
       background: transparent;
       border: none;
       cursor: pointer;
+      position: relative;
     }
     .nav-item.active { color: var(--accent); }
-    .nav-icon { font-size: 19px; line-height: 1; }
+    .nav-icon-wrap { position: relative; font-size: 20px; line-height: 1; }
+    .nav-badge {
+      position: absolute;
+      top: -4px;
+      right: -12px;
+      background: var(--accent);
+      color: #fff;
+      font-size: 10px;
+      font-weight: 700;
+      border-radius: 10px;
+      padding: 1px 5px;
+      min-width: 16px;
+    }
 
-    .subtabs {
-      display: flex;
-      background: var(--surface);
-      border-bottom: 1px solid var(--border);
-      padding: 0 8px;
-      flex-shrink: 0;
+    /* Космический узор фона переписки как в MAX */
+    .chat-wallpaper {
+      background-color: var(--bg);
+      background-image: radial-gradient(rgba(255, 255, 255, 0.045) 1px, transparent 1px),
+                        radial-gradient(rgba(51, 133, 255, 0.05) 1.5px, transparent 1.5px);
+      background-size: 28px 28px, 54px 54px;
+      background-position: 0 0, 14px 14px;
     }
-    .subtab-btn {
-      flex: 1;
-      background: transparent;
-      border: none;
-      border-bottom: 2px solid transparent;
-      color: var(--text-muted);
-      padding: 10px 6px;
-      font-size: 13px;
-      font-weight: 600;
-      cursor: pointer;
-    }
-    .subtab-btn.active { color: var(--accent); border-bottom-color: var(--accent); }
 
     .messages-area {
       flex: 1;
@@ -321,12 +395,20 @@
     .msg-forwarded { font-size: 12px; color: #93c5fd; margin-bottom: 4px; font-weight: 600; }
     .msg img { max-width: 100%; max-height: 260px; border-radius: 12px; display: block; margin-bottom: 4px; }
     .msg audio { max-width: 220px; height: 36px; display: block; margin-bottom: 2px; }
-    .msg-meta { font-size: 11px; color: var(--text-muted); text-align: right; margin-top: 3px; }
+    .msg-file-box {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      background: rgba(0, 0, 0, 0.2);
+      padding: 8px 10px;
+      border-radius: 10px;
+      margin-bottom: 4px;
+      color: var(--text);
+      text-decoration: none;
+    }
+    .msg-meta { font-size: 11px; color: rgba(255, 255, 255, 0.6); text-align: right; margin-top: 3px; }
 
-    .media-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 4px; padding: 6px; }
-    .media-grid img { width: 100%; aspect-ratio: 1 / 1; object-fit: cover; border-radius: 6px; }
-    .archive-item { padding: 12px 16px; border-bottom: 1px solid var(--border); font-size: 14px; }
-
+    /* Композер как в MAX */
     .composer {
       background: var(--surface);
       padding: 8px 10px calc(var(--safe-bottom) + 6px);
@@ -340,7 +422,8 @@
       border-radius: 20px;
       padding: 10px 14px;
       font-size: 16px;
-      background: var(--bg);
+      background: var(--surface-2);
+      border: none;
       flex: 1;
       min-width: 0;
     }
@@ -348,8 +431,8 @@
       background: transparent;
       color: var(--text-muted);
       border: none;
-      width: 38px;
-      height: 38px;
+      width: 36px;
+      height: 36px;
       border-radius: 50%;
       font-size: 20px;
       display: flex;
@@ -364,10 +447,10 @@
       background: var(--accent);
       color: #fff;
       border: none;
-      width: 40px;
-      height: 40px;
+      width: 38px;
+      height: 38px;
       border-radius: 50%;
-      font-size: 17px;
+      font-size: 16px;
       display: flex;
       align-items: center;
       justify-content: center;
@@ -375,14 +458,78 @@
       cursor: pointer;
     }
 
-    .settings-section { padding: 12px 16px; display: flex; flex-direction: column; gap: 10px; }
-    .profile-banner {
+    /* Экран «Инфо» контакта как в MAX (4 кнопки: Звонок, Видео, Звук, Ещё) */
+    .peer-hero {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 16px 16px 14px;
+      gap: 6px;
+    }
+    .peer-hero .avatar { width: 88px; height: 88px; font-size: 34px; }
+    .peer-grid-4 {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 8px;
+      padding: 8px 16px;
+    }
+    .peer-tile-btn {
       background: var(--surface);
-      border-radius: 16px;
-      padding: 14px;
+      border: none;
+      border-radius: 14px;
+      padding: 12px 6px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 6px;
+      color: var(--text);
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .peer-tile-btn:active { background: var(--surface-hover); }
+    .peer-tile-icon { font-size: 20px; color: var(--accent); }
+
+    .info-field-box {
+      background: var(--surface);
+      border-radius: 14px;
+      padding: 12px 16px;
+      margin: 8px 16px 12px;
+    }
+    .info-field-label { font-size: 12px; color: var(--text-muted); margin-bottom: 3px; }
+    .info-field-val { font-size: 15px; color: var(--accent); font-weight: 600; }
+
+    .subtabs {
+      display: flex;
+      background: var(--bg);
+      border-bottom: 1px solid var(--border);
+      padding: 0 8px;
+      flex-shrink: 0;
+    }
+    .subtab-btn {
+      flex: 1;
+      background: transparent;
+      border: none;
+      border-bottom: 2.5px solid transparent;
+      color: var(--text-muted);
+      padding: 10px 6px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .subtab-btn.active { color: var(--accent); border-bottom-color: var(--accent); }
+
+    .media-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 3px; padding: 6px; }
+    .media-grid img { width: 100%; aspect-ratio: 1 / 1; object-fit: cover; border-radius: 4px; }
+    .archive-item { padding: 12px 16px; border-bottom: 1px solid var(--border); font-size: 14px; }
+
+    /* Настройки MAX */
+    .settings-section { padding: 8px 16px 20px; display: flex; flex-direction: column; gap: 12px; }
+    .profile-banner {
       display: flex;
       align-items: center;
       gap: 14px;
+      padding: 10px 4px;
       cursor: pointer;
     }
     .menu-card { background: var(--surface); border-radius: 16px; overflow: hidden; display: flex; flex-direction: column; }
@@ -394,7 +541,7 @@
       padding: 14px 16px;
       background: transparent;
       border: none;
-      border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.04);
       color: var(--text);
       font-size: 15px;
       text-align: left;
@@ -404,33 +551,40 @@
     .menu-row:last-child { border-bottom: none; }
     .menu-row:active { background: var(--surface-hover); }
     .menu-row-left { display: flex; align-items: center; gap: 12px; }
-    .menu-row-right { color: var(--text-muted); font-size: 14px; }
+    .menu-row-right { color: var(--text-muted); font-size: 14px; display: flex; align-items: center; gap: 6px; }
 
-    .peer-hero {
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      padding: 20px 16px 14px;
-      gap: 8px;
-      background: var(--surface);
+    /* Тумблеры как в MAX */
+    .switch {
+      position: relative;
+      display: inline-block;
+      width: 46px;
+      height: 26px;
+      flex-shrink: 0;
     }
-    .peer-hero .avatar { width: 84px; height: 84px; font-size: 32px; }
-    .peer-actions { display: flex; gap: 10px; margin-top: 8px; flex-wrap: wrap; justify-content: center; }
-    .peer-action-chip {
-      background: var(--surface-2);
-      color: var(--text);
-      border: none;
-      border-radius: 14px;
-      padding: 10px 14px;
-      font-size: 13px;
-      font-weight: 600;
+    .switch input { opacity: 0; width: 0; height: 0; }
+    .slider {
+      position: absolute;
       cursor: pointer;
+      inset: 0;
+      background-color: #3a3d45;
+      transition: 0.2s;
+      border-radius: 26px;
     }
-    .info-field-box { background: var(--surface); border-radius: 14px; padding: 12px 14px; margin: 12px 16px 4px; }
-    .info-field-label { font-size: 12px; color: var(--text-muted); margin-bottom: 3px; }
-    .info-field-val { font-size: 15px; color: var(--accent); font-weight: 600; }
+    .slider:before {
+      position: absolute;
+      content: "";
+      height: 20px;
+      width: 20px;
+      left: 3px;
+      bottom: 3px;
+      background-color: white;
+      transition: 0.2s;
+      border-radius: 50%;
+    }
+    input:checked + .slider { background-color: var(--accent); }
+    input:checked + .slider:before { transform: translateX(20px); }
 
-    /* Полноэкранный экран звонка */
+    /* Звонок WebRTC */
     .call-screen {
       position: fixed;
       inset: 0;
@@ -444,16 +598,10 @@
     }
     .call-screen.active { display: flex; }
     .call-peer-box { display: flex; flex-direction: column; align-items: center; gap: 12px; z-index: 2; }
-    .call-peer-box .avatar { width: 104px; height: 104px; font-size: 38px; box-shadow: 0 0 0 8px rgba(59,130,246,0.18); }
+    .call-peer-box .avatar { width: 104px; height: 104px; font-size: 38px; box-shadow: 0 0 0 8px rgba(51,133,255,0.2); }
     .call-name { font-size: 24px; font-weight: 700; color: #fff; }
     .call-status { font-size: 15px; color: #93c5fd; }
-    .call-videos {
-      position: absolute;
-      inset: 0;
-      background: #000;
-      display: none;
-      z-index: 1;
-    }
+    .call-videos { position: absolute; inset: 0; background: #000; display: none; z-index: 1; }
     .call-videos.active { display: block; }
     #remoteVideo { width: 100%; height: 100%; object-fit: cover; }
     #localVideo {
@@ -483,26 +631,28 @@
     .call-hangup { background: #ef4444; }
     .call-mute { background: rgba(255,255,255,0.16); }
 
+    /* Модалки */
     .modal-backdrop {
       position: fixed;
       inset: 0;
       background: rgba(0, 0, 0, 0.72);
       display: none;
-      align-items: center;
+      align-items: flex-end;
       justify-content: center;
-      padding: 20px;
+      padding: 12px;
       z-index: 50;
     }
+    .modal-backdrop.center { align-items: center; }
     .modal-backdrop.open { display: flex; }
     .modal {
       background: var(--surface);
       border-radius: 20px;
-      padding: 20px;
+      padding: 16px;
       width: 100%;
-      max-width: 390px;
+      max-width: 420px;
       display: flex;
       flex-direction: column;
-      gap: 10px;
+      gap: 8px;
       max-height: 82vh;
       overflow-y: auto;
     }
@@ -516,6 +666,9 @@
       text-align: left;
       cursor: pointer;
       width: 100%;
+      display: flex;
+      align-items: center;
+      gap: 10px;
     }
     .menu-action-btn:active { background: var(--surface-hover); }
     .menu-action-btn.danger { color: var(--danger); }
@@ -544,7 +697,7 @@
   <div id="setupScreen" class="screen">
     <div class="auth-container">
       <div class="auth-title">Создай профиль</div>
-      <div class="auth-sub">Поставь аватарку, никнейм и уникальный юзернейм для поиска и звонков.</div>
+      <div class="auth-sub">Поставь аватарку, имя и уникальный юзернейм, чтобы тебя находили в поиске.</div>
 
       <input type="file" id="setupAvatarFile" accept="image/*" style="display:none;" />
       <div class="avatar-picker-row">
@@ -553,8 +706,8 @@
       </div>
 
       <div class="input-group">
-        <label>Никнейм (обязательно)</label>
-        <input type="text" id="setupNicknameInput" placeholder="Твой никнейм" maxlength="32" />
+        <label>Имя / Никнейм (обязательно)</label>
+        <input type="text" id="setupNicknameInput" placeholder="Твоё имя" maxlength="59" />
         <label>Юзернейм (обязательно)</label>
         <input type="text" id="setupUsernameInput" placeholder="username" maxlength="24" autocapitalize="none" />
         <button id="saveSetupBtn" class="btn">Сохранить профиль</button>
@@ -563,66 +716,75 @@
     </div>
   </div>
 
-  <!-- 3. ЧАТЫ -->
+  <!-- 3. ЧАТЫ (КАК В MAX) -->
   <div id="chatsScreen" class="screen">
     <div class="header">
       <div class="header-title">Чаты</div>
-      <button id="newChatBtn" class="icon-btn" title="Найти по @юзернейму">+</button>
+      <button id="newChatBtn" class="plus-circle-btn" title="Найти по @юзернейму">+</button>
     </div>
 
     <div class="search-bar-wrap">
       <input type="text" id="chatSearchFilter" class="search-input" placeholder="Найти" />
     </div>
 
-    <div class="filter-chips">
-      <button type="button" class="chip active" data-filter="all">Все</button>
-      <button type="button" class="chip" data-filter="unread">Непрочитанные</button>
-    </div>
+    <div id="folderTabsRow" class="folder-tabs"></div>
 
     <div id="chatList" class="scroll-area"></div>
 
     <div class="bottom-nav">
-      <button type="button" class="nav-item" data-tab="contacts"><span class="nav-icon">👤</span><span>Контакты</span></button>
-      <button type="button" class="nav-item" data-tab="calls"><span class="nav-icon">📞</span><span>Звонки</span></button>
-      <button type="button" class="nav-item active" data-tab="chats"><span class="nav-icon">💬</span><span>Чаты</span></button>
-      <button type="button" class="nav-item" data-tab="settings"><span class="nav-icon">⚙️</span><span>Настройки</span></button>
+      <button type="button" class="nav-item" data-tab="contacts"><span class="nav-icon-wrap">👤</span><span>Контакты</span></button>
+      <button type="button" class="nav-item" data-tab="calls"><span class="nav-icon-wrap">📞</span><span>Звонки</span></button>
+      <button type="button" class="nav-item active" data-tab="chats">
+        <span class="nav-icon-wrap">💬<span id="navUnreadBadge" class="nav-badge" style="display:none;">0</span></span>
+        <span>Чаты</span>
+      </button>
+      <button type="button" class="nav-item" data-tab="settings"><span class="nav-icon-wrap">⚙️</span><span>Настройки</span></button>
     </div>
   </div>
 
-  <!-- 4. КОНТАКТЫ -->
+  <!-- 4. КОНТАКТЫ (КАК В MAX) -->
   <div id="contactsScreen" class="screen">
     <div class="header">
       <div class="header-title">Контакты</div>
-      <button id="contactsAddBtn" class="icon-btn">+</button>
+      <button id="contactsAddBtn" class="plus-circle-btn">+</button>
     </div>
     <div class="search-bar-wrap">
-      <input type="text" id="contactSearchInput" class="search-input" placeholder="Найти по имени или @юзернейму" autocapitalize="none" />
+      <input type="text" id="contactSearchInput" class="search-input" placeholder="Найти" autocapitalize="none" />
     </div>
     <div id="contactsList" class="scroll-area"></div>
     <div class="bottom-nav">
-      <button type="button" class="nav-item active" data-tab="contacts"><span class="nav-icon">👤</span><span>Контакты</span></button>
-      <button type="button" class="nav-item" data-tab="calls"><span class="nav-icon">📞</span><span>Звонки</span></button>
-      <button type="button" class="nav-item" data-tab="chats"><span class="nav-icon">💬</span><span>Чаты</span></button>
-      <button type="button" class="nav-item" data-tab="settings"><span class="nav-icon">⚙️</span><span>Настройки</span></button>
+      <button type="button" class="nav-item active" data-tab="contacts"><span class="nav-icon-wrap">👤</span><span>Контакты</span></button>
+      <button type="button" class="nav-item" data-tab="calls"><span class="nav-icon-wrap">📞</span><span>Звонки</span></button>
+      <button type="button" class="nav-item" data-tab="chats"><span class="nav-icon-wrap">💬</span><span>Чаты</span></button>
+      <button type="button" class="nav-item" data-tab="settings"><span class="nav-icon-wrap">⚙️</span><span>Настройки</span></button>
     </div>
   </div>
 
-  <!-- 5. ЗВОНКИ -->
+  <!-- 5. ЗВОНКИ (КАК В MAX) -->
   <div id="callsScreen" class="screen">
     <div class="header">
       <div class="header-title">Звонки</div>
-      <button id="testRingtoneBtn" class="btn-small">🔔 Проверить рингтон</button>
+      <button id="testRingtoneBtn" class="btn-small">🔔 Рингтон iPhone</button>
+    </div>
+    <div style="padding: 6px 16px;">
+      <button type="button" id="createGroupCallHintBtn" class="menu-row" style="background:var(--surface); border-radius:14px;">
+        <span class="menu-row-left" style="color:var(--accent); font-weight:600;"><span>🔗</span><span>Создать групповой звонок</span></span>
+      </button>
+    </div>
+    <div class="filter-chips" style="display:flex; gap:8px; padding:6px 16px 8px;">
+      <button type="button" class="folder-tab active" id="callsTabAll">Все</button>
+      <button type="button" class="folder-tab" id="callsTabMissed">Пропущенные</button>
     </div>
     <div id="callsHistoryList" class="scroll-area"></div>
     <div class="bottom-nav">
-      <button type="button" class="nav-item" data-tab="contacts"><span class="nav-icon">👤</span><span>Контакты</span></button>
-      <button type="button" class="nav-item active" data-tab="calls"><span class="nav-icon">📞</span><span>Звонки</span></button>
-      <button type="button" class="nav-item" data-tab="chats"><span class="nav-icon">💬</span><span>Чаты</span></button>
-      <button type="button" class="nav-item" data-tab="settings"><span class="nav-icon">⚙️</span><span>Настройки</span></button>
+      <button type="button" class="nav-item" data-tab="contacts"><span class="nav-icon-wrap">👤</span><span>Контакты</span></button>
+      <button type="button" class="nav-item active" data-tab="calls"><span class="nav-icon-wrap">📞</span><span>Звонки</span></button>
+      <button type="button" class="nav-item" data-tab="chats"><span class="nav-icon-wrap">💬</span><span>Чаты</span></button>
+      <button type="button" class="nav-item" data-tab="settings"><span class="nav-icon-wrap">⚙️</span><span>Настройки</span></button>
     </div>
   </div>
 
-  <!-- 6. НАСТРОЙКИ -->
+  <!-- 6. НАСТРОЙКИ (КАК В MAX, БЕЗ «ПОМОЩИ» И «ДЛЯ БИЗНЕСА») -->
   <div id="settingsScreen" class="screen">
     <div class="header">
       <div class="header-title">Настройки</div>
@@ -631,147 +793,215 @@
     <div class="scroll-area">
       <div class="settings-section">
         <div id="settingsProfileBanner" class="profile-banner">
-          <div id="settingsBannerAvatar" class="avatar">N</div>
+          <div id="settingsBannerAvatar" class="avatar" style="width:62px; height:62px; font-size:22px;">N</div>
           <div style="min-width:0; flex:1;">
-            <div id="settingsBannerName" class="row-title" style="font-size:17px;"></div>
-            <div id="settingsBannerUname" class="row-sub" style="color:var(--accent);"></div>
+            <div id="settingsBannerName" class="row-title" style="font-size:18px;"></div>
+            <div id="settingsBannerUname" class="row-sub" style="color:var(--text-muted); margin-top:2px;"></div>
           </div>
-          <span style="color:var(--text-muted);">›</span>
+          <span style="color:var(--text-muted); font-size:18px;">›</span>
         </div>
 
         <div class="menu-card">
           <button type="button" id="inviteFriendsRow" class="menu-row">
-            <span class="menu-row-left"><span>🔗</span><span>Пригласить друзей</span></span>
+            <span class="menu-row-left" style="color:var(--accent); font-weight:600;"><span>🔗</span><span>Пригласить друзей</span></span>
+          </button>
+        </div>
+
+        <div class="menu-card">
+          <button type="button" data-sub="notifications" class="menu-row sub-nav-trigger">
+            <span class="menu-row-left"><span>🔔</span><span>Уведомления</span></span>
+            <span class="menu-row-right">›</span>
+          </button>
+          <button type="button" data-sub="messages" class="menu-row sub-nav-trigger">
+            <span class="menu-row-left"><span>💬</span><span>Сообщения</span></span>
+            <span class="menu-row-right">›</span>
+          </button>
+          <button type="button" data-sub="security" class="menu-row sub-nav-trigger">
+            <span class="menu-row-left"><span>🔒</span><span>Безопасность</span></span>
+            <span class="menu-row-right">›</span>
+          </button>
+          <button type="button" data-sub="devices" class="menu-row sub-nav-trigger">
+            <span class="menu-row-left"><span>💻</span><span>Устройства</span></span>
             <span class="menu-row-right">›</span>
           </button>
         </div>
 
         <div class="menu-card">
-          <button type="button" id="openSubNotifBtn" class="menu-row">
-            <span class="menu-row-left"><span>🔔</span><span>Уведомления и пуши</span></span>
-            <span class="menu-row-right">›</span>
-          </button>
-          <button type="button" id="openSubSecurityBtn" class="menu-row">
-            <span class="menu-row-left"><span>🔒</span><span>Безопасность</span></span>
+          <button type="button" data-sub="folders" class="menu-row sub-nav-trigger">
+            <span class="menu-row-left"><span>📁</span><span>Папки</span></span>
             <span class="menu-row-right">›</span>
           </button>
           <button type="button" id="openSubThemeBtn" class="menu-row">
             <span class="menu-row-left"><span>🎨</span><span>Оформление</span></span>
             <span id="themeValLabel" class="menu-row-right">Тёмная ›</span>
           </button>
+          <button type="button" data-sub="language" class="menu-row sub-nav-trigger">
+            <span class="menu-row-left"><span>🌐</span><span>Язык приложения</span></span>
+            <span id="langValLabel" class="menu-row-right">Русский ›</span>
+          </button>
         </div>
 
         <div class="menu-card">
-          <button type="button" id="logoutRowBtn" class="menu-row" style="color:var(--danger);">
-            <span class="menu-row-left"><span>🚪</span><span>Выйти из профиля</span></span>
+          <button type="button" data-sub="about" class="menu-row sub-nav-trigger">
+            <span class="menu-row-left"><span>ℹ️</span><span>О приложении</span></span>
+            <span class="menu-row-right">›</span>
           </button>
         </div>
       </div>
     </div>
 
     <div class="bottom-nav">
-      <button type="button" class="nav-item" data-tab="contacts"><span class="nav-icon">👤</span><span>Контакты</span></button>
-      <button type="button" class="nav-item" data-tab="calls"><span class="nav-icon">📞</span><span>Звонки</span></button>
-      <button type="button" class="nav-item" data-tab="chats"><span class="nav-icon">💬</span><span>Чаты</span></button>
-      <button type="button" class="nav-item active" data-tab="settings"><span class="nav-icon">⚙️</span><span>Настройки</span></button>
+      <button type="button" class="nav-item" data-tab="contacts"><span class="nav-icon-wrap">👤</span><span>Контакты</span></button>
+      <button type="button" class="nav-item" data-tab="calls"><span class="nav-icon-wrap">📞</span><span>Звонки</span></button>
+      <button type="button" class="nav-item" data-tab="chats"><span class="nav-icon-wrap">💬</span><span>Чаты</span></button>
+      <button type="button" class="nav-item active" data-tab="settings"><span class="nav-icon-wrap">⚙️</span><span>Настройки</span></button>
     </div>
   </div>
 
-  <!-- 7. РЕДАКТИРОВАНИЕ ПРОФИЛЯ -->
+  <!-- 7. РЕДАКТИРОВАНИЕ ПРОФИЛЯ (КАК НА 0:21 В MAX) -->
   <div id="editProfileScreen" class="screen">
     <div class="header">
       <div style="display:flex; align-items:center; gap:10px;">
-        <button id="backFromEditProfileBtn" class="icon-btn" style="font-size:18px;">←</button>
-        <div class="header-title" style="font-size:18px;">Редактировать профиль</div>
+        <button id="backFromEditProfileBtn" class="icon-btn">←</button>
+        <div class="header-title-sm">Редактировать профиль</div>
       </div>
     </div>
+
     <div class="scroll-area">
-      <div class="settings-section">
+      <div class="settings-section" style="align-items:center;">
         <input type="file" id="editAvatarFile" accept="image/*" style="display:none;" />
-        <div class="avatar-picker-row">
-          <div id="editAvatarPreview" class="avatar-preview">N</div>
-          <button type="button" id="editPickAvatarBtn" class="btn-small">Изменить аватарку</button>
+        <div id="editPickAvatarBtn" style="position:relative; cursor:pointer; margin:8px 0;">
+          <div id="editAvatarPreview" class="avatar-preview" style="width:92px; height:92px; font-size:34px;">N</div>
+          <div style="position:absolute; right:0; bottom:0; width:28px; height:28px; border-radius:50%; background:var(--accent); color:#fff; display:flex; align-items:center; justify-content:center; font-size:14px;">📷</div>
         </div>
-        <div class="input-group">
-          <label>Никнейм</label>
-          <input type="text" id="editNicknameInput" maxlength="32" />
-          <label>Юзернейм</label>
-          <input type="text" id="editUsernameInput" maxlength="24" autocapitalize="none" />
-          <button id="saveEditedProfileBtn" class="btn" style="margin-top:8px;">Сохранить</button>
+
+        <div style="width:100%; display:flex; flex-direction:column; gap:10px;">
+          <input type="text" id="editNicknameInput" placeholder="Имя" maxlength="59" />
+          <input type="text" id="editLastNameInput" placeholder="Фамилия" maxlength="59" />
+          <input type="text" id="editUsernameInput" placeholder="@username" maxlength="24" autocapitalize="none" />
+          <textarea id="editBioInput" rows="3" placeholder="О себе" maxlength="400"></textarea>
+
+          <button type="button" id="logoutProfileBtn" class="menu-row" style="background:var(--surface); border-radius:14px; font-weight:600;">
+            <span>Выйти из профиля</span>
+          </button>
         </div>
+
         <div id="editProfileStatus" class="ok-text"></div>
         <div id="editProfileError" class="error-text"></div>
       </div>
     </div>
+
+    <div style="display:flex; gap:10px; padding:12px 16px calc(var(--safe-bottom) + 10px);">
+      <button type="button" id="saveEditedProfileBtn" class="btn">Сохранить</button>
+      <button type="button" id="cancelEditProfileBtn" class="btn-secondary">Отмена</button>
+    </div>
   </div>
 
-  <!-- 8. ЭКРАН ДИАЛОГА (С КНОПКАМИ АУДИО И ВИДЕО ЗВОНКА) -->
-  <div id="roomScreen" class="screen">
+  <!-- 8. ПОДРАЗДЕЛЫ НАСТРОЕК MAX -->
+  <div id="subSettingsScreen" class="screen">
     <div class="header">
-      <div style="display:flex; align-items:center; gap:10px; min-width:0; flex:1;">
-        <button id="backChatsBtn" class="icon-btn" style="font-size:18px;">←</button>
+      <div style="display:flex; align-items:center; gap:10px;">
+        <button id="backFromSubSettingsBtn" class="icon-btn">←</button>
+        <div id="subSettingsTitle" class="header-title-sm">Настройки</div>
+      </div>
+    </div>
+    <div id="subSettingsBody" class="scroll-area"></div>
+  </div>
+
+  <!-- 9. ЭКРАН ДИАЛОГА (КАК В MAX) -->
+  <div id="roomScreen" class="screen">
+    <div class="header header-surface">
+      <div style="display:flex; align-items:center; gap:8px; min-width:0; flex:1;">
+        <button id="backChatsBtn" class="icon-btn">←</button>
         <div id="roomHeaderProfileTrigger" style="display:flex; align-items:center; gap:10px; min-width:0; cursor:pointer; flex:1;">
-          <div id="roomAvatar" class="avatar" style="width:38px; height:38px; font-size:15px;">U</div>
+          <div id="roomAvatar" class="avatar" style="width:40px; height:40px; font-size:15px;">U</div>
           <div style="min-width:0;">
-            <div id="roomTitle" class="header-title" style="font-size:16px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">Чат</div>
+            <div id="roomTitle" class="header-title-sm" style="white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">Чат</div>
             <div id="roomSub" style="font-size:12px; color:var(--text-muted); white-space:nowrap; overflow:hidden; text-overflow:ellipsis;"></div>
           </div>
         </div>
       </div>
-      <div id="roomCallButtons" style="display:flex; gap:8px;">
-        <button type="button" id="startAudioCallBtn" class="icon-btn" title="Аудиозвонок">📞</button>
-        <button type="button" id="startVideoCallBtn" class="icon-btn" title="Видеозвонок">📹</button>
+      <div id="roomCallButtons" style="display:flex; gap:4px;">
+        <button type="button" id="startAudioCallBtn" class="icon-btn" title="Звонок">📞</button>
+        <button type="button" id="startVideoCallBtn" class="icon-btn" title="Видео">📹</button>
       </div>
     </div>
 
-    <div class="subtabs">
-      <button type="button" class="subtab-btn active" data-roomtab="messages">Сообщения</button>
-      <button type="button" class="subtab-btn" data-roomtab="media">Медиа</button>
-      <button type="button" class="subtab-btn" data-roomtab="audio">Голосовые</button>
-      <button type="button" class="subtab-btn" data-roomtab="links">Ссылки</button>
-    </div>
-
-    <div id="messagesArea" class="messages-area"></div>
-    <div id="roomArchiveArea" class="scroll-area" style="display:none;"></div>
+    <div id="messagesArea" class="messages-area chat-wallpaper"></div>
 
     <input type="file" id="galleryInput" accept="image/*" style="display:none;" />
+    <input type="file" id="docFileInput" style="display:none;" />
 
     <form id="messageForm" class="composer">
-      <button type="button" id="attachBtn" class="action-btn" title="Фото">📎</button>
+      <button type="button" id="attachBtn" class="action-btn" title="Прикрепить">📎</button>
       <input type="text" id="messageInput" placeholder="Сообщение" autocomplete="off" />
       <button type="button" id="micBtn" class="action-btn" title="Голосовое">🎤</button>
       <button type="submit" id="sendBtn" class="send-btn" style="display:none;">➤</button>
     </form>
   </div>
 
-  <!-- 9. ЭКРАН «ИНФО» СОБЕСЕДНИКА -->
+  <!-- 10. ЭКРАН «ИНФО» КОНТАКТА / ИЗБРАННОГО (КАК НА 0:05 И 0:11 В MAX) -->
   <div id="peerInfoScreen" class="screen">
     <div class="header">
       <div style="display:flex; align-items:center; gap:10px;">
-        <button id="backFromPeerInfoBtn" class="icon-btn" style="font-size:18px;">←</button>
-        <div class="header-title" style="font-size:18px;">Инфо</div>
+        <button id="backFromPeerInfoBtn" class="icon-btn">←</button>
+        <div id="peerInfoTopTitle" class="header-title-sm">Инфо</div>
       </div>
+      <button type="button" id="editContactPencilBtn" class="icon-btn" title="Настройки контакта">✏️</button>
     </div>
 
     <div class="scroll-area">
-      <div class="peer-hero">
+      <div id="peerHeroSection" class="peer-hero">
         <div id="peerInfoAvatar" class="avatar">U</div>
-        <div id="peerInfoName" style="font-size:20px; font-weight:700;"></div>
-        <div class="peer-actions">
-          <button type="button" id="peerInfoAudioCallBtn" class="peer-action-chip">📞 Аудио</button>
-          <button type="button" id="peerInfoVideoCallBtn" class="peer-action-chip">📹 Видео</button>
-          <button type="button" id="peerMoreBtn" class="peer-action-chip">••• Ещё</button>
-        </div>
+        <div id="peerInfoName" style="font-size:21px; font-weight:700; margin-top:4px;"></div>
+        <div id="peerInfoSubStatus" style="font-size:13px; color:var(--text-muted);">был(а) недавно</div>
       </div>
 
-      <div class="info-field-box">
+      <div id="peerGridActions" class="peer-grid-4">
+        <button type="button" id="peerTileCallBtn" class="peer-tile-btn"><span class="peer-tile-icon">📞</span><span>Звонок</span></button>
+        <button type="button" id="peerTileVideoBtn" class="peer-tile-btn"><span class="peer-tile-icon">📹</span><span>Видео</span></button>
+        <button type="button" id="peerTileMuteBtn" class="peer-tile-btn"><span class="peer-tile-icon">🔔</span><span id="peerMuteLabel">Звук</span></button>
+        <button type="button" id="peerTileMoreBtn" class="peer-tile-btn"><span class="peer-tile-icon">•••</span><span>Ещё</span></button>
+      </div>
+
+      <div id="peerUsernameCard" class="info-field-box">
         <div class="info-field-label">Юзернейм</div>
         <div id="peerInfoUsername" class="info-field-val"></div>
+      </div>
+
+      <div class="subtabs">
+        <button type="button" class="subtab-btn active" data-peertab="media">Медиа</button>
+        <button type="button" class="subtab-btn" data-peertab="files">Файлы</button>
+        <button type="button" class="subtab-btn" data-peertab="audio">Голосовые</button>
+        <button type="button" class="subtab-btn" data-peertab="links">Ссылки</button>
+      </div>
+
+      <div id="peerInfoTabContent"></div>
+    </div>
+  </div>
+
+  <!-- 11. НАСТРОЙКИ КОНТАКТА (КАК НА 0:18 В MAX) -->
+  <div id="contactSettingsScreen" class="screen">
+    <div class="header">
+      <div style="display:flex; align-items:center; gap:10px;">
+        <button id="backFromContactSettingsBtn" class="icon-btn">←</button>
+        <div class="header-title-sm">Настройки контакта</div>
+      </div>
+    </div>
+    <div class="settings-section" style="align-items:center;">
+      <div id="contactEditAvatar" class="avatar" style="width:86px; height:86px; font-size:32px; margin:10px 0;">U</div>
+      <div style="width:100%; display:flex; flex-direction:column; gap:10px;">
+        <input type="text" id="contactAliasFirstInput" placeholder="Имя" />
+        <input type="text" id="contactAliasLastInput" placeholder="Фамилия" />
+        <button type="button" id="saveContactAliasBtn" class="btn">Сохранить</button>
+        <button type="button" id="deleteContactRowBtn" class="menu-row" style="background:var(--surface); border-radius:14px; color:var(--danger); font-weight:600;">
+          <span class="menu-row-left"><span>🗑</span><span>Удалить контакт</span></span>
+        </button>
       </div>
     </div>
   </div>
 
-  <!-- 10. ПОЛНОЭКРАННЫЙ ЗВОНОК С РИНГТОНОМ IPHONE -->
+  <!-- 12. ПОЛНОЭКРАННЫЙ ЗВОНОК С РИНГТОНОМ IPHONE -->
   <div id="callScreen" class="call-screen">
     <div id="callVideosBox" class="call-videos">
       <video id="remoteVideo" autoplay playsinline></video>
@@ -793,44 +1023,72 @@
     </div>
   </div>
 
-  <!-- МОДАЛКИ -->
-  <div id="searchModal" class="modal-backdrop">
+  <!-- МОДАЛКА ПОИСКА ПО @ЮЗЕРНЕЙМУ -->
+  <div id="searchModal" class="modal-backdrop center">
     <div class="modal">
       <h3>Найти по юзернейму</h3>
       <p style="font-size:13px; color:var(--text-muted);">Введи <b>@юзернейм</b> собеседника</p>
       <input type="text" id="searchUsernameInput" placeholder="@username" autocapitalize="none" />
       <div id="searchError" class="error-text"></div>
       <div style="display:flex; gap:8px;">
-        <button id="cancelSearchBtn" class="btn btn-ghost">Отмена</button>
+        <button id="cancelSearchBtn" class="btn-secondary">Отмена</button>
         <button id="startChatBtn" class="btn">Написать</button>
       </div>
     </div>
   </div>
 
+  <!-- МОДАЛКА ПРИКРЕПЛЕНИЯ В ЧАТЕ -->
+  <div id="attachModal" class="modal-backdrop">
+    <div class="modal">
+      <button type="button" id="pickPhotoOptionBtn" class="menu-action-btn">🖼 Фото из галереи</button>
+      <button type="button" id="pickFileOptionBtn" class="menu-action-btn">📄 Файл / Документ</button>
+      <button type="button" id="closeAttachModalBtn" class="btn-ghost">Отмена</button>
+    </div>
+  </div>
+
+  <!-- МОДАЛКА ДЕЙСТВИЙ С СООБЩЕНИЕМ (ПО ДВОЙНОМУ НАЖАТИЮ) -->
   <div id="msgActionsModal" class="modal-backdrop">
     <div class="modal">
-      <h3 style="margin-bottom:4px;">Действия с сообщением</h3>
       <button type="button" id="copyMsgBtn" class="menu-action-btn">📋 Копировать</button>
-      <button type="button" id="favMsgBtn" class="menu-action-btn">В избранное</button>
+      <button type="button" id="favMsgBtn" class="menu-action-btn">🔖 В избранное</button>
       <button type="button" id="forwardMsgBtn" class="menu-action-btn">↪ Переслать</button>
       <button type="button" id="deleteMsgBtn" class="menu-action-btn danger">🗑 Удалить</button>
-      <button type="button" id="closeMsgMenuBtn" class="btn btn-ghost">Отмена</button>
+      <button type="button" id="closeMsgMenuBtn" class="btn-ghost">Отмена</button>
     </div>
   </div>
 
+  <!-- МОДАЛКА ПЕРЕСЫЛКИ -->
   <div id="forwardTargetModal" class="modal-backdrop">
     <div class="modal">
-      <h3>Переслать в чат</h3>
+      <h3 style="margin-bottom:4px;">Переслать в чат</h3>
       <div id="forwardTargetsList" style="display:flex; flex-direction:column; gap:8px;"></div>
-      <button type="button" id="cancelForwardBtn" class="btn btn-ghost">Отмена</button>
+      <button type="button" id="cancelForwardBtn" class="btn-ghost">Отмена</button>
     </div>
   </div>
 
+  <!-- МОДАЛКА «ЕЩЁ» В ИНФО КОНТАКТА (КАК НА 0:16 В MAX) -->
   <div id="peerMoreModal" class="modal-backdrop">
     <div class="modal">
-      <h3>Действия с чатом</h3>
+      <button type="button" id="shareContactBtn" class="menu-action-btn">↪ Поделиться контактом</button>
+      <button type="button" id="addToFolderFromInfoBtn" class="menu-action-btn">📁 Добавить в папку</button>
       <button type="button" id="clearHistoryBtn" class="menu-action-btn">🧹 Стереть переписку</button>
-      <button type="button" id="closePeerMoreBtn" class="btn btn-ghost">Отмена</button>
+      <button type="button" id="blockPeerBtn" class="menu-action-btn danger">🚫 Заблокировать</button>
+      <button type="button" id="deleteChatFromInfoBtn" class="menu-action-btn danger">🗑 Удалить чат</button>
+      <button type="button" id="closePeerMoreBtn" class="btn-ghost">Отмена</button>
+    </div>
+  </div>
+
+  <!-- КОНТЕКСТНОЕ МЕНЮ ЧАТА В СПИСКЕ (КАК НА 0:27 В MAX) -->
+  <div id="chatContextModal" class="modal-backdrop">
+    <div class="modal">
+      <button type="button" id="ctxFolderBtn" class="menu-action-btn">📁 Добавить в папку</button>
+      <button type="button" id="ctxPinBtn" class="menu-action-btn">📌 Закрепить</button>
+      <button type="button" id="ctxUnreadBtn" class="menu-action-btn">💬 Отметить непрочитанным</button>
+      <button type="button" id="ctxMuteBtn" class="menu-action-btn">🔕 Отключить уведомления</button>
+      <button type="button" id="ctxClearBtn" class="menu-action-btn">🧹 Стереть переписку</button>
+      <button type="button" id="ctxBlockBtn" class="menu-action-btn danger">🚫 Заблокировать</button>
+      <button type="button" id="ctxDeleteBtn" class="menu-action-btn danger">🗑 Удалить чат</button>
+      <button type="button" id="closeChatCtxBtn" class="btn-ghost">Отмена</button>
     </div>
   </div>
 
@@ -838,13 +1096,17 @@
     import { initializeApp } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js";
     import {
       getAuth,
+      setPersistence,
+      browserLocalPersistence,
       signInWithEmailAndPassword,
       createUserWithEmailAndPassword,
       onAuthStateChanged,
       signOut
     } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js";
     import {
-      getFirestore,
+      initializeFirestore,
+      persistentLocalCache,
+      persistentMultipleTabManager,
       doc,
       setDoc,
       getDoc,
@@ -873,18 +1135,20 @@
     const app = initializeApp(firebaseConfig);
     const auth = getAuth(app);
     auth.languageCode = "ru";
-    const db = getFirestore(app);
+    setPersistence(auth, browserLocalPersistence).catch(() => {});
+
+    // Включаем постоянное локальное кэширование Firestore, чтобы чаты и переписки запоминались после закрытия
+    const db = initializeFirestore(app, {
+      localCache: persistentLocalCache({ tabManager: persistentMultipleTabManager() })
+    });
 
     if ("serviceWorker" in navigator) {
       navigator.serviceWorker.register("./sw.js").catch(() => {});
     }
 
-    // Синтезатор классического рингтона iPhone (Marimba / Opening) и гудков ожидания
+    // Рингтон iPhone (Opening / Marimba)
     class IPhoneRingtoneEngine {
-      constructor() {
-        this.ctx = null;
-        this.timer = null;
-      }
+      constructor() { this.ctx = null; this.timer = null; }
       ensureCtx() {
         if (!this.ctx) {
           const AudioCtx = window.AudioContext || window.webkitAudioContext;
@@ -908,16 +1172,9 @@
       playIncomingBurst() {
         this.ensureCtx();
         const now = this.ctx.currentTime + 0.02;
-        // Мелодия в стиле iPhone Opening / Marimba
         const notes = [
-          [659.25, 0.00, 0.22], // E5
-          [523.25, 0.16, 0.22], // C5
-          [587.33, 0.32, 0.22], // D5
-          [392.00, 0.48, 0.36], // G4
-          [392.00, 0.84, 0.22], // G4
-          [587.33, 1.00, 0.22], // D5
-          [659.25, 1.16, 0.22], // E5
-          [523.25, 1.32, 0.42]  // C5
+          [659.25, 0.00, 0.22], [523.25, 0.16, 0.22], [587.33, 0.32, 0.22], [392.00, 0.48, 0.36],
+          [392.00, 0.84, 0.22], [587.33, 1.00, 0.22], [659.25, 1.16, 0.22], [523.25, 1.32, 0.42]
         ];
         notes.forEach(([f, offset, dur]) => this.playNote(f, now + offset, dur));
       }
@@ -930,30 +1187,44 @@
         this.stop();
         const burst = () => {
           this.ensureCtx();
-          const now = this.ctx.currentTime + 0.02;
-          this.playNote(425, now, 0.95, 0.12);
+          this.playNote(425, this.ctx.currentTime + 0.02, 0.95, 0.12);
         };
         burst();
         this.timer = setInterval(burst, 3200);
       }
-      stop() {
-        if (this.timer) {
-          clearInterval(this.timer);
-          this.timer = null;
-        }
-      }
+      stop() { if (this.timer) { clearInterval(this.timer); this.timer = null; } }
     }
     const ringtone = new IPhoneRingtoneEngine();
 
     const FAV_FLAG_SVG = `<svg class="fav-flag-svg" viewBox="0 0 24 24" fill="#ffffff" xmlns="http://www.w3.org/2000/svg"><path d="M6 3C4.89543 3 4 3.89543 4 5V21L12 16.5L20 21V5C20 3.89543 19.1046 3 18 3H6Z"/></svg>`;
 
-    let isLightTheme = localStorage.getItem("noxcool_theme") === "light";
-    function applyTheme() {
-      document.body.classList.toggle("light-theme", isLightTheme);
-      document.getElementById("themeValLabel").textContent = (isLightTheme ? "Светлая" : "Тёмная") + " ›";
-      localStorage.setItem("noxcool_theme", isLightTheme ? "light" : "dark");
+    // Хранилище локальных настроек (всё запоминается в localStorage)
+    const defaultState = {
+      theme: "dark",
+      lang: "Русский",
+      notifAll: true,
+      notifPreview: true,
+      notifSound: true,
+      sendByEnter: true,
+      securityFind: "могут все",
+      securityCall: "могут контакты",
+      securityInvite: "могут контакты",
+      folders: ["Новые", "Личные"],
+      chatFolders: {}, // { chatId: "Новые" }
+      pinnedChats: {}, // { chatId: true }
+      mutedChats: {},  // { chatId: true }
+      unreadChats: {}, // { chatId: 1 }
+      blockedUids: [],
+      contactAliases: {} // { peerUid: { firstName, lastName } }
+    };
+    let appPrefs = { ...defaultState, ...JSON.parse(localStorage.getItem("noxcool_prefs_v2") || "{}") };
+    function savePrefs() {
+      localStorage.setItem("noxcool_prefs_v2", JSON.stringify(appPrefs));
+      document.body.classList.toggle("light-theme", appPrefs.theme === "light");
+      document.getElementById("themeValLabel").textContent = (appPrefs.theme === "light" ? "Светлая" : "Тёмная") + " ›";
+      document.getElementById("langValLabel").textContent = appPrefs.lang + " ›";
     }
-    applyTheme();
+    savePrefs();
 
     function getFavoritesChatId(uid) { return `fav_${uid}`; }
     function normalizeUsername(raw) { return raw.trim().replace(/^@+/, "").toLowerCase().replace(/[^a-z0-9_]/g, ""); }
@@ -996,8 +1267,10 @@
       calls: document.getElementById("callsScreen"),
       settings: document.getElementById("settingsScreen"),
       editProfile: document.getElementById("editProfileScreen"),
+      subSettings: document.getElementById("subSettingsScreen"),
       room: document.getElementById("roomScreen"),
-      peerInfo: document.getElementById("peerInfoScreen")
+      peerInfo: document.getElementById("peerInfoScreen"),
+      contactSettings: document.getElementById("contactSettingsScreen")
     };
     const showScreen = (name) => {
       Object.values(screens).forEach(s => s.classList.remove("active"));
@@ -1020,11 +1293,11 @@
     const authError = document.getElementById("authError");
 
     let currentUser = null;
-    let currentProfile = null;
+    let currentProfile = JSON.parse(localStorage.getItem("noxcool_cached_profile") || "null");
     let currentChatId = null;
     let currentChatInfo = null;
     let currentMessages = [];
-    let cachedChats = [];
+    let cachedChats = JSON.parse(localStorage.getItem("noxcool_cached_chats") || "[]");
     let callLogs = JSON.parse(localStorage.getItem("noxcool_call_logs") || "[]");
     let unsubChats = null;
     let unsubMessages = null;
@@ -1034,52 +1307,52 @@
     let setupAvatarData = "";
     let editAvatarData = "";
     let selectedMessage = null;
+    let contextTargetChat = null;
+    let activeFolder = "Все";
+    let callsFilter = "all";
 
     function isProfileComplete(p) { return Boolean(p && p.nickname && p.username); }
 
     async function requestAllPermissions() {
+      try { if ("Notification" in window && Notification.permission === "default") await Notification.requestPermission(); } catch (_) {}
       try {
-        if ("Notification" in window && Notification.permission === "default") {
-          await Notification.requestPermission();
-        }
-      } catch (_) {}
-      try {
-        if (navigator.mediaDevices && navigator.mediaDevices.getUserMedia) {
-          const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
-          stream.getTracks().forEach(t => t.stop());
+        if (navigator.mediaDevices?.getUserMedia) {
+          const s = await navigator.mediaDevices.getUserMedia({ audio: true });
+          s.getTracks().forEach(t => t.stop());
         }
       } catch (_) {}
     }
 
     async function pushSystemNotification(title, body, tag = "noxcool-msg") {
+      if (!appPrefs.notifAll) return;
       if (!("Notification" in window) || Notification.permission !== "granted") return;
+      const text = appPrefs.notifPreview ? body : "Новое сообщение";
       try {
         const reg = await navigator.serviceWorker.ready;
         await reg.showNotification(title, {
-          body,
+          body: text,
           icon: "https://cdn-icons-png.flaticon.com/512/1041/1041916.png",
-          badge: "https://cdn-icons-png.flaticon.com/512/1041/1041916.png",
-          vibrate: [200, 100, 200],
+          vibrate: appPrefs.notifSound ? [200, 100, 200] : [],
           tag,
           renotify: true
         });
       } catch (_) {
-        new Notification(title, { body });
+        new Notification(title, { body: text });
       }
     }
 
     async function ensureFavoritesChatExists() {
       const favId = getFavoritesChatId(currentUser.uid);
       const favRef = doc(db, "chats", favId);
-      const snap = await getDoc(favRef);
-      if (!snap.exists()) {
+      const snap = await getDoc(favRef).catch(() => null);
+      if (!snap || !snap.exists()) {
         await setDoc(favRef, {
           isFavorites: true,
           ownerUid: currentUser.uid,
           participants: [currentUser.uid],
           lastMessage: "Сообщения для себя",
           updatedAt: serverTimestamp()
-        });
+        }, { merge: true }).catch(() => {});
       }
     }
 
@@ -1093,6 +1366,7 @@
       emailAuthBtn.disabled = true;
       emailAuthBtn.textContent = "Входим...";
       try {
+        await setPersistence(auth, browserLocalPersistence);
         await signInWithEmailAndPassword(auth, email, pass);
         await requestAllPermissions();
       } catch (err) {
@@ -1132,7 +1406,7 @@
       const uname = normalizeUsername(document.getElementById("setupUsernameInput").value);
 
       if (!setupAvatarData) { errEl.textContent = "Поставь аватарку — это обязательно"; return; }
-      if (nick.length < 2) { errEl.textContent = "Введи никнейм (минимум 2 символа)"; return; }
+      if (nick.length < 2) { errEl.textContent = "Введи имя (минимум 2 символа)"; return; }
       if (uname.length < 3) { errEl.textContent = "Юзернейм должен содержать минимум 3 символа"; return; }
 
       const unameCheck = await getDocs(query(collection(db, "users"), where("username", "==", uname)));
@@ -1146,6 +1420,8 @@
         email: currentUser.email,
         avatar: setupAvatarData,
         nickname: nick,
+        lastName: "",
+        bio: "",
         name: nick,
         username: uname,
         updatedAt: serverTimestamp()
@@ -1153,6 +1429,7 @@
       await setDoc(doc(db, "users", currentUser.uid), profileDoc, { merge: true });
       await ensureFavoritesChatExists();
       currentProfile = { ...profileDoc };
+      localStorage.setItem("noxcool_cached_profile", JSON.stringify(currentProfile));
       renderSettingsBanner();
       showScreen("chats");
       listenMyChats();
@@ -1160,25 +1437,34 @@
     };
 
     function renderSettingsBanner() {
-      const nick = currentProfile?.nickname || currentUser?.email || "NoxCool";
+      const fullName = [currentProfile?.nickname, currentProfile?.lastName].filter(Boolean).join(" ") || currentUser?.email || "NoxCool";
       const uname = currentProfile?.username ? `@${currentProfile.username}` : "";
-      document.getElementById("settingsBannerName").textContent = nick;
+      document.getElementById("settingsBannerName").textContent = fullName;
       document.getElementById("settingsBannerUname").textContent = uname;
-      renderAvatarEl(document.getElementById("settingsBannerAvatar"), currentProfile?.avatar, nick);
+      renderAvatarEl(document.getElementById("settingsBannerAvatar"), currentProfile?.avatar, fullName);
     }
 
     onAuthStateChanged(auth, async (user) => {
       if (user) {
         currentUser = user;
-        const snap = await getDoc(doc(db, "users", user.uid));
-        const profile = snap.exists() ? snap.data() : {};
-        currentProfile = { ...profile, uid: user.uid, email: user.email };
+        // Мгновенно показываем закэшированный профиль и чаты до ответа сети
+        if (currentProfile && currentProfile.uid === user.uid && isProfileComplete(currentProfile)) {
+          renderSettingsBanner();
+          renderFolderTabs();
+          renderChatsList();
+          showScreen("chats");
+        }
 
-        if (!isProfileComplete(profile)) {
-          setupAvatarData = profile.avatar || "";
-          renderAvatarEl(document.getElementById("setupAvatarPreview"), setupAvatarData, profile.nickname || "N");
-          document.getElementById("setupNicknameInput").value = profile.nickname || "";
-          document.getElementById("setupUsernameInput").value = profile.username || "";
+        const snap = await getDoc(doc(db, "users", user.uid)).catch(() => null);
+        const profile = snap && snap.exists() ? snap.data() : (currentProfile || {});
+        currentProfile = { ...profile, uid: user.uid, email: user.email };
+        localStorage.setItem("noxcool_cached_profile", JSON.stringify(currentProfile));
+
+        if (!isProfileComplete(currentProfile)) {
+          setupAvatarData = currentProfile.avatar || "";
+          renderAvatarEl(document.getElementById("setupAvatarPreview"), setupAvatarData, currentProfile.nickname || "N");
+          document.getElementById("setupNicknameInput").value = currentProfile.nickname || "";
+          document.getElementById("setupUsernameInput").value = currentProfile.username || "";
           showScreen("setup");
         } else {
           await ensureFavoritesChatExists();
@@ -1190,6 +1476,8 @@
       } else {
         currentUser = null;
         currentProfile = null;
+        localStorage.removeItem("noxcool_cached_profile");
+        localStorage.removeItem("noxcool_cached_chats");
         cachedChats = [];
         if (unsubChats) unsubChats();
         if (unsubMessages) unsubMessages();
@@ -1198,17 +1486,20 @@
       }
     });
 
-    // Настройки
+    // Редактирование профиля (как на 0:21 MAX)
     document.getElementById("settingsProfileBanner").onclick = () => {
       editAvatarData = currentProfile?.avatar || "";
       renderAvatarEl(document.getElementById("editAvatarPreview"), editAvatarData, currentProfile?.nickname || "N");
       document.getElementById("editNicknameInput").value = currentProfile?.nickname || "";
+      document.getElementById("editLastNameInput").value = currentProfile?.lastName || "";
       document.getElementById("editUsernameInput").value = currentProfile?.username || "";
+      document.getElementById("editBioInput").value = currentProfile?.bio || "";
       document.getElementById("editProfileStatus").textContent = "";
       document.getElementById("editProfileError").textContent = "";
       showScreen("editProfile");
     };
     document.getElementById("backFromEditProfileBtn").onclick = () => { renderSettingsBanner(); showScreen("settings"); };
+    document.getElementById("cancelEditProfileBtn").onclick = () => { renderSettingsBanner(); showScreen("settings"); };
     document.getElementById("editPickAvatarBtn").onclick = () => {
       document.getElementById("editAvatarFile").value = "";
       document.getElementById("editAvatarFile").click();
@@ -1221,7 +1512,9 @@
     };
     document.getElementById("saveEditedProfileBtn").onclick = async () => {
       const nick = document.getElementById("editNicknameInput").value.trim();
+      const lastName = document.getElementById("editLastNameInput").value.trim();
       const uname = normalizeUsername(document.getElementById("editUsernameInput").value);
+      const bio = document.getElementById("editBioInput").value.trim();
       const statusEl = document.getElementById("editProfileStatus");
       const errEl = document.getElementById("editProfileError");
       statusEl.textContent = ""; errEl.textContent = "";
@@ -1232,69 +1525,193 @@
       if (!unameCheck.empty && unameCheck.docs[0].id !== currentUser.uid) { errEl.textContent = "Юзернейм занят"; return; }
 
       await setDoc(doc(db, "users", currentUser.uid), {
-        avatar: editAvatarData, nickname: nick, name: nick, username: uname, updatedAt: serverTimestamp()
+        avatar: editAvatarData, nickname: nick, lastName, bio, name: nick, username: uname, updatedAt: serverTimestamp()
       }, { merge: true });
-      currentProfile.avatar = editAvatarData;
-      currentProfile.nickname = nick;
-      currentProfile.name = nick;
-      currentProfile.username = uname;
+      currentProfile = { ...currentProfile, avatar: editAvatarData, nickname: nick, lastName, bio, name: nick, username: uname };
+      localStorage.setItem("noxcool_cached_profile", JSON.stringify(currentProfile));
       renderSettingsBanner();
       statusEl.textContent = "Сохранено";
+      setTimeout(() => showScreen("settings"), 400);
     };
+    document.getElementById("logoutProfileBtn").onclick = () => signOut(auth);
 
     document.getElementById("inviteFriendsRow").onclick = async () => {
       const shareText = `Напиши мне в NoxCool! Мой юзернейм: @${currentProfile?.username || ""} — ${window.location.href}`;
       if (navigator.share) navigator.share({ title: "NoxCool", text: shareText }).catch(() => {});
       else { await navigator.clipboard.writeText(shareText).catch(() => {}); alert("Ссылка скопирована!"); }
     };
-    document.getElementById("openSubNotifBtn").onclick = async () => {
-      await requestAllPermissions();
-      alert(`Статус уведомлений: ${Notification.permission === "granted" ? "Включены" : "Разреши в настройках iPhone -> NoxCool -> Уведомления"}`);
-    };
-    document.getElementById("openSubSecurityBtn").onclick = () => alert(`Вы вошли как: ${currentUser?.email}`);
-    document.getElementById("openSubThemeBtn").onclick = () => { isLightTheme = !isLightTheme; applyTheme(); };
-    document.getElementById("logoutRowBtn").onclick = () => signOut(auth);
-
-    document.getElementById("testRingtoneBtn").onclick = () => {
-      ringtone.playIncomingBurst();
+    document.getElementById("openSubThemeBtn").onclick = () => {
+      appPrefs.theme = appPrefs.theme === "light" ? "dark" : "light";
+      savePrefs();
     };
 
-    function addCallLog(peerName, direction, isVideo) {
-      callLogs.unshift({
-        peerName,
-        direction,
-        isVideo,
-        time: new Date().toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" })
-      });
-      callLogs = callLogs.slice(0, 30);
-      localStorage.setItem("noxcool_call_logs", JSON.stringify(callLogs));
-    }
+    // Подразделы настроек MAX
+    document.querySelectorAll(".sub-nav-trigger").forEach(btn => {
+      btn.onclick = () => openSubSettings(btn.dataset.sub);
+    });
+    document.getElementById("backFromSubSettingsBtn").onclick = () => { savePrefs(); showScreen("settings"); };
 
-    function renderCallsHistory() {
-      const box = document.getElementById("callsHistoryList");
-      if (!callLogs.length) {
-        box.innerHTML = `<div class="empty-state">История звонков пуста.<br>Открой любой чат и нажми 📞 или 📹 вверху!</div>`;
-        return;
-      }
-      box.innerHTML = "";
-      callLogs.forEach(c => {
-        const row = document.createElement("div");
-        row.className = "list-row";
-        row.innerHTML = `
-          <div class="avatar">${escapeHtml((c.peerName || "U").slice(0, 1).toUpperCase())}</div>
-          <div class="row-main">
-            <div class="row-top">
-              <div class="row-title">${escapeHtml(c.peerName)}</div>
-              <div class="row-time">${c.time}</div>
+    function openSubSettings(type) {
+      const titleEl = document.getElementById("subSettingsTitle");
+      const bodyEl = document.getElementById("subSettingsBody");
+
+      if (type === "notifications") {
+        titleEl.textContent = "Настройки уведомлений";
+        bodyEl.innerHTML = `
+          <div class="settings-section">
+            <div class="menu-card">
+              <div class="menu-row">
+                <span>Все уведомления</span>
+                <label class="switch"><input type="checkbox" id="chkNotifAll" ${appPrefs.notifAll ? "checked" : ""}><span class="slider"></span></label>
+              </div>
+              <div class="menu-row">
+                <span>Предпросмотр сообщения</span>
+                <label class="switch"><input type="checkbox" id="chkNotifPrev" ${appPrefs.notifPreview ? "checked" : ""}><span class="slider"></span></label>
+              </div>
+              <div class="menu-row">
+                <span>Звук</span>
+                <label class="switch"><input type="checkbox" id="chkNotifSound" ${appPrefs.notifSound ? "checked" : ""}><span class="slider"></span></label>
+              </div>
             </div>
-            <div class="row-sub">${c.direction === "out" ? "↗ Исходящий" : "↙ Входящий"} • ${c.isVideo ? "Видеозвонок" : "Аудиозвонок"}</div>
+            <button type="button" id="reqPushPermBtn" class="btn-small">Разрешить уведомления в браузере</button>
           </div>
         `;
-        box.appendChild(row);
+        bodyEl.querySelector("#chkNotifAll").onchange = e => { appPrefs.notifAll = e.target.checked; savePrefs(); };
+        bodyEl.querySelector("#chkNotifPrev").onchange = e => { appPrefs.notifPreview = e.target.checked; savePrefs(); };
+        bodyEl.querySelector("#chkNotifSound").onchange = e => { appPrefs.notifSound = e.target.checked; savePrefs(); };
+        bodyEl.querySelector("#reqPushPermBtn").onclick = async () => { await requestAllPermissions(); alert("Статус: " + Notification.permission); };
+      } else if (type === "messages") {
+        titleEl.textContent = "Сообщения";
+        bodyEl.innerHTML = `
+          <div class="settings-section">
+            <div class="menu-card">
+              <div class="menu-row">
+                <span>Отправка по Enter</span>
+                <label class="switch"><input type="checkbox" id="chkSendEnter" ${appPrefs.sendByEnter ? "checked" : ""}><span class="slider"></span></label>
+              </div>
+            </div>
+          </div>
+        `;
+        bodyEl.querySelector("#chkSendEnter").onchange = e => { appPrefs.sendByEnter = e.target.checked; savePrefs(); };
+      } else if (type === "security") {
+        titleEl.textContent = "Безопасность";
+        bodyEl.innerHTML = `
+          <div class="settings-section">
+            <div class="menu-card">
+              <div class="menu-row"><span>🔑 Почта входа</span><span class="menu-row-right">${escapeHtml(currentUser?.email || "")}</span></div>
+              <button type="button" id="secFindBtn" class="menu-row"><span>Найти меня по юзернейму</span><span class="menu-row-right">${appPrefs.securityFind} ›</span></button>
+              <button type="button" id="secCallBtn" class="menu-row"><span>Позвонить</span><span class="menu-row-right">${appPrefs.securityCall} ›</span></button>
+              <button type="button" id="secInviteBtn" class="menu-row"><span>Пригласить в чат</span><span class="menu-row-right">${appPrefs.securityInvite} ›</span></button>
+            </div>
+            <div class="menu-card">
+              <div class="menu-row"><span>Чёрный список</span><span class="menu-row-right">${appPrefs.blockedUids.length}</span></div>
+            </div>
+          </div>
+        `;
+        const cycle = (val) => val === "могут все" ? "могут контакты" : val === "могут контакты" ? "никто" : "могут все";
+        bodyEl.querySelector("#secFindBtn").onclick = () => { appPrefs.securityFind = cycle(appPrefs.securityFind); savePrefs(); openSubSettings("security"); };
+        bodyEl.querySelector("#secCallBtn").onclick = () => { appPrefs.securityCall = cycle(appPrefs.securityCall); savePrefs(); openSubSettings("security"); };
+        bodyEl.querySelector("#secInviteBtn").onclick = () => { appPrefs.securityInvite = cycle(appPrefs.securityInvite); savePrefs(); openSubSettings("security"); };
+      } else if (type === "devices") {
+        titleEl.textContent = "Устройства";
+        bodyEl.innerHTML = `
+          <div class="settings-section">
+            <div class="menu-card">
+              <div class="menu-row">
+                <div>
+                  <div class="row-title">Текущее устройство (NoxCool Web)</div>
+                  <div class="row-sub">${escapeHtml(navigator.platform || "Браузер")} • В сети</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        `;
+      } else if (type === "folders") {
+        titleEl.textContent = "Папки";
+        bodyEl.innerHTML = `
+          <div class="settings-section">
+            <div style="text-align:center; padding:12px;">
+              <div style="font-size:36px; margin-bottom:8px;">📁</div>
+              <div style="font-size:14px; color:var(--text-muted); margin-bottom:12px;">Создавайте папки для чатов и легко переключайтесь между ними</div>
+              <button type="button" id="createFolderBtn" class="btn">+ Создать папку</button>
+            </div>
+            <div class="menu-card">
+              <div class="menu-row"><span>💬 Все</span><span class="menu-row-right">По умолчанию</span></div>
+              ${appPrefs.folders.map((f, idx) => `
+                <div class="menu-row">
+                  <span>📁 ${escapeHtml(f)}</span>
+                  <button type="button" data-del-folder="${idx}" class="btn-ghost" style="color:var(--danger); padding:4px 8px;">Удалить</button>
+                </div>
+              `).join("")}
+            </div>
+          </div>
+        `;
+        bodyEl.querySelector("#createFolderBtn").onclick = () => {
+          const name = prompt("Название новой папки:");
+          if (name && name.trim()) {
+            appPrefs.folders.push(name.trim());
+            savePrefs();
+            renderFolderTabs();
+            openSubSettings("folders");
+          }
+        };
+        bodyEl.querySelectorAll("[data-del-folder]").forEach(b => {
+          b.onclick = () => {
+            appPrefs.folders.splice(Number(b.dataset.delFolder), 1);
+            savePrefs();
+            renderFolderTabs();
+            openSubSettings("folders");
+          };
+        });
+      } else if (type === "language") {
+        titleEl.textContent = "Язык приложения";
+        const langs = ["Русский", "English", "Español", "O'zbekcha", "Беларуская"];
+        bodyEl.innerHTML = `
+          <div class="settings-section">
+            <div class="menu-card">
+              ${langs.map(l => `
+                <button type="button" class="menu-row" data-lang="${l}">
+                  <span>${l}</span>
+                  <span style="color:var(--accent); font-weight:700;">${appPrefs.lang === l ? "●" : "○"}</span>
+                </button>
+              `).join("")}
+            </div>
+          </div>
+        `;
+        bodyEl.querySelectorAll("[data-lang]").forEach(b => {
+          b.onclick = () => { appPrefs.lang = b.dataset.lang; savePrefs(); openSubSettings("language"); };
+        });
+      } else if (type === "about") {
+        titleEl.textContent = "О приложении";
+        bodyEl.innerHTML = `
+          <div class="settings-section">
+            <div class="menu-card">
+              <div class="menu-row"><span>NoxCool Messenger</span><span class="menu-row-right">v2.0</span></div>
+              <div class="menu-row"><span>Локальное кэширование</span><span class="menu-row-right" style="color:var(--success);">Активно</span></div>
+            </div>
+          </div>
+        `;
+      }
+
+      showScreen("subSettings");
+    }
+
+    // Папки на главном экране Чатов
+    function renderFolderTabs() {
+      const wrap = document.getElementById("folderTabsRow");
+      const allTabs = ["Все", ...appPrefs.folders];
+      wrap.innerHTML = allTabs.map(name => {
+        const count = name === "Все"
+          ? cachedChats.length
+          : cachedChats.filter(c => appPrefs.chatFolders[c.id] === name).length;
+        return `<button type="button" class="folder-tab ${activeFolder === name ? "active" : ""}" data-fname="${escapeHtml(name)}">${escapeHtml(name)} <span class="folder-pill">${count}</span></button>`;
+      }).join("");
+      wrap.querySelectorAll(".folder-tab").forEach(btn => {
+        btn.onclick = () => { activeFolder = btn.dataset.fname; renderFolderTabs(); renderChatsList(); };
       });
     }
 
-    // Список чатов и уведомления при новом сообщении
+    // Подписка на чаты и мгновенное локальное кэширование
     function listenMyChats() {
       if (unsubChats) unsubChats();
       const q = query(collection(db, "chats"), where("participants", "array-contains", currentUser.uid));
@@ -1306,39 +1723,54 @@
         const favId = getFavoritesChatId(currentUser.uid);
         let favChat = allChats.find(c => c.id === favId || c.isFavorites);
         if (!favChat) {
-          favChat = { id: favId, isFavorites: true, title: "Избранное", subtitle: "Личные заметки", lastMessage: "Сообщения для себя", updatedAt: null };
+          favChat = { id: favId, isFavorites: true, title: "Избранное", subtitle: "Сообщения для себя", lastMessage: "Сообщения для себя", updatedSec: 0 };
         } else {
-          favChat = { ...favChat, id: favId, isFavorites: true, title: "Избранное", subtitle: "Личные заметки" };
+          favChat = {
+            ...favChat,
+            id: favId,
+            isFavorites: true,
+            title: "Избранное",
+            subtitle: "Сообщения для себя",
+            updatedSec: favChat.updatedAt?.seconds || 0
+          };
         }
 
         const otherChats = allChats
           .filter(c => c.id !== favId && !c.isFavorites)
-          .sort((a, b) => (b.updatedAt?.seconds || 0) - (a.updatedAt?.seconds || 0))
           .map(chat => {
             const peerUid = chat.participants.find(id => id !== currentUser.uid);
             const peerInfo = (chat.participantInfo && chat.participantInfo[peerUid]) || { name: "Пользователь", username: "", avatar: "" };
-            const peerTitle = peerInfo.nickname || peerInfo.name || peerInfo.username || "Пользователь";
+            const alias = appPrefs.contactAliases[peerUid];
+            const peerTitle = alias
+              ? [alias.firstName, alias.lastName].filter(Boolean).join(" ")
+              : (peerInfo.nickname || peerInfo.name || peerInfo.username || "Пользователь");
             return {
               ...chat,
               peerUid,
               title: peerTitle,
               subtitle: peerInfo.username ? `@${peerInfo.username}` : "",
-              avatar: peerInfo.avatar || ""
+              avatar: peerInfo.avatar || "",
+              updatedSec: chat.updatedAt?.seconds || 0
             };
           });
 
         cachedChats = [favChat, ...otherChats];
+        localStorage.setItem("noxcool_cached_chats", JSON.stringify(cachedChats));
 
-        // Отправка системного пуша при входящем сообщении
         otherChats.forEach(chat => {
           if (chat.lastSenderId && chat.lastSenderId !== currentUser.uid && chat.lastMsgId && !lastKnownMsgIds.has(chat.lastMsgId)) {
             lastKnownMsgIds.add(chat.lastMsgId);
-            if (document.hidden || currentChatId !== chat.id) {
-              pushSystemNotification(chat.title, chat.lastMessage || "Новое сообщение", `msg-${chat.id}`);
+            if (!appPrefs.mutedChats[chat.id]) {
+              appPrefs.unreadChats[chat.id] = (appPrefs.unreadChats[chat.id] || 0) + 1;
+              savePrefs();
+              if (document.hidden || currentChatId !== chat.id) {
+                pushSystemNotification(chat.title, chat.lastMessage || "Новое сообщение", `msg-${chat.id}`);
+              }
             }
           }
         });
 
+        renderFolderTabs();
         renderChatsList();
       });
     }
@@ -1346,17 +1778,33 @@
     function renderChatsList() {
       const chatList = document.getElementById("chatList");
       const queryText = document.getElementById("chatSearchFilter").value.trim().toLowerCase();
+
+      const totalUnread = Object.values(appPrefs.unreadChats).reduce((a, b) => a + b, 0);
+      const navBadge = document.getElementById("navUnreadBadge");
+      navBadge.style.display = totalUnread > 0 ? "inline-block" : "none";
+      navBadge.textContent = totalUnread;
+
+      const filtered = cachedChats
+        .filter(c => activeFolder === "Все" || appPrefs.chatFolders[c.id] === activeFolder)
+        .filter(c => !queryText || (c.title || "").toLowerCase().includes(queryText) || (c.subtitle || "").toLowerCase().includes(queryText))
+        .sort((a, b) => {
+          const pinA = appPrefs.pinnedChats[a.id] ? 1 : 0;
+          const pinB = appPrefs.pinnedChats[b.id] ? 1 : 0;
+          if (pinA !== pinB) return pinB - pinA;
+          if (a.isFavorites) return -1;
+          if (b.isFavorites) return 1;
+          return (b.updatedSec || 0) - (a.updatedSec || 0);
+        });
+
       chatList.innerHTML = "";
-
-      const filtered = cachedChats.filter(c => {
-        if (!queryText) return true;
-        return (c.title || "").toLowerCase().includes(queryText) || (c.subtitle || "").toLowerCase().includes(queryText);
-      });
-
       filtered.forEach(chat => {
-        const timeStr = chat.updatedAt
-          ? new Date(chat.updatedAt.seconds * 1000).toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" })
+        const timeStr = chat.updatedSec
+          ? new Date(chat.updatedSec * 1000).toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" })
           : "";
+        const unreadCount = appPrefs.unreadChats[chat.id] || 0;
+        const isPinned = Boolean(appPrefs.pinnedChats[chat.id]);
+        const isMuted = Boolean(appPrefs.mutedChats[chat.id]);
+
         const item = document.createElement("div");
         item.className = "list-row";
         const avatarHtml = chat.isFavorites
@@ -1367,24 +1815,84 @@
           <div class="avatar ${chat.isFavorites ? "fav-avatar" : ""}">${avatarHtml}</div>
           <div class="row-main">
             <div class="row-top">
-              <div class="row-title">${escapeHtml(chat.title)}</div>
+              <div class="row-title">${escapeHtml(chat.title)} ${isMuted ? "🔕" : ""}</div>
               <div class="row-time">${timeStr}</div>
             </div>
-            <div class="row-sub">${escapeHtml(chat.lastMessage || "Нет сообщений")}</div>
+            <div class="row-bottom">
+              <div class="row-sub">${escapeHtml(chat.lastMessage || "Нет сообщений")}</div>
+              ${unreadCount > 0 ? `<span class="unread-badge">${unreadCount}</span>` : (isPinned ? `<span class="pin-mark">📌</span>` : "")}
+            </div>
           </div>
         `;
         item.onclick = () => openChat(chat.id, chat);
+        item.oncontextmenu = (e) => { e.preventDefault(); openChatContextMenu(chat); };
         chatList.appendChild(item);
       });
     }
     document.getElementById("chatSearchFilter").oninput = renderChatsList;
 
+    // Контекстное меню чата (0:27 MAX)
+    const chatContextModal = document.getElementById("chatContextModal");
+    function openChatContextMenu(chat) {
+      contextTargetChat = chat;
+      document.getElementById("ctxPinBtn").textContent = appPrefs.pinnedChats[chat.id] ? "📌 Открепить" : "📌 Закрепить";
+      document.getElementById("ctxMuteBtn").textContent = appPrefs.mutedChats[chat.id] ? "🔔 Включить уведомления" : "🔕 Отключить уведомления";
+      chatContextModal.classList.add("open");
+    }
+    document.getElementById("closeChatCtxBtn").onclick = () => chatContextModal.classList.remove("open");
+    document.getElementById("ctxFolderBtn").onclick = () => {
+      if (!contextTargetChat) return;
+      const folder = prompt(`В какую папку добавить? Доступные: ${appPrefs.folders.join(", ")}`, appPrefs.folders[0] || "Личные");
+      if (folder && folder.trim()) {
+        if (!appPrefs.folders.includes(folder.trim())) appPrefs.folders.push(folder.trim());
+        appPrefs.chatFolders[contextTargetChat.id] = folder.trim();
+        savePrefs();
+        renderFolderTabs();
+        renderChatsList();
+      }
+      chatContextModal.classList.remove("open");
+    };
+    document.getElementById("ctxPinBtn").onclick = () => {
+      if (!contextTargetChat) return;
+      appPrefs.pinnedChats[contextTargetChat.id] = !appPrefs.pinnedChats[contextTargetChat.id];
+      savePrefs(); renderChatsList(); chatContextModal.classList.remove("open");
+    };
+    document.getElementById("ctxUnreadBtn").onclick = () => {
+      if (!contextTargetChat) return;
+      appPrefs.unreadChats[contextTargetChat.id] = (appPrefs.unreadChats[contextTargetChat.id] || 0) + 1;
+      savePrefs(); renderChatsList(); chatContextModal.classList.remove("open");
+    };
+    document.getElementById("ctxMuteBtn").onclick = () => {
+      if (!contextTargetChat) return;
+      appPrefs.mutedChats[contextTargetChat.id] = !appPrefs.mutedChats[contextTargetChat.id];
+      savePrefs(); renderChatsList(); chatContextModal.classList.remove("open");
+    };
+    document.getElementById("ctxClearBtn").onclick = async () => {
+      if (!contextTargetChat) return;
+      const snap = await getDocs(collection(db, "chats", contextTargetChat.id, "messages"));
+      for (const d of snap.docs) await deleteDoc(d.ref);
+      chatContextModal.classList.remove("open");
+    };
+    document.getElementById("ctxBlockBtn").onclick = () => {
+      if (contextTargetChat?.peerUid && !appPrefs.blockedUids.includes(contextTargetChat.peerUid)) {
+        appPrefs.blockedUids.push(contextTargetChat.peerUid);
+        savePrefs();
+      }
+      chatContextModal.classList.remove("open");
+    };
+    document.getElementById("ctxDeleteBtn").onclick = async () => {
+      if (!contextTargetChat || contextTargetChat.isFavorites) { chatContextModal.classList.remove("open"); return; }
+      await deleteDoc(doc(db, "chats", contextTargetChat.id)).catch(() => {});
+      chatContextModal.classList.remove("open");
+    };
+
+    // Контакты
     function renderContactsList() {
       const list = document.getElementById("contactsList");
       const filter = document.getElementById("contactSearchInput").value.trim().toLowerCase();
       const peers = cachedChats.filter(c => !c.isFavorites);
       if (!peers.length) {
-        list.innerHTML = `<div class="empty-state">Контактов пока нет.<br>Нажми <b>+</b> вверху, чтобы найти человека по <b>@юзернейму</b>.</div>`;
+        list.innerHTML = `<div class="empty-state">Контактов пока нет.<br>Нажми синюю кнопку <b>+</b> вверху, чтобы найти человека по <b>@юзернейму</b>.</div>`;
         return;
       }
       list.innerHTML = "";
@@ -1398,7 +1906,7 @@
             <div class="avatar">${avatarHtml}</div>
             <div class="row-main">
               <div class="row-title">${escapeHtml(p.title)}</div>
-              <div class="row-sub" style="color:var(--accent);">${escapeHtml(p.subtitle)}</div>
+              <div class="row-sub">${escapeHtml(p.subtitle || "был(а) недавно")}</div>
             </div>
           `;
           row.onclick = () => openChat(p.id, p);
@@ -1407,11 +1915,64 @@
     }
     document.getElementById("contactSearchInput").oninput = renderContactsList;
 
+    // Звонки история (0:16 MAX)
+    document.getElementById("callsTabAll").onclick = () => {
+      callsFilter = "all";
+      document.getElementById("callsTabAll").classList.add("active");
+      document.getElementById("callsTabMissed").classList.remove("active");
+      renderCallsHistory();
+    };
+    document.getElementById("callsTabMissed").onclick = () => {
+      callsFilter = "missed";
+      document.getElementById("callsTabMissed").classList.add("active");
+      document.getElementById("callsTabAll").classList.remove("active");
+      renderCallsHistory();
+    };
+    document.getElementById("createGroupCallHintBtn").onclick = async () => {
+      const link = window.location.href;
+      await navigator.clipboard.writeText(link).catch(() => {});
+      alert("Ссылка на комнату звонка скопирована!");
+    };
+    document.getElementById("testRingtoneBtn").onclick = () => ringtone.playIncomingBurst();
+
+    function addCallLog(peerName, direction, isVideo) {
+      callLogs.unshift({
+        peerName,
+        direction,
+        isVideo,
+        time: new Date().toLocaleDateString("ru-RU", { day: "numeric", month: "short" })
+      });
+      callLogs = callLogs.slice(0, 40);
+      localStorage.setItem("noxcool_call_logs", JSON.stringify(callLogs));
+    }
+
+    function renderCallsHistory() {
+      const box = document.getElementById("callsHistoryList");
+      const items = callsFilter === "missed" ? callLogs.filter(c => c.direction === "missed") : callLogs;
+      if (!items.length) {
+        box.innerHTML = `<div class="empty-state">Список звонков пуст.<br>Открой чат и нажми 📞 или 📹 вверху экрана.</div>`;
+        return;
+      }
+      box.innerHTML = "";
+      items.forEach(c => {
+        const row = document.createElement("div");
+        row.className = "list-row";
+        row.innerHTML = `
+          <div class="avatar">${escapeHtml((c.peerName || "U").slice(0, 1).toUpperCase())}</div>
+          <div class="row-main">
+            <div class="row-title">${escapeHtml(c.peerName)}</div>
+            <div class="row-sub">${c.direction === "out" ? "↗ Исходящий" : "↙ Входящий"} • ${c.isVideo ? "Видео" : "Звонок"}</div>
+          </div>
+          <div class="row-time">${c.time}</div>
+        `;
+        box.appendChild(row);
+      });
+    }
+
     // Поиск по @юзернейму
     const searchModal = document.getElementById("searchModal");
     const searchUsernameInput = document.getElementById("searchUsernameInput");
     const searchError = document.getElementById("searchError");
-
     const openSearchModal = () => { searchError.textContent = ""; searchUsernameInput.value = "@"; searchModal.classList.add("open"); };
     document.getElementById("newChatBtn").onclick = openSearchModal;
     document.getElementById("contactsAddBtn").onclick = openSearchModal;
@@ -1428,8 +1989,8 @@
       const peerDoc = snap.docs[0].data();
       if (peerDoc.uid === currentUser.uid) { searchError.textContent = "Используй «Избранное»"; return; }
 
-      const myTitle = currentProfile?.nickname || currentProfile?.username || currentUser.email;
-      const peerTitle = peerDoc.nickname || peerDoc.name || peerDoc.username || "Пользователь";
+      const myTitle = [currentProfile?.nickname, currentProfile?.lastName].filter(Boolean).join(" ") || currentProfile?.username || currentUser.email;
+      const peerTitle = [peerDoc.nickname, peerDoc.lastName].filter(Boolean).join(" ") || peerDoc.username || "Пользователь";
       const chatId = [currentUser.uid, peerDoc.uid].sort().join("_");
 
       await setDoc(doc(db, "chats", chatId), {
@@ -1468,17 +2029,11 @@
 
     function listenIncomingCalls() {
       if (unsubIncomingCalls) unsubIncomingCalls();
-      const q = query(
-        collection(db, "calls"),
-        where("calleeUid", "==", currentUser.uid),
-        where("status", "==", "ringing")
-      );
-
+      const q = query(collection(db, "calls"), where("calleeUid", "==", currentUser.uid), where("status", "==", "ringing"));
       unsubIncomingCalls = onSnapshot(q, (snap) => {
         snap.docChanges().forEach(change => {
           if (change.type === "added" && !activeCallDocId) {
-            const callData = change.doc.data();
-            showIncomingCallUI(change.doc.id, callData);
+            showIncomingCallUI(change.doc.id, change.doc.data());
           }
         });
       });
@@ -1494,25 +2049,18 @@
       callScreen.classList.add("active");
 
       ringtone.startIncomingRingtone();
-      pushSystemNotification(
-        `Звонок от ${callData.callerName || "NoxCool"}`,
-        callData.isVideo ? "Входящий видеозвонок" : "Входящий аудиозвонок",
-        "noxcool-call"
-      );
+      pushSystemNotification(`Звонок от ${callData.callerName || "NoxCool"}`, callData.isVideo ? "Видеозвонок" : "Аудиозвонок", "noxcool-call");
       addCallLog(callData.callerName || "Пользователь", "in", Boolean(callData.isVideo));
 
       if (unsubActiveCall) unsubActiveCall();
       unsubActiveCall = onSnapshot(doc(db, "calls", callId), (docSnap) => {
-        if (!docSnap.exists() || docSnap.data().status === "ended") {
-          cleanupCall();
-        }
+        if (!docSnap.exists() || docSnap.data().status === "ended") cleanupCall();
       });
     }
 
     async function startCall(isVideo) {
       if (!currentChatInfo || currentChatInfo.isFavorites || !currentChatInfo.peerUid) return;
       ringtone.ensureCtx();
-
       try {
         localStream = await navigator.mediaDevices.getUserMedia({ audio: true, video: isVideo });
       } catch (err) {
@@ -1522,13 +2070,8 @@
 
       pc = new RTCPeerConnection(rtcServers);
       localStream.getTracks().forEach(track => pc.addTrack(track, localStream));
-
-      if (isVideo) {
-        localVideo.srcObject = localStream;
-        callVideosBox.classList.add("active");
-      } else {
-        callVideosBox.classList.remove("active");
-      }
+      if (isVideo) { localVideo.srcObject = localStream; callVideosBox.classList.add("active"); }
+      else callVideosBox.classList.remove("active");
 
       pc.ontrack = (event) => {
         if (isVideo) remoteVideo.srcObject = event.streams[0];
@@ -1539,10 +2082,7 @@
       activeCallDocId = callRef.id;
       const offerCandidates = collection(callRef, "offerCandidates");
       const answerCandidates = collection(callRef, "answerCandidates");
-
-      pc.onicecandidate = (event) => {
-        if (event.candidate) addDoc(offerCandidates, event.candidate.toJSON());
-      };
+      pc.onicecandidate = (event) => { if (event.candidate) addDoc(offerCandidates, event.candidate.toJSON()); };
 
       const offerDescription = await pc.createOffer();
       await pc.setLocalDescription(offerDescription);
@@ -1571,23 +2111,17 @@
       unsubActiveCall = onSnapshot(callRef, async (snapshot) => {
         const data = snapshot.data();
         if (!data) return;
-        if (data.status === "ended") {
-          cleanupCall();
-          return;
-        }
+        if (data.status === "ended") { cleanupCall(); return; }
         if (!pc.currentRemoteDescription && data.answer) {
           ringtone.stop();
           document.getElementById("callStatusText").textContent = "Разговор идёт";
-          const answerDescription = new RTCSessionDescription(data.answer);
-          await pc.setRemoteDescription(answerDescription);
+          await pc.setRemoteDescription(new RTCSessionDescription(data.answer));
         }
       });
 
       onSnapshot(answerCandidates, (snapshot) => {
         snapshot.docChanges().forEach(change => {
-          if (change.type === "added" && pc) {
-            pc.addIceCandidate(new RTCIceCandidate(change.doc.data())).catch(() => {});
-          }
+          if (change.type === "added" && pc) pc.addIceCandidate(new RTCIceCandidate(change.doc.data())).catch(() => {});
         });
       });
     }
@@ -1614,11 +2148,7 @@
 
       pc = new RTCPeerConnection(rtcServers);
       localStream.getTracks().forEach(track => pc.addTrack(track, localStream));
-
-      if (isVideo) {
-        localVideo.srcObject = localStream;
-        callVideosBox.classList.add("active");
-      }
+      if (isVideo) { localVideo.srcObject = localStream; callVideosBox.classList.add("active"); }
 
       pc.ontrack = (event) => {
         if (isVideo) remoteVideo.srcObject = event.streams[0];
@@ -1627,10 +2157,7 @@
 
       const offerCandidates = collection(callRef, "offerCandidates");
       const answerCandidates = collection(callRef, "answerCandidates");
-
-      pc.onicecandidate = (event) => {
-        if (event.candidate) addDoc(answerCandidates, event.candidate.toJSON());
-      };
+      pc.onicecandidate = (event) => { if (event.candidate) addDoc(answerCandidates, event.candidate.toJSON()); };
 
       await pc.setRemoteDescription(new RTCSessionDescription(callData.offer));
       const answerDescription = await pc.createAnswer();
@@ -1640,22 +2167,17 @@
         status: "connected",
         answer: { type: answerDescription.type, sdp: answerDescription.sdp }
       });
-
       document.getElementById("callStatusText").textContent = "Разговор идёт";
 
       onSnapshot(offerCandidates, (snapshot) => {
         snapshot.docChanges().forEach(change => {
-          if (change.type === "added" && pc) {
-            pc.addIceCandidate(new RTCIceCandidate(change.doc.data())).catch(() => {});
-          }
+          if (change.type === "added" && pc) pc.addIceCandidate(new RTCIceCandidate(change.doc.data())).catch(() => {});
         });
       });
     };
 
     async function hangupCall() {
-      if (activeCallDocId) {
-        await updateDoc(doc(db, "calls", activeCallDocId), { status: "ended" }).catch(() => {});
-      }
+      if (activeCallDocId) await updateDoc(doc(db, "calls", activeCallDocId), { status: "ended" }).catch(() => {});
       cleanupCall();
     }
 
@@ -1675,8 +2197,8 @@
 
     document.getElementById("startAudioCallBtn").onclick = () => startCall(false);
     document.getElementById("startVideoCallBtn").onclick = () => startCall(true);
-    document.getElementById("peerInfoAudioCallBtn").onclick = () => { showScreen("room"); startCall(false); };
-    document.getElementById("peerInfoVideoCallBtn").onclick = () => { showScreen("room"); startCall(true); };
+    document.getElementById("peerTileCallBtn").onclick = () => { showScreen("room"); startCall(false); };
+    document.getElementById("peerTileVideoBtn").onclick = () => { showScreen("room"); startCall(true); };
     document.getElementById("hangupCallBtn").onclick = hangupCall;
     document.getElementById("toggleMicCallBtn").onclick = () => {
       if (!localStream) return;
@@ -1685,12 +2207,13 @@
       document.getElementById("toggleMicCallBtn").style.opacity = isMicMuted ? "0.4" : "1";
     };
 
-    // ==================== ПЕРЕПИСКА, ВЛОЖЕНИЯ, ДВОЙНОЙ ТАП ====================
+    // ==================== ЧАТ, ВЛОЖЕНИЯ, ДВОЙНОЙ ТАП ====================
     const messageInput = document.getElementById("messageInput");
     const sendBtn = document.getElementById("sendBtn");
     const micBtn = document.getElementById("micBtn");
-    const attachBtn = document.getElementById("attachBtn");
+    const attachModal = document.getElementById("attachModal");
     const galleryInput = document.getElementById("galleryInput");
+    const docFileInput = document.getElementById("docFileInput");
 
     messageInput.addEventListener("input", () => {
       const hasText = messageInput.value.trim().length > 0;
@@ -1698,12 +2221,32 @@
       micBtn.style.display = hasText ? "none" : "flex";
     });
 
-    attachBtn.onclick = () => { galleryInput.value = ""; galleryInput.click(); };
+    document.getElementById("attachBtn").onclick = () => attachModal.classList.add("open");
+    document.getElementById("closeAttachModalBtn").onclick = () => attachModal.classList.remove("open");
+    document.getElementById("pickPhotoOptionBtn").onclick = () => { attachModal.classList.remove("open"); galleryInput.value = ""; galleryInput.click(); };
+    document.getElementById("pickFileOptionBtn").onclick = () => { attachModal.classList.remove("open"); docFileInput.value = ""; docFileInput.click(); };
+
     galleryInput.onchange = async (e) => {
       const file = e.target.files[0];
       if (!file || !currentChatId) return;
       const base64Img = await compressImage(file, 900, 0.72);
       await sendMessageToChat(currentChatId, { type: "image", imageData: base64Img }, "📷 Фото");
+    };
+
+    docFileInput.onchange = (e) => {
+      const file = e.target.files[0];
+      if (!file || !currentChatId) return;
+      if (file.size > 700 * 1024) { alert("Файл должен быть меньше 700 КБ"); return; }
+      const reader = new FileReader();
+      reader.onload = async () => {
+        await sendMessageToChat(currentChatId, {
+          type: "file",
+          fileName: file.name,
+          fileSize: Math.round(file.size / 1024) + " KB",
+          fileData: reader.result
+        }, `📄 ${file.name}`);
+      };
+      reader.readAsDataURL(file);
     };
 
     let mediaRecorder = null;
@@ -1745,6 +2288,7 @@
     function getPreviewForPayload(payload) {
       if (payload.type === "image") return "📷 Фото";
       if (payload.type === "audio") return "🎤 Голосовое";
+      if (payload.type === "file") return `📄 ${payload.fileName || "Файл"}`;
       return payload.text || "Сообщение";
     }
 
@@ -1762,11 +2306,12 @@
       }, { merge: true });
     }
 
+    // Двойное нажатие на сообщение
     const msgActionsModal = document.getElementById("msgActionsModal");
     function openMessageMenu(msgObj) {
       selectedMessage = msgObj;
-      document.getElementById("copyMsgBtn").style.display = msgObj.type === "text" ? "block" : "none";
-      document.getElementById("favMsgBtn").style.display = currentChatId === getFavoritesChatId(currentUser.uid) ? "none" : "block";
+      document.getElementById("copyMsgBtn").style.display = msgObj.type === "text" ? "flex" : "none";
+      document.getElementById("favMsgBtn").style.display = currentChatId === getFavoritesChatId(currentUser.uid) ? "none" : "flex";
       msgActionsModal.classList.add("open");
     }
     document.getElementById("closeMsgMenuBtn").onclick = () => { msgActionsModal.classList.remove("open"); selectedMessage = null; };
@@ -1781,6 +2326,9 @@
         text: selectedMessage.text || "",
         imageData: selectedMessage.imageData || "",
         audioData: selectedMessage.audioData || "",
+        fileName: selectedMessage.fileName || "",
+        fileSize: selectedMessage.fileSize || "",
+        fileData: selectedMessage.fileData || "",
         forwardedFrom: currentChatInfo?.title || "Чат"
       };
       await sendMessageToChat(getFavoritesChatId(currentUser.uid), payload, getPreviewForPayload(payload));
@@ -1798,13 +2346,16 @@
         const btn = document.createElement("button");
         btn.type = "button";
         btn.className = "menu-action-btn";
-        btn.textContent = targetChat.isFavorites ? "Избранное" : `💬 ${targetChat.title}`;
+        btn.textContent = targetChat.isFavorites ? "🔖 Избранное" : `💬 ${targetChat.title}`;
         btn.onclick = async () => {
           const payload = {
             type: selectedMessage.type || "text",
             text: selectedMessage.text || "",
             imageData: selectedMessage.imageData || "",
             audioData: selectedMessage.audioData || "",
+            fileName: selectedMessage.fileName || "",
+            fileSize: selectedMessage.fileSize || "",
+            fileData: selectedMessage.fileData || "",
             forwardedFrom: currentChatInfo?.title || "Чат"
           };
           await sendMessageToChat(targetChat.id, payload, getPreviewForPayload(payload));
@@ -1822,103 +2373,192 @@
       selectedMessage = null;
     };
 
-    document.querySelectorAll("#roomScreen .subtab-btn").forEach(btn => {
-      btn.onclick = () => {
-        document.querySelectorAll("#roomScreen .subtab-btn").forEach(b => b.classList.remove("active"));
-        btn.classList.add("active");
-        const tab = btn.dataset.roomtab;
-        const msgArea = document.getElementById("messagesArea");
-        const archArea = document.getElementById("roomArchiveArea");
-        const composer = document.getElementById("messageForm");
-        if (tab === "messages") {
-          msgArea.style.display = "flex";
-          composer.style.display = "flex";
-          archArea.style.display = "none";
-        } else {
-          msgArea.style.display = "none";
-          composer.style.display = "none";
-          archArea.style.display = "block";
-          renderArchiveContainer(archArea, tab);
-        }
-      };
-    });
-
-    function renderArchiveContainer(container, tab) {
-      if (tab === "media") {
-        const imgs = currentMessages.filter(m => m.type === "image" && m.imageData);
-        if (!imgs.length) { container.innerHTML = `<div class="empty-state">Нет фото</div>`; return; }
-        container.innerHTML = `<div class="media-grid">${imgs.map(m => `<img src="${m.imageData}" alt="Фото" />`).join("")}</div>`;
-      } else if (tab === "audio") {
-        const auds = currentMessages.filter(m => m.type === "audio" && m.audioData);
-        if (!auds.length) { container.innerHTML = `<div class="empty-state">Нет голосовых</div>`; return; }
-        container.innerHTML = auds.map(m => `<div class="archive-item"><audio controls src="${m.audioData}"></audio></div>`).join("");
-      } else if (tab === "links") {
-        const links = currentMessages.filter(m => m.type === "text" && /(https?:\/\/[^\s]+)/i.test(m.text || ""));
-        if (!links.length) { container.innerHTML = `<div class="empty-state">Нет ссылок</div>`; return; }
-        container.innerHTML = links.map(m => `<div class="archive-item">${escapeHtml(m.text)}</div>`).join("");
-      }
-    }
-
     function openChat(chatId, chatInfo) {
       currentChatId = chatId;
       currentChatInfo = chatInfo;
+      delete appPrefs.unreadChats[chatId];
+      savePrefs();
+      renderChatsList();
+
       const title = chatInfo.title || "Чат";
       document.getElementById("roomTitle").textContent = title;
-      document.getElementById("roomSub").textContent = chatInfo.subtitle || "";
+      document.getElementById("roomSub").textContent = chatInfo.isFavorites ? "Сообщения для себя" : (chatInfo.subtitle || "в сети");
       document.getElementById("roomCallButtons").style.display = chatInfo.isFavorites ? "none" : "flex";
       renderAvatarEl(document.getElementById("roomAvatar"), chatInfo.avatar, title, chatInfo.isFavorites);
-
-      document.querySelectorAll("#roomScreen .subtab-btn").forEach((b, i) => b.classList.toggle("active", i === 0));
-      document.getElementById("messagesArea").style.display = "flex";
-      document.getElementById("messageForm").style.display = "flex";
-      document.getElementById("roomArchiveArea").style.display = "none";
       showScreen("room");
+
+      // Мгновенно подгружаем закэшированные сообщения этого чата
+      const localCacheKey = `noxcool_msgs_${chatId}`;
+      const cachedMsgs = JSON.parse(localStorage.getItem(localCacheKey) || "[]");
+      if (cachedMsgs.length) renderMessagesList(cachedMsgs, chatInfo);
 
       if (unsubMessages) unsubMessages();
       const msgQ = query(collection(db, "chats", chatId, "messages"), orderBy("createdAt", "asc"));
 
       unsubMessages = onSnapshot(msgQ, (snap) => {
-        currentMessages = [];
-        const area = document.getElementById("messagesArea");
-        area.innerHTML = "";
+        const list = [];
         snap.forEach(mDoc => {
-          const m = { id: mDoc.id, ...mDoc.data() };
-          currentMessages.push(m);
-          const isOut = chatInfo.isFavorites || m.senderId === currentUser.uid;
-          const time = m.createdAt ? new Date(m.createdAt.seconds * 1000).toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" }) : "...";
-
-          const div = document.createElement("div");
-          div.className = `msg ${isOut ? "out" : "in"}`;
-          div.ondblclick = () => openMessageMenu(m);
-
-          const fwdHtml = m.forwardedFrom ? `<div class="msg-forwarded">↪ Переслано из: ${escapeHtml(m.forwardedFrom)}</div>` : "";
-          let contentHtml = "";
-          if (m.type === "image" && m.imageData) contentHtml = `<img src="${m.imageData}" alt="Фото" />`;
-          else if (m.type === "audio" && m.audioData) contentHtml = `<audio controls src="${m.audioData}"></audio>`;
-          else contentHtml = `<div>${escapeHtml(m.text || "")}</div>`;
-
-          div.innerHTML = `${fwdHtml}${contentHtml}<div class="msg-meta">${time}</div>`;
-          area.appendChild(div);
+          const d = mDoc.data();
+          list.push({ id: mDoc.id, ...d, createdSec: d.createdAt?.seconds || Math.floor(Date.now() / 1000) });
         });
-        area.scrollTop = area.scrollHeight;
+        currentMessages = list;
+        localStorage.setItem(localCacheKey, JSON.stringify(list.slice(-80)));
+        renderMessagesList(list, chatInfo);
       });
     }
 
+    function renderMessagesList(list, chatInfo) {
+      const area = document.getElementById("messagesArea");
+      area.innerHTML = "";
+      list.forEach(m => {
+        const isOut = chatInfo.isFavorites || m.senderId === currentUser.uid;
+        const time = m.createdSec ? new Date(m.createdSec * 1000).toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" }) : "";
+
+        const div = document.createElement("div");
+        div.className = `msg ${isOut ? "out" : "in"}`;
+        div.ondblclick = () => openMessageMenu(m);
+
+        const fwdHtml = m.forwardedFrom ? `<div class="msg-forwarded">↪ Переслано из: ${escapeHtml(m.forwardedFrom)}</div>` : "";
+        let contentHtml = "";
+        if (m.type === "image" && m.imageData) {
+          contentHtml = `<img src="${m.imageData}" alt="Фото" />`;
+        } else if (m.type === "audio" && m.audioData) {
+          contentHtml = `<audio controls src="${m.audioData}"></audio>`;
+        } else if (m.type === "file" && m.fileData) {
+          contentHtml = `<a class="msg-file-box" href="${m.fileData}" download="${escapeHtml(m.fileName || "file")}"><span>📄</span><div><div style="font-weight:600;">${escapeHtml(m.fileName || "Файл")}</div><div style="font-size:11px; color:var(--text-muted);">${escapeHtml(m.fileSize || "")}</div></div></a>`;
+        } else {
+          contentHtml = `<div>${escapeHtml(m.text || "")}</div>`;
+        }
+
+        div.innerHTML = `${fwdHtml}${contentHtml}<div class="msg-meta">${time}</div>`;
+        area.appendChild(div);
+      });
+      area.scrollTop = area.scrollHeight;
+    }
+
+    // Экран «Инфо» контакта или «Избранного» (как на 0:05 и 0:11 в MAX)
     document.getElementById("roomHeaderProfileTrigger").onclick = () => {
-      if (!currentChatInfo || currentChatInfo.isFavorites) return;
-      document.getElementById("peerInfoName").textContent = currentChatInfo.title || "";
-      document.getElementById("peerInfoUsername").textContent = currentChatInfo.subtitle || "@username";
-      renderAvatarEl(document.getElementById("peerInfoAvatar"), currentChatInfo.avatar, currentChatInfo.title, false);
+      if (!currentChatInfo) return;
+      const isFav = Boolean(currentChatInfo.isFavorites);
+      document.getElementById("peerInfoTopTitle").textContent = isFav ? "Избранное" : "Инфо";
+      document.getElementById("peerHeroSection").style.display = isFav ? "none" : "flex";
+      document.getElementById("peerGridActions").style.display = isFav ? "none" : "grid";
+      document.getElementById("peerUsernameCard").style.display = isFav ? "none" : "block";
+      document.getElementById("editContactPencilBtn").style.display = isFav ? "none" : "flex";
+
+      if (!isFav) {
+        document.getElementById("peerInfoName").textContent = currentChatInfo.title || "";
+        document.getElementById("peerInfoUsername").textContent = currentChatInfo.subtitle || "@username";
+        document.getElementById("peerMuteLabel").textContent = appPrefs.mutedChats[currentChatId] ? "Без звука" : "Звук";
+        renderAvatarEl(document.getElementById("peerInfoAvatar"), currentChatInfo.avatar, currentChatInfo.title, false);
+      }
+
+      document.querySelectorAll("#peerInfoScreen .subtab-btn").forEach((b, i) => b.classList.toggle("active", i === 0));
+      renderPeerArchiveTab("media");
       showScreen("peerInfo");
     };
+
+    document.querySelectorAll("#peerInfoScreen .subtab-btn").forEach(btn => {
+      btn.onclick = () => {
+        document.querySelectorAll("#peerInfoScreen .subtab-btn").forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+        renderPeerArchiveTab(btn.dataset.peertab);
+      };
+    });
+
+    function renderPeerArchiveTab(tab) {
+      const box = document.getElementById("peerInfoTabContent");
+      if (tab === "media") {
+        const imgs = currentMessages.filter(m => m.type === "image" && m.imageData);
+        box.innerHTML = imgs.length
+          ? `<div class="media-grid">${imgs.map(m => `<img src="${m.imageData}" alt="Фото" />`).join("")}</div>`
+          : `<div class="empty-state">Нет фото</div>`;
+      } else if (tab === "files") {
+        const files = currentMessages.filter(m => m.type === "file" && m.fileData);
+        box.innerHTML = files.length
+          ? files.map(m => `<div class="archive-item"><a href="${m.fileData}" download="${escapeHtml(m.fileName || "file")}" style="color:var(--accent); text-decoration:none;">📄 ${escapeHtml(m.fileName || "Файл")}</a></div>`).join("")
+          : `<div class="empty-state">Нет файлов</div>`;
+      } else if (tab === "audio") {
+        const auds = currentMessages.filter(m => m.type === "audio" && m.audioData);
+        box.innerHTML = auds.length
+          ? auds.map(m => `<div class="archive-item"><audio controls src="${m.audioData}"></audio></div>`).join("")
+          : `<div class="empty-state">Нет голосовых</div>`;
+      } else if (tab === "links") {
+        const links = currentMessages.filter(m => m.type === "text" && /(https?:\/\/[^\s]+)/i.test(m.text || ""));
+        box.innerHTML = links.length
+          ? links.map(m => `<div class="archive-item" style="color:var(--accent);">${escapeHtml(m.text)}</div>`).join("")
+          : `<div class="empty-state">Нет ссылок</div>`;
+      }
+    }
+
     document.getElementById("backFromPeerInfoBtn").onclick = () => showScreen("room");
-    document.getElementById("peerMoreBtn").onclick = () => document.getElementById("peerMoreModal").classList.add("open");
+    document.getElementById("peerTileMuteBtn").onclick = () => {
+      if (!currentChatId) return;
+      appPrefs.mutedChats[currentChatId] = !appPrefs.mutedChats[currentChatId];
+      savePrefs();
+      document.getElementById("peerMuteLabel").textContent = appPrefs.mutedChats[currentChatId] ? "Без звука" : "Звук";
+      renderChatsList();
+    };
+    document.getElementById("peerTileMoreBtn").onclick = () => document.getElementById("peerMoreModal").classList.add("open");
     document.getElementById("closePeerMoreBtn").onclick = () => document.getElementById("peerMoreModal").classList.remove("open");
+    document.getElementById("shareContactBtn").onclick = async () => {
+      await navigator.clipboard.writeText(currentChatInfo?.subtitle || "").catch(() => {});
+      alert("Юзернейм скопирован: " + (currentChatInfo?.subtitle || ""));
+      document.getElementById("peerMoreModal").classList.remove("open");
+    };
+    document.getElementById("addToFolderFromInfoBtn").onclick = () => {
+      document.getElementById("peerMoreModal").classList.remove("open");
+      contextTargetChat = currentChatInfo;
+      document.getElementById("ctxFolderBtn").click();
+    };
     document.getElementById("clearHistoryBtn").onclick = async () => {
       if (!currentChatId) return;
       const snap = await getDocs(collection(db, "chats", currentChatId, "messages"));
       for (const d of snap.docs) await deleteDoc(d.ref);
+      localStorage.removeItem(`noxcool_msgs_${currentChatId}`);
       document.getElementById("peerMoreModal").classList.remove("open");
+    };
+    document.getElementById("blockPeerBtn").onclick = () => {
+      if (currentChatInfo?.peerUid && !appPrefs.blockedUids.includes(currentChatInfo.peerUid)) {
+        appPrefs.blockedUids.push(currentChatInfo.peerUid);
+        savePrefs();
+      }
+      document.getElementById("peerMoreModal").classList.remove("open");
+    };
+    document.getElementById("deleteChatFromInfoBtn").onclick = async () => {
+      if (!currentChatId) return;
+      await deleteDoc(doc(db, "chats", currentChatId)).catch(() => {});
+      document.getElementById("peerMoreModal").classList.remove("open");
+      showScreen("chats");
+    };
+
+    // Настройки контакта по карандашу (0:18 MAX)
+    document.getElementById("editContactPencilBtn").onclick = () => {
+      if (!currentChatInfo?.peerUid) return;
+      const alias = appPrefs.contactAliases[currentChatInfo.peerUid] || { firstName: currentChatInfo.title, lastName: "" };
+      document.getElementById("contactAliasFirstInput").value = alias.firstName || "";
+      document.getElementById("contactAliasLastInput").value = alias.lastName || "";
+      renderAvatarEl(document.getElementById("contactEditAvatar"), currentChatInfo.avatar, currentChatInfo.title);
+      showScreen("contactSettings");
+    };
+    document.getElementById("backFromContactSettingsBtn").onclick = () => showScreen("peerInfo");
+    document.getElementById("saveContactAliasBtn").onclick = () => {
+      if (!currentChatInfo?.peerUid) return;
+      const firstName = document.getElementById("contactAliasFirstInput").value.trim();
+      const lastName = document.getElementById("contactAliasLastInput").value.trim();
+      appPrefs.contactAliases[currentChatInfo.peerUid] = { firstName, lastName };
+      savePrefs();
+      const full = [firstName, lastName].filter(Boolean).join(" ") || currentChatInfo.title;
+      currentChatInfo.title = full;
+      document.getElementById("peerInfoName").textContent = full;
+      document.getElementById("roomTitle").textContent = full;
+      renderChatsList();
+      showScreen("peerInfo");
+    };
+    document.getElementById("deleteContactRowBtn").onclick = async () => {
+      if (!currentChatId) return;
+      await deleteDoc(doc(db, "chats", currentChatId)).catch(() => {});
+      showScreen("chats");
     };
 
     document.getElementById("backChatsBtn").onclick = () => {
@@ -1939,7 +2579,7 @@
     };
 
     function escapeHtml(str) {
-      return str.replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+      return String(str).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
     }
   </script>
 </body>
