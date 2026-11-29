@@ -1,959 +1,741 @@
 <!DOCTYPE html>
 <html lang="ru">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="referrer" content="no-referrer">
-    <title>29 НОЯБРЯ • С Днём Рождения, Мама!</title>
-    <style>
-        /* Базовый сброс и настройка полноэкранного режима 16:9 для Smart TV */
-        * {
-            box-sizing: border-box;
-            margin: 0;
-            padding: 0;
-            user-select: none;
-            -webkit-user-select: none;
-        }
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <title>NoxCool</title>
 
-        html, body {
-            width: 100%;
-            height: 100%;
-            overflow: hidden;
-            background: radial-gradient(circle at 22% 20%, #2c0b2e 0%, #140724 48%, #06030d 100%);
-            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
-            color: #fffbeb;
-        }
+  <!-- Настройки PWA для iPhone (ярлык на экран Домой) -->
+  <link rel="manifest" href="manifest.json" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="NoxCool" />
+  <link rel="apple-touch-icon" href="https://cdn-icons-png.flaticon.com/512/1041/1041916.png" />
 
-        /* Автоскрытие курсора на телевизоре при бездействии */
-        body.tv-idle,
-        body.tv-idle * {
-            cursor: none !important;
-        }
+  <style>
+    :root {
+      --bg: #0e1621;
+      --surface: #17212b;
+      --surface-hover: #202b36;
+      --accent: #2b85ff;
+      --accent-dark: #1d6ce0;
+      --text: #f5f5f5;
+      --text-muted: #7f91a4;
+      --msg-out: #2b5278;
+      --msg-in: #182533;
+      --border: #101921;
+      --danger: #ff4d4f;
+      --success: #4cd964;
+      --safe-top: env(safe-area-inset-top, 20px);
+      --safe-bottom: env(safe-area-inset-bottom, 16px);
+    }
 
-        /* Атмосферные световые ауры */
-        .royal-aura {
-            position: fixed;
-            border-radius: 50%;
-            pointer-events: none;
-            z-index: 1;
-            opacity: 0.45;
-        }
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Segoe UI", Roboto, sans-serif;
+      -webkit-tap-highlight-color: transparent;
+    }
 
-        .aura-gold {
-            width: 50vw;
-            height: 50vw;
-            top: -15vh;
-            right: -4vw;
-            background: radial-gradient(circle, rgba(251, 191, 36, 0.24) 0%, transparent 68%);
-        }
+    body {
+      background: var(--bg);
+      color: var(--text);
+      height: 100dvh;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+    }
 
-        .aura-rose {
-            width: 54vw;
-            height: 54vw;
-            bottom: -18vh;
-            left: -8vw;
-            background: radial-gradient(circle, rgba(236, 72, 153, 0.22) 0%, transparent 68%);
-        }
+    /* Экраны */
+    .screen {
+      display: none;
+      flex-direction: column;
+      height: 100%;
+      width: 100%;
+      max-width: 600px;
+      margin: 0 auto;
+      background: var(--bg);
+      position: relative;
+    }
+    .screen.active { display: flex; }
 
-        /* Полноэкранный Canvas для салютов и золотого боке */
-        #fireworksCanvas {
-            position: fixed;
-            inset: 0;
-            width: 100%;
-            height: 100%;
-            z-index: 2;
-            pointer-events: none;
-        }
+    /* Экран авторизации */
+    .auth-container {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      padding: 28px;
+      gap: 18px;
+    }
+    .logo-box {
+      width: 76px;
+      height: 76px;
+      border-radius: 22px;
+      background: linear-gradient(135deg, #2b85ff, #00d2ff);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 34px;
+      font-weight: 800;
+      color: #fff;
+      margin-bottom: 6px;
+      box-shadow: 0 10px 30px rgba(43, 133, 255, 0.35);
+    }
+    .auth-title { font-size: 28px; font-weight: 700; }
+    .auth-sub { font-size: 15px; color: var(--text-muted); line-height: 1.4; }
 
-        /* Главная сцена 16:9 */
-        .tv-layout {
-            position: relative;
-            z-index: 10;
-            width: 100vw;
-            height: 100vh;
-            display: flex;
-            flex-direction: column;
-            justify-content: space-between;
-            padding: 2.8vh 4.5vw 3.5vh;
-        }
+    .input-group { display: flex; flex-direction: column; gap: 8px; }
+    .input-group label { font-size: 13px; color: var(--text-muted); }
+    input {
+      background: var(--surface);
+      border: 1px solid #243240;
+      border-radius: 14px;
+      padding: 15px 16px;
+      font-size: 17px;
+      color: var(--text);
+      outline: none;
+      width: 100%;
+      transition: border-color 0.2s;
+    }
+    input:focus { border-color: var(--accent); }
 
-        /* Верхняя панель: бейдж 29 НОЯБРЯ слева и цифровые часы + дата справа */
-        .top-header {
-            width: 100%;
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            gap: 2vw;
-            padding: 1.3vh 2.2vw;
-            background: linear-gradient(90deg, rgba(26, 12, 40, 0.86) 0%, rgba(46, 22, 54, 0.88) 50%, rgba(26, 12, 40, 0.86) 100%);
-            border: 1px solid rgba(253, 224, 71, 0.28);
-            border-radius: 999px;
-            box-shadow: 0 10px 28px rgba(0, 0, 0, 0.45);
-        }
+    .btn {
+      background: var(--accent);
+      color: #fff;
+      border: none;
+      border-radius: 14px;
+      padding: 15px;
+      font-size: 16px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.15s, transform 0.1s;
+      width: 100%;
+    }
+    .btn:active { transform: scale(0.98); background: var(--accent-dark); }
+    .btn:disabled { opacity: 0.5; cursor: not-allowed; }
+    .btn-ghost { background: transparent; color: var(--accent); padding: 10px; }
 
-        .date-glow-badge {
-            display: inline-flex;
-            align-items: center;
-            gap: 0.65vw;
-            padding: 0.85vh 2vw;
-            border-radius: 999px;
-            background: linear-gradient(135deg, rgba(251, 191, 36, 0.28), rgba(236, 72, 153, 0.26));
-            border: 1px solid rgba(253, 224, 71, 0.7);
-            box-shadow: 0 0 30px rgba(251, 191, 36, 0.36), inset 0 0 14px rgba(253, 224, 71, 0.2);
-            font-size: clamp(15px, 1.55vw, 27px);
-            font-weight: 800;
-            letter-spacing: 0.14em;
-            color: #fef08a;
-            text-shadow: 0 0 16px rgba(251, 191, 36, 0.65);
-            white-space: nowrap;
-        }
+    .error-text { color: var(--danger); font-size: 13px; min-height: 18px; }
 
-        .clock-group {
-            display: flex;
-            align-items: baseline;
-            gap: 1.2vw;
-            white-space: nowrap;
-        }
+    /* Шапка */
+    .header {
+      padding: calc(var(--safe-top) + 10px) 16px 12px;
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      z-index: 10;
+    }
+    .header-title { font-size: 20px; font-weight: 700; }
+    .icon-btn {
+      background: rgba(43, 133, 255, 0.15);
+      color: var(--accent);
+      border: none;
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      font-size: 22px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+    }
 
-        .live-date-sub {
-            font-size: clamp(13px, 1.2vw, 21px);
-            font-weight: 600;
-            color: rgba(254, 243, 199, 0.78);
-            letter-spacing: 0.04em;
-        }
+    /* Баннер уведомлений для iPhone */
+    .push-banner {
+      background: #1d2b3a;
+      padding: 10px 16px;
+      display: none;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      font-size: 13px;
+      border-bottom: 1px solid var(--border);
+    }
+    .push-banner.show { display: flex; }
+    .push-banner button {
+      background: var(--accent);
+      color: #fff;
+      border: none;
+      border-radius: 8px;
+      padding: 6px 12px;
+      font-weight: 600;
+      font-size: 12px;
+      white-space: nowrap;
+    }
 
-        .live-clock {
-            font-variant-numeric: tabular-nums;
-            font-size: clamp(20px, 2.3vw, 40px);
-            font-weight: 800;
-            letter-spacing: 0.06em;
-            background: linear-gradient(180deg, #ffffff 0%, #fde68a 100%);
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-            filter: drop-shadow(0 2px 12px rgba(251, 191, 36, 0.4));
-        }
+    /* Список чатов */
+    .chat-list {
+      flex: 1;
+      overflow-y: auto;
+      padding-bottom: var(--safe-bottom);
+    }
+    .chat-item {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 12px 16px;
+      border-bottom: 1px solid var(--border);
+      cursor: pointer;
+      transition: background 0.15s;
+    }
+    .chat-item:active { background: var(--surface-hover); }
+    .avatar {
+      width: 50px;
+      height: 50px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #2b85ff, #6c5ce7);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 700;
+      font-size: 18px;
+      flex-shrink: 0;
+      color: #fff;
+    }
+    .chat-info { flex: 1; min-width: 0; }
+    .chat-top { display: flex; justify-content: space-between; margin-bottom: 4px; }
+    .chat-name { font-weight: 600; font-size: 16px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .chat-time { font-size: 12px; color: var(--text-muted); }
+    .chat-last { font-size: 14px; color: var(--text-muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 
-        /* Центральная сцена: слева поздравление, справа портретное кино-слайдшоу */
-        .main-stage {
-            flex: 1;
-            display: grid;
-            grid-template-columns: 1.08fr 0.92fr;
-            align-items: center;
-            gap: 4vw;
-            min-height: 0;
-            padding: 1.5vh 0.5vw;
-        }
+    .empty-state {
+      text-align: center;
+      padding: 60px 24px;
+      color: var(--text-muted);
+      font-size: 15px;
+      line-height: 1.5;
+    }
 
-        .greeting-block {
-            display: flex;
-            flex-direction: column;
-            align-items: flex-start;
-            justify-content: center;
-            gap: 2.3vh;
-        }
+    /* Экран переписки */
+    .messages-area {
+      flex: 1;
+      overflow-y: auto;
+      padding: 14px 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      background: var(--bg);
+    }
+    .msg {
+      max-width: 78%;
+      padding: 9px 13px;
+      border-radius: 16px;
+      font-size: 15px;
+      line-height: 1.4;
+      word-wrap: break-word;
+      position: relative;
+    }
+    .msg.out {
+      align-self: flex-end;
+      background: var(--msg-out);
+      border-bottom-right-radius: 4px;
+    }
+    .msg.in {
+      align-self: flex-start;
+      background: var(--msg-in);
+      border-bottom-left-radius: 4px;
+    }
+    .msg-meta {
+      font-size: 11px;
+      color: rgba(255, 255, 255, 0.55);
+      text-align: right;
+      margin-top: 3px;
+    }
 
-        .hero-kicker {
-            display: inline-flex;
-            align-items: center;
-            gap: 8px;
-            padding: 6px 16px;
-            border-radius: 999px;
-            background: rgba(251, 191, 36, 0.14);
-            border: 1px solid rgba(253, 224, 71, 0.35);
-            font-size: clamp(13px, 1.15vw, 20px);
-            font-weight: 700;
-            letter-spacing: 0.12em;
-            text-transform: uppercase;
-            color: #fde68a;
-        }
+    .composer {
+      background: var(--surface);
+      padding: 10px 12px calc(var(--safe-bottom) + 6px);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      border-top: 1px solid var(--border);
+    }
+    .composer input {
+      border-radius: 20px;
+      padding: 11px 16px;
+      font-size: 15px;
+      background: var(--bg);
+    }
+    .send-btn {
+      background: var(--accent);
+      color: #fff;
+      border: none;
+      width: 42px;
+      height: 42px;
+      border-radius: 50%;
+      font-size: 18px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      cursor: pointer;
+    }
 
-        .hero-main-heading {
-            font-family: Georgia, "Palatino Linotype", "Times New Roman", serif;
-            font-size: clamp(38px, 5.1vw, 88px);
-            font-weight: 700;
-            line-height: 1.06;
-            background: linear-gradient(115deg, #fffbeb 0%, #fde68a 30%, #f59e0b 58%, #fef3c7 82%, #fbbf24 100%);
-            background-size: 220% auto;
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-            filter: drop-shadow(0 10px 32px rgba(245, 158, 11, 0.36));
-            animation: foilShimmer 6s linear infinite;
-        }
-
-        @keyframes foilShimmer {
-            0% { background-position: 0% center; }
-            100% { background-position: 220% center; }
-        }
-
-        .gold-line {
-            width: 16vw;
-            min-width: 140px;
-            height: 2px;
-            background: linear-gradient(90deg, #fbbf24, rgba(251, 191, 36, 0));
-            border-radius: 2px;
-        }
-
-        .hero-subtext {
-            font-size: clamp(16px, 1.65vw, 28px);
-            line-height: 1.56;
-            color: rgba(255, 250, 240, 0.93);
-            max-width: 44ch;
-            text-shadow: 0 2px 14px rgba(0, 0, 0, 0.78);
-        }
-
-        .hero-subtext strong {
-            color: #fde68a;
-            font-weight: 600;
-        }
-
-        /* Портретная карточка слайд-шоу с золотым свечением и размытым фоном */
-        .cinema-stage-wrapper {
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            height: 100%;
-            max-height: 76vh;
-        }
-
-        .cinema-card {
-            position: relative;
-            height: 73vh;
-            max-height: 760px;
-            aspect-ratio: 3 / 4;
-            border-radius: 30px;
-            overflow: hidden;
-            background: #13081c;
-            border: 1.5px solid rgba(253, 224, 71, 0.45);
-            box-shadow:
-                0 22px 55px rgba(0, 0, 0, 0.82),
-                0 0 38px rgba(251, 191, 36, 0.28);
-        }
-
-        /* Слайд с плавным перекрёстным растворением (4.5 сек) */
-        .cinema-slide {
-            position: absolute;
-            inset: 0;
-            opacity: 0;
-            transition: opacity 0.9s ease-in-out;
-            will-change: opacity;
-            overflow: hidden;
-        }
-
-        .cinema-slide.active {
-            opacity: 1;
-            z-index: 2;
-        }
-
-        /* Затемнённое фоновое заполнение внутри карточки (без тяжёлого blur для ТВ) */
-        .slide-ambient-bg {
-            position: absolute;
-            inset: -6%;
-            width: 112%;
-            height: 112%;
-            object-fit: cover;
-            opacity: 0.24;
-            z-index: 1;
-        }
-
-        /* Чёткий портрет с плавным эффектом приближения Ken Burns */
-        .slide-main-photo {
-            position: relative;
-            z-index: 2;
-            width: 100%;
-            height: 100%;
-            object-fit: cover;
-            object-position: center top;
-            display: block;
-            transform: scale(1.0);
-            transition: transform 4.8s linear;
-            will-change: transform;
-        }
-
-        .cinema-slide.active .slide-main-photo {
-            transform: scale(1.06);
-        }
-
-        .cinema-slide.active:nth-child(even) .slide-main-photo {
-            transform: scale(1.06);
-        }
-
-        /* Нижняя виньетка на фото с подписью и точками прогресса */
-        .cinema-caption-bar {
-            position: absolute;
-            left: 0;
-            right: 0;
-            bottom: 0;
-            padding: 6vh 1.6vw 2vh;
-            background: linear-gradient(180deg, rgba(8, 5, 16, 0) 0%, rgba(8, 5, 16, 0.88) 100%);
-            z-index: 5;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            text-align: center;
-            pointer-events: none;
-        }
-
-        .cinema-caption-text {
-            font-family: Georgia, "Times New Roman", serif;
-            font-style: italic;
-            font-size: clamp(14px, 1.3vw, 23px);
-            color: #fef3c7;
-            text-shadow: 0 2px 10px rgba(0, 0, 0, 0.92);
-        }
-
-        .cinema-dots {
-            display: flex;
-            gap: 8px;
-            margin-top: 1.1vh;
-        }
-
-        .cinema-dot {
-            width: 8px;
-            height: 8px;
-            border-radius: 999px;
-            background: rgba(254, 243, 199, 0.34);
-            transition: all 0.45s ease;
-        }
-
-        .cinema-dot.active {
-            width: 26px;
-            background: linear-gradient(90deg, #fde68a, #f59e0b);
-            box-shadow: 0 0 12px rgba(251, 191, 36, 0.9);
-        }
-
-        /* Экран обратного отсчёта до 07:00 29 ноября 2026 */
-        .countdown-screen {
-            position: fixed;
-            inset: 0;
-            z-index: 50;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            justify-content: center;
-            text-align: center;
-            padding: 4vh 5vw;
-            background: radial-gradient(circle at 50% 42%, rgba(44, 11, 46, 0.96) 0%, rgba(10, 4, 22, 0.99) 100%);
-            transition: opacity 0.9s ease, visibility 0.9s ease;
-        }
-
-        .countdown-screen.hidden {
-            opacity: 0;
-            visibility: hidden;
-            pointer-events: none;
-        }
-
-        .countdown-title {
-            font-family: Georgia, "Palatino Linotype", "Times New Roman", serif;
-            font-size: clamp(26px, 3.6vw, 62px);
-            font-weight: 700;
-            color: #fef3c7;
-            margin-bottom: 1.5vh;
-            text-shadow: 0 4px 24px rgba(251, 191, 36, 0.45);
-        }
-
-        .countdown-subtitle {
-            font-size: clamp(15px, 1.5vw, 26px);
-            letter-spacing: 0.16em;
-            text-transform: uppercase;
-            color: #fde68a;
-            margin-bottom: 4.5vh;
-            opacity: 0.9;
-        }
-
-        .countdown-boxes {
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            gap: clamp(12px, 2.2vw, 34px);
-        }
-
-        .countdown-box {
-            min-width: clamp(78px, 12vw, 195px);
-            padding: 2.6vh 1.8vw;
-            border-radius: 26px;
-            background: linear-gradient(160deg, rgba(255, 255, 255, 0.09), rgba(251, 191, 36, 0.12));
-            border: 1.5px solid rgba(253, 224, 71, 0.45);
-            box-shadow: 0 20px 55px rgba(0, 0, 0, 0.65), inset 0 1px 0 rgba(255, 255, 255, 0.2);
-        }
-
-        .countdown-num {
-            display: block;
-            font-variant-numeric: tabular-nums;
-            font-size: clamp(36px, 5.8vw, 96px);
-            font-weight: 800;
-            line-height: 1.05;
-            background: linear-gradient(180deg, #ffffff 0%, #fde68a 60%, #f59e0b 100%);
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-            filter: drop-shadow(0 4px 18px rgba(251, 191, 36, 0.45));
-        }
-
-        .countdown-label {
-            display: block;
-            margin-top: 1vh;
-            font-size: clamp(11px, 1.1vw, 19px);
-            font-weight: 700;
-            letter-spacing: 0.15em;
-            text-transform: uppercase;
-            color: rgba(254, 243, 199, 0.78);
-        }
-
-        .tv-layout.locked {
-            opacity: 0;
-            pointer-events: none;
-        }
-
-        .tv-layout {
-            transition: opacity 1.2s ease;
-        }
-
-        @media (max-width: 900px) {
-            .top-header {
-                flex-wrap: wrap;
-                justify-content: center;
-                border-radius: 24px;
-                padding: 1vh 3vw;
-            }
-            .main-stage {
-                grid-template-columns: 1fr;
-                text-align: center;
-                gap: 2vh;
-            }
-            .greeting-block {
-                align-items: center;
-            }
-            .cinema-card {
-                height: 42vh;
-            }
-        }
-    </style>
+    /* Модалка поиска по номеру */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.7);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      z-index: 50;
+    }
+    .modal-backdrop.open { display: flex; }
+    .modal {
+      background: var(--surface);
+      border-radius: 20px;
+      padding: 22px;
+      width: 100%;
+      max-width: 380px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+    .modal h3 { font-size: 19px; }
+  </style>
 </head>
 <body>
 
-    <!-- Фоновое королевское свечение -->
-    <div class="royal-aura aura-gold"></div>
-    <div class="royal-aura aura-rose"></div>
+  <!-- 1. ЭКРАН ВХОДА ПО СМС -->
+  <div id="authScreen" class="screen active">
+    <div class="auth-container">
+      <div class="logo-box">N</div>
+      <div class="auth-title">NoxCool</div>
+      <div class="auth-sub">Введи свой номер телефона — на него придёт настоящее СМС с кодом подтверждения.</div>
 
-    <!-- Полноэкранный Canvas для салютов и золотого боке -->
-    <canvas id="fireworksCanvas"></canvas>
+      <div id="stepPhone" class="input-group">
+        <label>Номер телефона (с кодом страны)</label>
+        <input type="tel" id="phoneInput" placeholder="+79991234567" autocomplete="tel" />
+        <input type="text" id="nameInput" placeholder="Твоё имя в NoxCool (например, Макс)" />
+        <div id="recaptcha-container"></div>
+        <button id="sendSmsBtn" class="btn">Получить код в СМС</button>
+      </div>
 
-    <!-- Скрытый HTML5 аудиоплеер для песни «Барбарики — С днём рождения» (плюс с вокалом) -->
-    <audio id="bgMusic" loop playsinline preload="auto"></audio>
+      <div id="stepCode" class="input-group" style="display:none;">
+        <label>Код из СМС (6 цифр)</label>
+        <input type="number" id="codeInput" placeholder="123456" inputmode="numeric" />
+        <button id="verifyCodeBtn" class="btn">Войти в NoxCool</button>
+        <button id="backPhoneBtn" class="btn btn-ghost">Изменить номер</button>
+      </div>
 
-    <!-- Экран обратного отсчёта до 07:00 29 ноября 2026 года -->
-    <section class="countdown-screen" id="countdownScreen">
-        <div class="countdown-subtitle">✨ 29 ноября 2026 • 07:00 ✨</div>
-        <h2 class="countdown-title">До праздника осталось</h2>
-        <div class="countdown-boxes" id="countdownBoxes" title="Двойной клик для предпросмотра праздника">
-            <div class="countdown-box">
-                <span class="countdown-num" id="cdDays">00</span>
-                <span class="countdown-label">дней</span>
-            </div>
-            <div class="countdown-box">
-                <span class="countdown-num" id="cdHours">00</span>
-                <span class="countdown-label">часов</span>
-            </div>
-            <div class="countdown-box">
-                <span class="countdown-num" id="cdMinutes">00</span>
-                <span class="countdown-label">минут</span>
-            </div>
-            <div class="countdown-box">
-                <span class="countdown-num" id="cdSeconds">00</span>
-                <span class="countdown-label">секунд</span>
-            </div>
+      <div id="authError" class="error-text"></div>
+    </div>
+  </div>
+
+  <!-- 2. ЭКРАН СПИСКА ЧАТОВ -->
+  <div id="chatsScreen" class="screen">
+    <div class="header">
+      <div>
+        <div class="header-title">NoxCool</div>
+        <div id="myProfileSub" style="font-size:12px; color:var(--text-muted);"></div>
+      </div>
+      <div style="display:flex; gap:8px;">
+        <button id="newChatBtn" class="icon-btn" title="Найти по номеру">+</button>
+        <button id="logoutBtn" class="icon-btn" style="font-size:14px;" title="Выйти">Выход</button>
+      </div>
+    </div>
+
+    <div id="pushBanner" class="push-banner">
+      <span>Включи уведомления, чтобы сообщения приходили на экран iPhone</span>
+      <button id="enablePushBtn">Включить</button>
+    </div>
+
+    <div id="chatList" class="chat-list">
+      <div class="empty-state">Загрузка чатов...</div>
+    </div>
+  </div>
+
+  <!-- 3. ЭКРАН ДИАЛОГА -->
+  <div id="roomScreen" class="screen">
+    <div class="header">
+      <div style="display:flex; align-items:center; gap:10px; min-width:0;">
+        <button id="backChatsBtn" class="icon-btn" style="font-size:18px;">←</button>
+        <div style="min-width:0;">
+          <div id="roomTitle" class="header-title" style="font-size:17px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">Чат</div>
+          <div id="roomSub" style="font-size:12px; color:var(--success);">в сети</div>
         </div>
-    </section>
+      </div>
+    </div>
 
-    <!-- Основная телевизионная сцена 16:9 -->
-    <main class="tv-layout locked" id="tvLayout">
+    <div id="messagesArea" class="messages-area"></div>
 
-        <!-- Верхняя панель -->
-        <header class="top-header">
-            <div class="date-glow-badge">✨ 29 НОЯБРЯ ✨</div>
-            <div class="clock-group">
-                <span class="live-date-sub" id="liveDateText">29 ноября</span>
-                <span class="live-clock" id="liveClock">00:00:00</span>
+    <form id="messageForm" class="composer">
+      <input type="text" id="messageInput" placeholder="Сообщение..." autocomplete="off" />
+      <button type="submit" class="send-btn">➤</button>
+    </form>
+  </div>
+
+  <!-- МОДАЛКА: НАЙТИ ПОЛЬЗОВАТЕЛЯ ПО НОМЕРУ -->
+  <div id="searchModal" class="modal-backdrop">
+    <div class="modal">
+      <h3>Новый чат по номеру</h3>
+      <p style="font-size:13px; color:var(--text-muted);">Введи номер телефона друга, который уже зарегистрировался в NoxCool:</p>
+      <input type="tel" id="searchPhoneInput" placeholder="+79991234567" />
+      <div id="searchError" class="error-text"></div>
+      <div style="display:flex; gap:8px;">
+        <button id="cancelSearchBtn" class="btn btn-ghost">Отмена</button>
+        <button id="startChatBtn" class="btn">Написать</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ПОДКЛЮЧЕНИЕ FIREBASE (MODULAR SDK) -->
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js";
+    import {
+      getAuth,
+      RecaptchaVerifier,
+      signInWithPhoneNumber,
+      onAuthStateChanged,
+      signOut
+    } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js";
+    import {
+      getFirestore,
+      doc,
+      setDoc,
+      getDoc,
+      getDocs,
+      collection,
+      query,
+      where,
+      orderBy,
+      addDoc,
+      onSnapshot,
+      serverTimestamp
+    } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js";
+
+    // =========================================================================
+    // ВСТАВЬ СЮДА СВОЙ firebaseConfig ИЗ КОНСОЛИ FIREBASE (Project Settings -> </>)
+    // =========================================================================
+    const firebaseConfig = {
+      apiKey: "ВСТАВЬ_СВОЙ_API_KEY",
+      authDomain: "ВСТАВЬ_СВОЙ_PROJECT_ID.firebaseapp.com",
+      projectId: "ВСТАВЬ_СВОЙ_PROJECT_ID",
+      storageBucket: "ВСТАВЬ_СВОЙ_PROJECT_ID.appspot.com",
+      messagingSenderId: "ВСТАВЬ_СВОЙ_SENDER_ID",
+      appId: "ВСТАВЬ_СВОЙ_APP_ID"
+    };
+    // =========================================================================
+
+    const app = initializeApp(firebaseConfig);
+    const auth = getAuth(app);
+    auth.languageCode = "ru";
+    const db = getFirestore(app);
+
+    // Регистрация Service Worker для iPhone PWA
+    if ("serviceWorker" in navigator) {
+      navigator.serviceWorker.register("./sw.js").catch(() => {});
+    }
+
+    // Элементы DOM
+    const screens = {
+      auth: document.getElementById("authScreen"),
+      chats: document.getElementById("chatsScreen"),
+      room: document.getElementById("roomScreen")
+    };
+    const showScreen = (name) => {
+      Object.values(screens).forEach(s => s.classList.remove("active"));
+      screens[name].classList.add("active");
+    };
+
+    const phoneInput = document.getElementById("phoneInput");
+    const nameInput = document.getElementById("nameInput");
+    const codeInput = document.getElementById("codeInput");
+    const sendSmsBtn = document.getElementById("sendSmsBtn");
+    const verifyCodeBtn = document.getElementById("verifyCodeBtn");
+    const backPhoneBtn = document.getElementById("backPhoneBtn");
+    const authError = document.getElementById("authError");
+    const stepPhone = document.getElementById("stepPhone");
+    const stepCode = document.getElementById("stepCode");
+
+    let confirmationResult = null;
+    let currentUser = null;
+    let currentChatId = null;
+    let unsubChats = null;
+    let unsubMessages = null;
+    let lastKnownMsgIds = new Set();
+
+    // Проверка разрешения уведомлений на iPhone
+    const pushBanner = document.getElementById("pushBanner");
+    const enablePushBtn = document.getElementById("enablePushBtn");
+    if ("Notification" in window && Notification.permission === "default") {
+      pushBanner.classList.add("show");
+    }
+    enablePushBtn.onclick = async () => {
+      const perm = await Notification.requestPermission();
+      if (perm === "granted") {
+        pushBanner.classList.remove("show");
+        new Notification("NoxCool", { body: "Уведомления успешно включены!" });
+      }
+    };
+
+    // Нормализация номера телефона (+79991234567)
+    function normalizePhone(raw) {
+      let digits = raw.replace(/\D/g, "");
+      if (digits.startsWith("8") && digits.length === 11) {
+        digits = "7" + digits.slice(1);
+      }
+      return "+" + digits;
+    }
+
+    // Инициализация невидимой reCAPTCHA для отправки СМС
+    window.recaptchaVerifier = new RecaptchaVerifier(auth, "recaptcha-container", {
+      size: "invisible"
+    });
+
+    // Шаг 1: Отправка реального СМС
+    sendSmsBtn.onclick = async () => {
+      authError.textContent = "";
+      const phone = normalizePhone(phoneInput.value.trim());
+      if (phone.length < 11) {
+        authError.textContent = "Введи корректный номер с кодом страны (например, +79991234567)";
+        return;
+      }
+      sendSmsBtn.disabled = true;
+      sendSmsBtn.textContent = "Отправляем СМС...";
+      try {
+        confirmationResult = await signInWithPhoneNumber(auth, phone, window.recaptchaVerifier);
+        stepPhone.style.display = "none";
+        stepCode.style.display = "flex";
+      } catch (err) {
+        authError.textContent = "Ошибка СМС: " + err.message;
+      } finally {
+        sendSmsBtn.disabled = false;
+        sendSmsBtn.textContent = "Получить код в СМС";
+      }
+    };
+
+    // Шаг 2: Проверка кода из СМС
+    verifyCodeBtn.onclick = async () => {
+      authError.textContent = "";
+      const code = codeInput.value.trim();
+      if (code.length < 6) {
+        authError.textContent = "Введи 6-значный код из СМС";
+        return;
+      }
+      verifyCodeBtn.disabled = true;
+      verifyCodeBtn.textContent = "Проверяем...";
+      try {
+        const result = await confirmationResult.confirm(code);
+        const user = result.user;
+        const displayName = nameInput.value.trim() || user.phoneNumber;
+        // Сохраняем профиль пользователя в Firestore, чтобы его можно было найти по номеру
+        await setDoc(doc(db, "users", user.uid), {
+          uid: user.uid,
+          phone: user.phoneNumber,
+          name: displayName,
+          updatedAt: serverTimestamp()
+        }, { merge: true });
+      } catch (err) {
+        authError.textContent = "Неверный код: " + err.message;
+      } finally {
+        verifyCodeBtn.disabled = false;
+        verifyCodeBtn.textContent = "Войти в NoxCool";
+      }
+    };
+
+    backPhoneBtn.onclick = () => {
+      stepCode.style.display = "none";
+      stepPhone.style.display = "flex";
+      authError.textContent = "";
+    };
+
+    // Отслеживание состояния входа
+    onAuthStateChanged(auth, async (user) => {
+      if (user) {
+        currentUser = user;
+        const userSnap = await getDoc(doc(db, "users", user.uid));
+        const profile = userSnap.exists() ? userSnap.data() : { name: user.phoneNumber, phone: user.phoneNumber };
+        document.getElementById("myProfileSub").textContent = `${profile.name} (${profile.phone})`;
+        showScreen("chats");
+        listenMyChats();
+      } else {
+        currentUser = null;
+        if (unsubChats) unsubChats();
+        if (unsubMessages) unsubMessages();
+        showScreen("auth");
+      }
+    });
+
+    document.getElementById("logoutBtn").onclick = () => signOut(auth);
+
+    // Загрузка списка реальных чатов из Firestore
+    function listenMyChats() {
+      const q = query(
+        collection(db, "chats"),
+        where("participants", "array-contains", currentUser.uid)
+      );
+
+      unsubChats = onSnapshot(q, (snapshot) => {
+        const chatList = document.getElementById("chatList");
+        if (snapshot.empty) {
+          chatList.innerHTML = `<div class="empty-state">У тебя пока нет чатов.<br>Нажми <b>+</b> вверху, чтобы найти друга по номеру телефона!</div>`;
+          return;
+        }
+
+        const chats = [];
+        snapshot.forEach(docSnap => chats.push({ id: docSnap.id, ...docSnap.data() }));
+        chats.sort((a, b) => (b.updatedAt?.seconds || 0) - (a.updatedAt?.seconds || 0));
+
+        chatList.innerHTML = "";
+        chats.forEach(chat => {
+          const peerUid = chat.participants.find(id => id !== currentUser.uid);
+          const peerInfo = (chat.participantInfo && chat.participantInfo[peerUid]) || { name: "Пользователь", phone: "" };
+          const timeStr = chat.updatedAt
+            ? new Date(chat.updatedAt.seconds * 1000).toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" })
+            : "";
+
+          // Уведомление при новом входящем сообщении
+          if (chat.lastSenderId && chat.lastSenderId !== currentUser.uid && chat.lastMsgId && !lastKnownMsgIds.has(chat.lastMsgId)) {
+            lastKnownMsgIds.add(chat.lastMsgId);
+            if ("Notification" in window && Notification.permission === "granted" && document.hidden) {
+              navigator.serviceWorker.ready.then(reg => {
+                reg.showNotification(peerInfo.name, {
+                  body: chat.lastMessage || "Новое сообщение",
+                  icon: "https://cdn-icons-png.flaticon.com/512/1041/1041916.png"
+                });
+              });
+            }
+          }
+
+          const item = document.createElement("div");
+          item.className = "chat-item";
+          item.innerHTML = `
+            <div class="avatar">${peerInfo.name.slice(0, 1).toUpperCase()}</div>
+            <div class="chat-info">
+              <div class="chat-top">
+                <div class="chat-name">${peerInfo.name}</div>
+                <div class="chat-time">${timeStr}</div>
+              </div>
+              <div class="chat-last">${chat.lastMessage || "Нет сообщений"}</div>
             </div>
-        </header>
-
-        <!-- Центральная сцена -->
-        <section class="main-stage">
-
-            <!-- Левая колонка: поздравление -->
-            <div class="greeting-block">
-                <div class="hero-kicker">💐 С ПРАЗДНИКОМ!</div>
-                <h1 class="hero-main-heading">С Днём Рождения,<br>Мама!</h1>
-                <div class="gold-line"></div>
-                <p class="hero-subtext">
-                    Пусть каждый твой день будет наполнен <strong>светом, радостью и теплом</strong>.
-                    Крепкого здоровья, душевного спокойствия, счастливых улыбок и исполнения самых заветных желаний!
-                </p>
-            </div>
-
-            <!-- Правая колонка: портретное слайд-шоу из 7 реальных фотографий -->
-            <div class="cinema-stage-wrapper">
-                <div class="cinema-card" id="cinemaCard">
-                    <div class="cinema-caption-bar">
-                        <div class="cinema-caption-text" id="cinemaCaption">Самая нежная и прекрасная Мама ❤️</div>
-                        <div class="cinema-dots" id="cinemaDots"></div>
-                    </div>
-                </div>
-            </div>
-
-        </section>
-    </main>
-
-    <script>
-        /**
-         * 1. ГЛОБАЛЬНОЕ СОСТОЯНИЕ И ЗАЩИТА ОТ ДУБЛИРОВАНИЯ ЗВУКА В ПРЕДПРОСМОТРЕ
-         */
-        let celebrationStarted = false;
-        let fireworksIntervalId = null;
-        let slideshowIntervalId = null;
-        let isAudioPlaying = false;
-        let isAudioLoading = false;
-
-        const instanceId = `${Date.now()}_${Math.random()}`;
-        const bgMusic = document.getElementById('bgMusic');
-
-        function stopAudioCompletely() {
-            isAudioPlaying = false;
-            try {
-                bgMusic.pause();
-            } catch (e) {}
-        }
-
-        // Останавливаем фоновую вкладку/фрейм при открытии полноэкранного режима
-        let syncChannel = null;
-        try {
-            syncChannel = new BroadcastChannel('mom_birthday_audio_sync');
-            syncChannel.onmessage = (e) => {
-                if (e.data && e.data.type === 'CLAIM_AUDIO' && e.data.sender !== instanceId) {
-                    stopAudioCompletely();
-                }
-            };
-        } catch (e) {}
-
-        window.addEventListener('storage', (e) => {
-            if (e.key === 'mom_birthday_active_audio' && e.newValue && e.newValue !== instanceId) {
-                stopAudioCompletely();
-            }
+          `;
+          item.onclick = () => openChat(chat.id, peerInfo);
+          chatList.appendChild(item);
         });
+      });
+    }
 
-        function claimExclusiveAudio() {
-            try {
-                localStorage.setItem('mom_birthday_active_audio', instanceId);
-            } catch (e) {}
-            if (syncChannel) {
-                try {
-                    syncChannel.postMessage({ type: 'CLAIM_AUDIO', sender: instanceId });
-                } catch (e) {}
-            }
-        }
+    // Поиск собеседника по номеру телефона
+    const searchModal = document.getElementById("searchModal");
+    const searchPhoneInput = document.getElementById("searchPhoneInput");
+    const searchError = document.getElementById("searchError");
 
-        /**
-         * 2. ЧАСЫ РЕАЛЬНОГО ВРЕМЕНИ И АВТОСКРЫТИЕ КУРСОРА НА ТВ
-         */
-        const liveClockEl = document.getElementById('liveClock');
-        const liveDateTextEl = document.getElementById('liveDateText');
-        const monthsGenitive = [
-            'января', 'февраля', 'марта', 'апреля', 'мая', 'июня',
-            'июля', 'августа', 'сентября', 'октября', 'ноября', 'декабря'
-        ];
+    document.getElementById("newChatBtn").onclick = () => {
+      searchError.textContent = "";
+      searchPhoneInput.value = "";
+      searchModal.classList.add("open");
+    };
+    document.getElementById("cancelSearchBtn").onclick = () => searchModal.classList.remove("open");
 
-        function updateLiveClock() {
-            const now = new Date();
-            const hh = String(now.getHours()).padStart(2, '0');
-            const mm = String(now.getMinutes()).padStart(2, '0');
-            const ss = String(now.getSeconds()).padStart(2, '0');
-            liveClockEl.textContent = `${hh}:${mm}:${ss}`;
-            liveDateTextEl.textContent = `${now.getDate()} ${monthsGenitive[now.getMonth()]}`;
-        }
-        updateLiveClock();
-        setInterval(updateLiveClock, 1000);
+    document.getElementById("startChatBtn").onclick = async () => {
+      searchError.textContent = "";
+      const targetPhone = normalizePhone(searchPhoneInput.value.trim());
+      if (targetPhone === currentUser.phoneNumber) {
+        searchError.textContent = "Нельзя создать чат с самим собой";
+        return;
+      }
 
-        let idleCursorTimer = null;
-        function resetCursorIdle() {
-            document.body.classList.remove('tv-idle');
-            clearTimeout(idleCursorTimer);
-            idleCursorTimer = setTimeout(() => {
-                document.body.classList.add('tv-idle');
-            }, 2500);
-        }
-        resetCursorIdle();
-        ['mousemove', 'keydown', 'touchstart', 'click'].forEach((evt) => {
-            window.addEventListener(evt, resetCursorIdle, { passive: true });
+      const usersQ = query(collection(db, "users"), where("phone", "==", targetPhone));
+      const snap = await getDocs(usersQ);
+
+      if (snap.empty) {
+        searchError.textContent = "Пользователь с таким номером ещё не вошёл в NoxCool";
+        return;
+      }
+
+      const peerDoc = snap.docs[0].data();
+      const mySnap = await getDoc(doc(db, "users", currentUser.uid));
+      const myDoc = mySnap.data();
+
+      // Единый ID чата для двух пользователей
+      const chatId = [currentUser.uid, peerDoc.uid].sort().join("_");
+      await setDoc(doc(db, "chats", chatId), {
+        participants: [currentUser.uid, peerDoc.uid],
+        participantInfo: {
+          [currentUser.uid]: { name: myDoc.name, phone: myDoc.phone },
+          [peerDoc.uid]: { name: peerDoc.name, phone: peerDoc.phone }
+        },
+        updatedAt: serverTimestamp()
+      }, { merge: true });
+
+      searchModal.classList.remove("open");
+      openChat(chatId, peerDoc);
+    };
+
+    // Открытие комнаты чата и подписка на сообщения в реальном времени
+    function openChat(chatId, peerInfo) {
+      currentChatId = chatId;
+      document.getElementById("roomTitle").textContent = peerInfo.name;
+      document.getElementById("roomSub").textContent = peerInfo.phone;
+      showScreen("room");
+
+      if (unsubMessages) unsubMessages();
+      const msgQ = query(
+        collection(db, "chats", chatId, "messages"),
+        orderBy("createdAt", "asc")
+      );
+
+      unsubMessages = onSnapshot(msgQ, (snap) => {
+        const area = document.getElementById("messagesArea");
+        area.innerHTML = "";
+        snap.forEach(mDoc => {
+          const m = mDoc.data();
+          const isOut = m.senderId === currentUser.uid;
+          const time = m.createdAt
+            ? new Date(m.createdAt.seconds * 1000).toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" })
+            : "...";
+
+          const div = document.createElement("div");
+          div.className = `msg ${isOut ? "out" : "in"}`;
+          div.innerHTML = `
+            <div>${escapeHtml(m.text)}</div>
+            <div class="msg-meta">${time}</div>
+          `;
+          area.appendChild(div);
         });
+        area.scrollTop = area.scrollHeight;
+      });
+    }
 
-        /**
-         * 3. ПОРТРЕТНОЕ СЛАЙД-ШОУ ИЗ 7 ФОТОГРАФИЙ
-         */
-        const userPhotoUrls = [
-            'https://i.oneme.ru/i?r=B09HQN0Qr3SEKX3_pN1n4RHYKqg9IS_Nqqwz3NBmBc_f76aqA3neCd-KhVxifRGflhsO18qKN9J1n2h-XLBRNzC9RQVpRlMWxvJk1syF2BU&expires=1795955878091&fn=w_320',
-            'https://i.oneme.ru/i?r=B09HQN0Qr3SEKX3_pN1QQE24uICiODfxB_myLIJXjlcs5zO_QygqGMZp7BaoIoGvkgotCAuvAII6VgsYjjQ_Y_8ICVzcsRsIKCpDEXlWYaQ&expires=1795953990956&fn=w_320',
-            'https://i.oneme.ru/i?r=B09HQN0Qr3SEKX3_pN2prRaOe5gBE8Lhb8FWMiqrY6s_ABaIH6aI3petTYLbCQaW--jQxZWUMBNpY8mEFQqdwVxmS7l3pN_DX1XmHgOq6z0&expires=1795951343401&fn=w_320',
-            'https://i.oneme.ru/i?r=B09HQN0Qr3SEKX3_pN1FabjL4VsDKPYok5qcJBFDpQJ9_rbXxyxFoMEaxPgXez4UF1CYo9Etw5j-C8X5_GBXK9zyZImQwKB7ZyOsq568Cfc&expires=1795949341638&fn=w_320',
-            'https://i.oneme.ru/i?r=B09HQN0Qr3SEKX3_pN0wZNS4CTadKf0fc8n8tovPftpHrWtZZ8UGRZ7yjfYB-FoVaRiZS8d7sAsJXHYFFosn0Smvkg1MORzSw1UNrmYeiak&expires=1795948900142&fn=w_320',
-            'https://i.oneme.ru/i?r=B09HQN0Qr3SEKX3_pN03b4DJ-Uyy64yHSN7gB71bVaIBZK7pGEdiSGPel38bFHtVT53-8XC4sLAX7hcfM7HozS3QjNwAP68nHLty0-gaHFg&expires=1795962325894&fn=w_320',
-            'https://i.oneme.ru/i?r=B09HQN0Qr3SEKX3_pN3UUCUvh_i7OEcVsfX0Wlm1iHNvH-TI1IrQJALW2Uf4F_frrYX-2kROiYRC034O9qHG22SFcz-WaWYEensuuT7b_d0&expires=1795964347838&fn=w_320'
-        ];
+    document.getElementById("backChatsBtn").onclick = () => {
+      if (unsubMessages) unsubMessages();
+      currentChatId = null;
+      showScreen("chats");
+    };
 
-        const photoCaptions = [
-            'Самая нежная и прекрасная Мама ❤️',
-            'Твоя улыбка согревает сильнее солнца ✨',
-            'Пусть каждый день дарит радость и вдохновение 🌸',
-            'Бесконечного счастья, здоровья и гармонии 💐',
-            'Самая любимая, добрая и родная 💖',
-            'Пусть сбываются все самые светлые мечты 🌟',
-            'С Днём Рождения, дорогая Мамочка! 🎉'
-        ];
+    // Отправка сообщения в Firestore
+    document.getElementById("messageForm").onsubmit = async (e) => {
+      e.preventDefault();
+      const input = document.getElementById("messageInput");
+      const text = input.value.trim();
+      if (!text || !currentChatId) return;
+      input.value = "";
 
-        const cinemaCard = document.getElementById('cinemaCard');
-        const cinemaCaptionEl = document.getElementById('cinemaCaption');
-        const cinemaDotsEl = document.getElementById('cinemaDots');
-        const slideElements = [];
-        const dotElements = [];
-        let currentSlideIndex = 0;
+      const msgRef = await addDoc(collection(db, "chats", currentChatId, "messages"), {
+        senderId: currentUser.uid,
+        text: text,
+        createdAt: serverTimestamp()
+      });
 
-        userPhotoUrls.forEach((url, index) => {
-            const slide = document.createElement('div');
-            slide.className = 'cinema-slide' + (index === 0 ? ' active' : '');
+      await setDoc(doc(db, "chats", currentChatId), {
+        lastMessage: text,
+        lastSenderId: currentUser.uid,
+        lastMsgId: msgRef.id,
+        updatedAt: serverTimestamp()
+      }, { merge: true });
+    };
 
-            const bgImg = document.createElement('img');
-            bgImg.className = 'slide-ambient-bg';
-            bgImg.src = url;
-            bgImg.alt = '';
-            bgImg.referrerPolicy = 'no-referrer';
-
-            const mainImg = document.createElement('img');
-            mainImg.className = 'slide-main-photo';
-            mainImg.src = url;
-            mainImg.alt = `Фото ${index + 1}`;
-            mainImg.referrerPolicy = 'no-referrer';
-
-            slide.appendChild(bgImg);
-            slide.appendChild(mainImg);
-            cinemaCard.insertBefore(slide, cinemaCard.firstChild);
-            slideElements.push(slide);
-
-            const dot = document.createElement('span');
-            dot.className = 'cinema-dot' + (index === 0 ? ' active' : '');
-            cinemaDotsEl.appendChild(dot);
-            dotElements.push(dot);
-        });
-
-        function showSlide(nextIndex) {
-            if (!slideElements.length) return;
-            slideElements[currentSlideIndex].classList.remove('active');
-            dotElements[currentSlideIndex].classList.remove('active');
-            currentSlideIndex = nextIndex % slideElements.length;
-            slideElements[currentSlideIndex].classList.add('active');
-            dotElements[currentSlideIndex].classList.add('active');
-            cinemaCaptionEl.textContent = photoCaptions[currentSlideIndex % photoCaptions.length];
-        }
-
-        function startSlideshow() {
-            if (slideshowIntervalId) return;
-            slideshowIntervalId = setInterval(() => {
-                showSlide(currentSlideIndex + 1);
-            }, 4600);
-        }
-
-        /**
-         * 4. АУДИОПЛЕЕР ПЕСНИ «БАРБАРИКИ — С ДНЁМ РОЖДЕНИЯ» (ПЛЮС С ВОКАЛОМ)
-         */
-        function detachUnlockListeners() {
-            ['click', 'touchstart', 'keydown'].forEach((evt) => {
-                window.removeEventListener(evt, unlockAudioOnInteraction);
-            });
-        }
-
-        function unlockAudioOnInteraction() {
-            if (celebrationStarted && !isAudioPlaying) {
-                tryPlayBgMusic();
-            }
-        }
-
-        ['click', 'touchstart', 'keydown'].forEach((evt) => {
-            window.addEventListener(evt, unlockAudioOnInteraction, { passive: true });
-        });
-
-        async function resolveBarbarikiTrackUrl() {
-            try {
-                const localResp = await fetch('barbariki.mp3', { method: 'HEAD' });
-                if (localResp.ok) return 'barbariki.mp3';
-            } catch (e) {}
-
-            try {
-                const query = encodeURIComponent('Барбарики С днем рождения');
-                const resp = await fetch(`https://itunes.apple.com/search?term=${query}&entity=song&limit=10`);
-                const data = await resp.json();
-                if (data && Array.isArray(data.results)) {
-                    const vocalTrack = data.results.find((item) => {
-                        const title = (item.trackName || '').toLowerCase();
-                        return item.previewUrl &&
-                            !title.includes('минус') &&
-                            !title.includes('караоке') &&
-                            !title.includes('instrumental');
-                    }) || data.results.find((item) => Boolean(item.previewUrl));
-
-                    if (vocalTrack && vocalTrack.previewUrl) {
-                        return vocalTrack.previewUrl;
-                    }
-                }
-            } catch (e) {}
-
-            return 'barbariki.mp3';
-        }
-
-        async function tryPlayBgMusic() {
-            if (isAudioPlaying || isAudioLoading) return;
-            isAudioLoading = true;
-            try {
-                claimExclusiveAudio();
-                if (!bgMusic.src) {
-                    const trackUrl = await resolveBarbarikiTrackUrl();
-                    bgMusic.src = trackUrl;
-                }
-                bgMusic.volume = 0.9;
-                await bgMusic.play();
-                isAudioPlaying = true;
-                detachUnlockListeners();
-            } catch (e) {
-                // Если браузер ТВ ждёт нажатия на пульт, звук запустится при первом взаимодействии
-            } finally {
-                isAudioLoading = false;
-            }
-        }
-
-        /**
-         * 5. ПРАЗДНИЧНЫЕ САЛЮТЫ И ЗОЛОТОЕ БОКЕ НА CANVAS (ОПТИМИЗИРОВАНО ДЛЯ SMART TV)
-         */
-        const canvas = document.getElementById('fireworksCanvas');
-        const ctx = canvas.getContext('2d', { alpha: true });
-        let cw = 0;
-        let ch = 0;
-
-        function resizeCanvas() {
-            // Ограничиваем разрешение canvas для плавной работы на 4K Smart TV
-            const maxW = 1280;
-            const scale = window.innerWidth > maxW ? maxW / window.innerWidth : 1;
-            cw = canvas.width = Math.floor(window.innerWidth * scale);
-            ch = canvas.height = Math.floor(window.innerHeight * scale);
-        }
-        resizeCanvas();
-        window.addEventListener('resize', resizeCanvas);
-
-        const fireworkRockets = [];
-        const fireworkParticles = [];
-        const goldBokeh = [];
-
-        const fireworkColors = [
-            '#fde68a', '#fbbf24', '#f59e0b',
-            '#f472b6', '#ec4899', '#fb7185',
-            '#c084fc', '#a855f7', '#fef3c7'
-        ];
-
-        for (let i = 0; i < 28; i++) {
-            goldBokeh.push({
-                x: Math.random() * cw,
-                y: Math.random() * ch,
-                r: Math.random() * 3.5 + 1.2,
-                vx: (Math.random() - 0.5) * 0.25,
-                vy: -(Math.random() * 0.4 + 0.12),
-                alpha: Math.random() * 0.45 + 0.15,
-                phase: Math.random() * Math.PI * 2,
-                speed: Math.random() * 0.018 + 0.008
-            });
-        }
-
-        class FireworkRocket {
-            constructor() {
-                this.x = cw * (0.1 + Math.random() * 0.8);
-                this.y = ch + 8;
-                this.targetX = this.x + (Math.random() - 0.5) * (cw * 0.2);
-                this.targetY = ch * (0.12 + Math.random() * 0.38);
-                const angle = Math.atan2(this.targetY - this.y, this.targetX - this.x);
-                const speed = 7 + Math.random() * 2.5;
-                this.vx = Math.cos(angle) * speed;
-                this.vy = Math.sin(angle) * speed;
-                this.color = fireworkColors[Math.floor(Math.random() * fireworkColors.length)];
-                this.prevX = this.x;
-                this.prevY = this.y;
-            }
-
-            update(idx) {
-                this.prevX = this.x;
-                this.prevY = this.y;
-                this.x += this.vx;
-                this.y += this.vy;
-                this.vy += 0.035;
-
-                if (this.y <= this.targetY || this.vy >= -1.0) {
-                    this.explode();
-                    fireworkRockets.splice(idx, 1);
-                }
-            }
-
-            explode() {
-                if (fireworkParticles.length > 260) return;
-                const count = 42 + Math.floor(Math.random() * 18);
-                const altColor = fireworkColors[Math.floor(Math.random() * fireworkColors.length)];
-                for (let i = 0; i < count; i++) {
-                    const angle = (Math.PI * 2 * i) / count + (Math.random() - 0.5) * 0.15;
-                    const speed = 1.4 + Math.random() * 4.8;
-                    const c = Math.random() > 0.32 ? this.color : altColor;
-                    fireworkParticles.push(new FireworkSpark(this.x, this.y, Math.cos(angle) * speed, Math.sin(angle) * speed, c));
-                }
-            }
-
-            draw() {
-                ctx.beginPath();
-                ctx.moveTo(this.prevX, this.prevY);
-                ctx.lineTo(this.x, this.y);
-                ctx.strokeStyle = this.color;
-                ctx.lineWidth = 2;
-                ctx.stroke();
-            }
-        }
-
-        class FireworkSpark {
-            constructor(x, y, vx, vy, color) {
-                this.x = x;
-                this.y = y;
-                this.vx = vx;
-                this.vy = vy;
-                this.color = color;
-                this.alpha = 1;
-                this.decay = 0.014 + Math.random() * 0.012;
-                this.size = 1.6 + Math.random() * 1.6;
-            }
-
-            update(idx) {
-                this.vx *= 0.96;
-                this.vy *= 0.96;
-                this.vy += 0.045;
-                this.x += this.vx;
-                this.y += this.vy;
-                this.alpha -= this.decay;
-
-                if (this.alpha <= 0) {
-                    fireworkParticles.splice(idx, 1);
-                }
-            }
-
-            draw() {
-                ctx.globalAlpha = Math.max(0, this.alpha);
-                ctx.fillStyle = this.color;
-                ctx.fillRect(this.x - this.size * 0.5, this.y - this.size * 0.5, this.size, this.size);
-            }
-        }
-
-        let lastFrameTime = 0;
-        function renderCanvasLoop(now) {
-            requestAnimationFrame(renderCanvasLoop);
-            // Ограничиваем отрисовку ~30 FPS, чтобы слабый процессор ТВ не грелся и не лагал
-            if (now - lastFrameTime < 32) return;
-            lastFrameTime = now;
-
-            ctx.clearRect(0, 0, cw, ch);
-
-            ctx.fillStyle = '#fde68a';
-            for (const b of goldBokeh) {
-                b.x += b.vx;
-                b.y += b.vy;
-                b.phase += b.speed;
-
-                if (b.y < -10) {
-                    b.y = ch + 10;
-                    b.x = Math.random() * cw;
-                }
-                if (b.x < -10) b.x = cw + 10;
-                if (b.x > cw + 10) b.x = -10;
-
-                ctx.globalAlpha = b.alpha * (0.65 + 0.35 * Math.sin(b.phase));
-                ctx.beginPath();
-                ctx.arc(b.x, b.y, b.r, 0, Math.PI * 2);
-                ctx.fill();
-            }
-
-            ctx.globalAlpha = 1;
-            for (let i = fireworkRockets.length - 1; i >= 0; i--) {
-                fireworkRockets[i].update(i);
-                if (fireworkRockets[i]) fireworkRockets[i].draw();
-            }
-
-            for (let i = fireworkParticles.length - 1; i >= 0; i--) {
-                fireworkParticles[i].update(i);
-                if (fireworkParticles[i]) fireworkParticles[i].draw();
-            }
-            ctx.globalAlpha = 1;
-        }
-
-        function startFireworks() {
-            if (fireworksIntervalId) return;
-            fireworksIntervalId = setInterval(() => {
-                if (fireworkRockets.length < 4) {
-                    fireworkRockets.push(new FireworkRocket());
-                }
-            }, 1350);
-
-            fireworkRockets.push(new FireworkRocket());
-            setTimeout(() => fireworkRockets.push(new FireworkRocket()), 350);
-        }
-
-        requestAnimationFrame(renderCanvasLoop);
-
-        /**
-         * 6. ОБРАТНЫЙ ОТСЧЁТ ДО 07:00:00 29 НОЯБРЯ 2026 ГОДА
-         */
-        const targetCelebrationTime = new Date(2026, 10, 29, 7, 0, 0, 0).getTime();
-        const countdownScreen = document.getElementById('countdownScreen');
-        const tvLayout = document.getElementById('tvLayout');
-        const cdDaysEl = document.getElementById('cdDays');
-        const cdHoursEl = document.getElementById('cdHours');
-        const cdMinutesEl = document.getElementById('cdMinutes');
-        const cdSecondsEl = document.getElementById('cdSeconds');
-
-        function triggerCelebration() {
-            if (celebrationStarted) return;
-            celebrationStarted = true;
-            countdownScreen.classList.add('hidden');
-            tvLayout.classList.remove('locked');
-            startSlideshow();
-            startFireworks();
-            tryPlayBgMusic();
-        }
-
-        function updateCountdown() {
-            if (celebrationStarted) return;
-            const now = Date.now();
-            const diff = targetCelebrationTime - now;
-
-            if (diff <= 0) {
-                triggerCelebration();
-                return;
-            }
-
-            const totalSeconds = Math.floor(diff / 1000);
-            const days = Math.floor(totalSeconds / 86400);
-            const hours = Math.floor((totalSeconds % 86400) / 3600);
-            const minutes = Math.floor((totalSeconds % 3600) / 60);
-            const seconds = totalSeconds % 60;
-
-            cdDaysEl.textContent = String(days).padStart(2, '0');
-            cdHoursEl.textContent = String(hours).padStart(2, '0');
-            cdMinutesEl.textContent = String(minutes).padStart(2, '0');
-            cdSecondsEl.textContent = String(seconds).padStart(2, '0');
-        }
-
-        // Двойной клик по таймеру позволяет мгновенно проверить сам праздник в предпросмотре
-        document.getElementById('countdownBoxes').addEventListener('dblclick', () => {
-            triggerCelebration();
-        });
-
-        updateCountdown();
-        setInterval(updateCountdown, 250);
-    </script>
+    function escapeHtml(str) {
+      return str.replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+    }
+  </script>
 </body>
 </html>
