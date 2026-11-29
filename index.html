@@ -3420,6 +3420,8 @@
     }
 
     function showIncomingCallUI(callId, callData) {
+      if (activeCallDocId && activeCallDocId !== callId) return;
+
       activeCallDocId = callId;
       stopCallTimer();
       syncSelfCardAvatar();
@@ -3444,7 +3446,19 @@
 
       if (unsubActiveCall) unsubActiveCall();
       unsubActiveCall = onSnapshot(doc(db, "calls", callId), (docSnap) => {
-        if (!docSnap.exists() || docSnap.data().status === "ended") cleanupCall();
+        if (!docSnap.exists()) {
+          cleanupCall();
+          return;
+        }
+        const latest = docSnap.data();
+        if (latest.status === "ended") {
+          cleanupCall();
+          return;
+        }
+        // Если звонок приняли на другом устройстве того же аккаунта, закрываем входящее окно здесь
+        if (latest.status === "connected" && acceptCallBtn.style.display === "flex") {
+          cleanupCall();
+        }
       });
     }
 
