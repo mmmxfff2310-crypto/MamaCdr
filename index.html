@@ -3197,7 +3197,7 @@
     }
 
     function startCallTimer() {
-      stopCallTimer();
+      if (callTimerInterval) return;
       isCallConnected = true;
       callElapsedSec = 0;
       updateCallStatusLabel();
@@ -3211,6 +3211,7 @@
       if (callTimerInterval) { clearInterval(callTimerInterval); callTimerInterval = null; }
       callElapsedSec = 0;
       isCallConnected = false;
+      updateCallStatusLabel();
     }
 
     function attachRemoteMedia() {
@@ -3238,6 +3239,57 @@
         remoteAudio.volume = 1.0;
         remoteAudio.play().catch(() => {});
       }
+    }
+
+    function bindCallConnectionState(callRef, isCaller) {
+      if (!pc) return;
+      const checkConnected = () => {
+        if (!pc) return;
+        const st = pc.connectionState;
+        const ice = pc.iceConnectionState;
+        if (st === "connected" || ice === "connected" || ice === "completed") {
+          soundFX.stop();
+          acceptCallBtn.style.display = "none";
+          startCallTimer();
+        } else if (st === "failed" || st === "closed") {
+          cleanupCall();
+        }
+      };
+      pc.onconnectionstatechange = checkConnected;
+      pc.oniceconnectionstatechange = checkConnected;
+
+      if (unsubActiveCall) unsubActiveCall();
+      unsubActiveCall = onSnapshot(callRef, async (snapshot) => {
+        const data = snapshot.data();
+        if (!data || !pc) return;
+        if (data.status === "ended") {
+          cleanupCall();
+          return;
+        }
+        if (data.status === "connected") {
+          soundFX.stop();
+          acceptCallBtn.style.display = "none";
+          startCallTimer();
+        }
+        if (isCaller) {
+          if (data.answer && (!pc.currentRemoteDescription || pc.currentRemoteDescription.sdp !== data.answer.sdp)) {
+            soundFX.stop();
+            acceptCallBtn.style.display = "none";
+            startCallTimer();
+            await pc.setRemoteDescription(new RTCSessionDescription(data.answer)).catch(() => {});
+          }
+        } else {
+          if (data.offer && (!pc.currentRemoteDescription || pc.currentRemoteDescription.sdp !== data.offer.sdp)) {
+            await pc.setRemoteDescription(new RTCSessionDescription(data.offer)).catch(() => {});
+            const ans = await pc.createAnswer();
+            await pc.setLocalDescription(ans);
+            await updateDoc(callRef, {
+              status: "connected",
+              answer: { type: ans.type, sdp: ans.sdp }
+            }).catch(() => {});
+          }
+        }
+      });
     }
 
     function setupPeerConnection(callRef, isCaller) {
@@ -3374,9 +3426,9 @@
       callSelfCard.style.display = "flex";
       callExtraRow.classList.remove("open");
       document.getElementById("callPeerName").textContent = callData.callerName || "Входящий звонок";
-      callStatusText.textContent = "Вызов...";
-      renderAvatarEl(document.getElementById("callPeerAvatar"), callData.callerAvatar || "", callData.callerName || "N");
       acceptCallBtn.style.display = "flex";
+      updateCallStatusLabel();
+      renderAvatarEl(document.getElementById("callPeerAvatar"), callData.callerAvatar || "", callData.callerName || "N");
       callVideosBox.classList.remove("active");
       callPeerBox.classList.remove("compact-overlay");
       callScreen.classList.add("active");
@@ -3454,34 +3506,22 @@
         updatedAt: serverTimestamp()
       }, { merge: true }).catch(() => {});
 
+      acceptCallBtn.style.display = "none";
       stopCallTimer();
       document.getElementById("callPeerName").textContent = currentChatInfo.title;
-      callStatusText.textContent = "Вызов...";
       renderAvatarEl(document.getElementById("callPeerAvatar"), currentChatInfo.avatar, currentChatInfo.title);
-      acceptCallBtn.style.display = "none";
       callScreen.classList.add("active");
 
       soundFX.startOutgoingRingback();
       addCallLog(currentChatInfo.title, "out", isVideo);
 
-      if (unsubActiveCall) unsubActiveCall();
-      unsubActiveCall = onSnapshot(callRef, async (snapshot) => {
-        const data = snapshot.data();
-        if (!data || !pc) return;
-        if (data.status === "ended") { cleanupCall(); return; }
-        if (data.answer && (!pc.currentRemoteDescription || pc.currentRemoteDescription.sdp !== data.answer.sdp)) {
-          soundFX.stop();
-          if (!callTimerInterval) startCallTimer();
-          await pc.setRemoteDescription(new RTCSessionDescription(data.answer)).catch(() => {});
-        }
-      });
+      bindCallConnectionState(callRef, true);
     }
 
     acceptCallBtn.onclick = async () => {
       if (!activeCallDocId) return;
       soundFX.stop();
       acceptCallBtn.style.display = "none";
-      callStatusText.textContent = "Вызов...";
 
       const callRef = doc(db, "calls", activeCallDocId);
       const callSnap = await getDoc(callRef);
@@ -3520,22 +3560,9 @@
         status: "connected",
         answer: { type: answerDescription.type, sdp: answerDescription.sdp }
       });
-      startCallTimer();
 
-      if (unsubActiveCall) unsubActiveCall();
-      unsubActiveCall = onSnapshot(callRef, async (snap) => {
-        const latest = snap.data();
-        if (!latest || !pc) return;
-        if (latest.status === "ended") { cleanupCall(); return; }
-        if (latest.offer && (!pc.currentRemoteDescription || pc.currentRemoteDescription.sdp !== latest.offer.sdp)) {
-          await pc.setRemoteDescription(new RTCSessionDescription(latest.offer)).catch(() => {});
-          const ans = await pc.createAnswer();
-          await pc.setLocalDescription(ans);
-          await updateDoc(callRef, {
-            answer: { type: ans.type, sdp: ans.sdp }
-          }).catch(() => {});
-        }
-      });
+      startCallTimer();
+      bindCallConnectionState(callRef, false);
     };
 
     async function stopScreenSharing() {
@@ -3681,6 +3708,7 @@
 
     function cleanupCall() {
       soundFX.stop();
+      acceptCallBtn.style.display = "none";
       stopCallTimer();
       try {
         if (document.pictureInPictureElement) document.exitPictureInPicture().catch(() => {});
