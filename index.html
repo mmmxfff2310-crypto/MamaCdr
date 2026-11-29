@@ -17,9 +17,10 @@
       --surface: #1b1c20;
       --surface-2: #24262b;
       --surface-hover: #2c2e35;
-      --btn-gray: #2e3138;
-      --btn-gray-hover: #383c45;
-      --btn-gray-active: #444852;
+      --btn-white: #ffffff;
+      --btn-white-hover: #f0f1f4;
+      --btn-white-active: #e2e5ea;
+      --btn-white-text: #111318;
       --accent: #3385ff;
       --accent-dark: #1d6ce0;
       --text: #f3f4f6;
@@ -30,7 +31,7 @@
       --danger: #ff4d4f;
       --success: #34d399;
       --safe-top: env(safe-area-inset-top, 14px);
-      --safe-bottom: env(safe-area-inset-bottom, 12px);
+      --safe-bottom: env(safe-area-inset-bottom, 0px);
     }
 
     body.light-theme {
@@ -38,9 +39,10 @@
       --surface: #ffffff;
       --surface-2: #e9ecf0;
       --surface-hover: #dfe3e8;
-      --btn-gray: #e2e5ea;
-      --btn-gray-hover: #d5d9e0;
-      --btn-gray-active: #c7ccd5;
+      --btn-white: #ffffff;
+      --btn-white-hover: #f7f8fa;
+      --btn-white-active: #eceef2;
+      --btn-white-text: #111318;
       --accent: #3385ff;
       --accent-dark: #1d6ce0;
       --text: #111827;
@@ -73,6 +75,77 @@
       touch-action: manipulation;
     }
 
+    /* Упругая анимация НА КАЖДУЮ кнопку и интерактивный элемент */
+    button,
+    .btn,
+    .btn-small,
+    .btn-secondary,
+    .btn-ghost,
+    .icon-btn,
+    .plus-circle-btn,
+    .action-btn,
+    .send-btn,
+    .peer-tile-btn,
+    .nav-item,
+    .folder-tab,
+    .subtab-btn,
+    .menu-row,
+    .menu-action-btn,
+    .call-circle-btn,
+    .list-row,
+    .profile-banner,
+    .switch {
+      transition: transform 0.16s cubic-bezier(0.22, 1, 0.36, 1),
+                  background-color 0.16s ease,
+                  box-shadow 0.16s ease,
+                  opacity 0.16s ease;
+      will-change: transform;
+      position: relative;
+    }
+
+    button:active,
+    .btn:active,
+    .btn-small:active,
+    .btn-secondary:active,
+    .btn-ghost:active,
+    .icon-btn:active,
+    .plus-circle-btn:active,
+    .action-btn:active,
+    .send-btn:active,
+    .peer-tile-btn:active,
+    .nav-item:active,
+    .folder-tab:active,
+    .subtab-btn:active,
+    .menu-action-btn:active,
+    .call-circle-btn:active,
+    .switch:active {
+      transform: scale(0.92);
+    }
+
+    .list-row:active,
+    .menu-row:active,
+    .profile-banner:active {
+      transform: scale(0.98);
+    }
+
+    /* Волна при нажатии */
+    .tap-ripple {
+      position: fixed;
+      width: 18px;
+      height: 18px;
+      margin-left: -9px;
+      margin-top: -9px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.35);
+      pointer-events: none;
+      z-index: 9999;
+      animation: rippleWave 0.45s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+    @keyframes rippleWave {
+      0% { transform: scale(0.4); opacity: 0.75; }
+      100% { transform: scale(4.2); opacity: 0; }
+    }
+
     .screen {
       display: none;
       flex-direction: column;
@@ -85,7 +158,14 @@
       overflow: hidden;
       overscroll-behavior: none;
     }
-    .screen.active { display: flex; }
+    .screen.active {
+      display: flex;
+      animation: screenFade 0.18s ease-out;
+    }
+    @keyframes screenFade {
+      from { opacity: 0.85; transform: translateY(4px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
 
     /* Вход / Регистрация */
     .auth-container {
@@ -131,18 +211,18 @@
     }
     .avatar-preview img { width: 100%; height: 100%; object-fit: cover; }
 
-    /* Серые кнопки как в MAX */
+    /* Белые кнопки без цветных оттенков */
     .btn-small {
-      background: var(--btn-gray);
-      color: var(--text);
-      border: 1px solid var(--border);
+      background: var(--btn-white);
+      color: var(--btn-white-text);
+      border: 1px solid #d1d5db;
       border-radius: 12px;
       padding: 10px 14px;
       font-size: 14px;
       font-weight: 600;
       cursor: pointer;
     }
-    .btn-small:active { background: var(--btn-gray-active); }
+    .btn-small:hover { background: var(--btn-white-hover); }
 
     .input-group { display: flex; flex-direction: column; gap: 8px; }
     .input-group label { font-size: 13px; color: var(--text-muted); }
@@ -156,12 +236,12 @@
       outline: none;
       width: 100%;
     }
-    input:focus, textarea:focus { border-color: var(--accent); }
+    input:focus, textarea:focus { border-color: var(--text-muted); }
 
     .btn {
-      background: var(--btn-gray);
-      color: var(--text);
-      border: 1px solid var(--border);
+      background: var(--btn-white);
+      color: var(--btn-white-text);
+      border: 1px solid #d1d5db;
       border-radius: 14px;
       padding: 14px;
       font-size: 16px;
@@ -169,13 +249,12 @@
       cursor: pointer;
       width: 100%;
     }
-    .btn:hover { background: var(--btn-gray-hover); }
-    .btn:active { background: var(--btn-gray-active); }
+    .btn:hover { background: var(--btn-white-hover); }
     .btn:disabled { opacity: 0.5; }
     .btn-secondary {
-      background: var(--surface-2);
-      color: var(--text-muted);
-      border: 1px solid var(--border);
+      background: var(--btn-white);
+      color: var(--btn-white-text);
+      border: 1px solid #d1d5db;
       border-radius: 14px;
       padding: 14px;
       font-size: 16px;
@@ -183,7 +262,7 @@
       cursor: pointer;
       width: 100%;
     }
-    .btn-ghost { background: transparent; color: var(--text-muted); padding: 10px; border: none; font-size: 15px; font-weight: 600; cursor: pointer; }
+    .btn-ghost { background: transparent; color: var(--text); padding: 10px; border: none; font-size: 15px; font-weight: 600; cursor: pointer; }
 
     .error-text { color: var(--danger); font-size: 13px; min-height: 18px; }
     .ok-text { color: var(--success); font-size: 13px; min-height: 18px; }
@@ -202,11 +281,10 @@
     .header-title { font-size: 24px; font-weight: 700; letter-spacing: -0.3px; }
     .header-title-sm { font-size: 18px; font-weight: 700; }
 
-    /* Серая круглая кнопка + как в MAX */
     .plus-circle-btn {
-      background: var(--btn-gray);
-      color: var(--text);
-      border: 1px solid var(--border);
+      background: var(--btn-white);
+      color: var(--btn-white-text);
+      border: 1px solid #d1d5db;
       width: 34px;
       height: 34px;
       border-radius: 50%;
@@ -218,23 +296,22 @@
       cursor: pointer;
       flex-shrink: 0;
     }
-    .plus-circle-btn:active { background: var(--btn-gray-active); }
 
     .icon-btn {
-      background: var(--surface-2);
-      color: var(--text);
-      border: none;
+      background: var(--btn-white);
+      color: var(--btn-white-text);
+      border: 1px solid #d1d5db;
       width: 36px;
       height: 36px;
       border-radius: 50%;
-      font-size: 18px;
+      font-size: 16px;
+      font-weight: 700;
       display: flex;
       align-items: center;
       justify-content: center;
       cursor: pointer;
       flex-shrink: 0;
     }
-    .icon-btn:active { background: var(--btn-gray-active); }
 
     /* Поиск и папки в чатах (чаты и Избранное не менялись) */
     .search-bar-wrap { padding: 4px 16px 8px; flex-shrink: 0; }
@@ -278,7 +355,7 @@
     }
     .folder-tab.active .folder-pill { background: var(--accent); color: #fff; }
 
-    /* Списки чатов и Избранное как было */
+    /* Списки чатов и Избранное */
     .scroll-area {
       flex: 1;
       overflow-y: auto;
@@ -293,7 +370,7 @@
       padding: 10px 16px;
       cursor: pointer;
     }
-    .list-row:active { background: var(--surface-hover); }
+    .list-row:hover { background: var(--surface-hover); }
 
     .avatar {
       width: 50px;
@@ -351,7 +428,7 @@
       flex-direction: column;
       align-items: center;
       justify-content: center;
-      padding: 7px 4px;
+      padding: 8px 4px;
       gap: 3px;
       color: var(--text-muted);
       font-size: 11px;
@@ -359,7 +436,6 @@
       background: transparent;
       border: none;
       cursor: pointer;
-      position: relative;
     }
     .nav-item.active { color: var(--accent); }
     .nav-icon-wrap { position: relative; font-size: 20px; line-height: 1; }
@@ -376,7 +452,7 @@
       min-width: 16px;
     }
 
-    /* Фон переписки */
+    /* Фон переписки и анимация каждого сообщения */
     .chat-wallpaper {
       background-color: var(--bg);
       background-image: radial-gradient(rgba(255, 255, 255, 0.045) 1px, transparent 1px),
@@ -403,9 +479,19 @@
       line-height: 1.4;
       word-wrap: break-word;
       cursor: pointer;
+      animation: msgPopIn 0.24s cubic-bezier(0.22, 1, 0.36, 1) both;
+      transition: transform 0.14s cubic-bezier(0.22, 1, 0.36, 1), filter 0.14s ease;
     }
-    .msg.out { align-self: flex-end; background: var(--msg-out); border-bottom-right-radius: 4px; }
-    .msg.in { align-self: flex-start; background: var(--msg-in); border-bottom-left-radius: 4px; }
+    .msg:active {
+      transform: scale(0.95);
+      filter: brightness(1.08);
+    }
+    @keyframes msgPopIn {
+      0% { opacity: 0; transform: translateY(12px) scale(0.92); }
+      100% { opacity: 1; transform: translateY(0) scale(1); }
+    }
+    .msg.out { align-self: flex-end; background: var(--msg-out); border-bottom-right-radius: 4px; transform-origin: right bottom; }
+    .msg.in { align-self: flex-start; background: var(--msg-in); border-bottom-left-radius: 4px; transform-origin: left bottom; }
     .msg-forwarded { font-size: 12px; color: #93c5fd; margin-bottom: 4px; font-weight: 600; }
     .msg img { max-width: 100%; max-height: 260px; border-radius: 12px; display: block; margin-bottom: 4px; }
     .msg audio { max-width: 220px; height: 36px; display: block; margin-bottom: 2px; }
@@ -422,15 +508,17 @@
     }
     .msg-meta { font-size: 11px; color: rgba(255, 255, 255, 0.6); text-align: right; margin-top: 3px; }
 
-    /* Композер */
+    /* Композер — сплошная заливка вплотную к низу без дырок */
     .composer {
       background: var(--surface);
-      padding: 8px 10px calc(var(--safe-bottom) + 6px);
+      padding: 8px 10px calc(var(--safe-bottom) + 8px);
+      margin: 0;
       display: flex;
       align-items: center;
       gap: 8px;
       border-top: 1px solid var(--border);
       flex-shrink: 0;
+      width: 100%;
     }
     .composer input[type="text"] {
       border-radius: 20px;
@@ -442,38 +530,49 @@
       min-width: 0;
     }
     .action-btn {
-      background: transparent;
-      color: var(--text-muted);
-      border: none;
+      background: var(--btn-white);
+      color: var(--btn-white-text);
+      border: 1px solid #d1d5db;
       width: 36px;
       height: 36px;
       border-radius: 50%;
-      font-size: 20px;
+      font-size: 17px;
+      font-weight: 700;
       display: flex;
       align-items: center;
       justify-content: center;
       flex-shrink: 0;
       cursor: pointer;
     }
-    .action-btn.recording { background: var(--danger); color: #fff; animation: pulse 1s infinite; }
+    .action-btn.recording {
+      background: var(--btn-white);
+      color: var(--btn-white-text);
+      outline: 2px solid #ffffff;
+      animation: pulse 0.9s infinite;
+    }
     @keyframes pulse { 0% { transform: scale(1); } 50% { transform: scale(1.1); } 100% { transform: scale(1); } }
     .send-btn {
-      background: var(--btn-gray);
-      color: var(--text);
-      border: 1px solid var(--border);
+      background: var(--btn-white);
+      color: var(--btn-white-text);
+      border: 1px solid #d1d5db;
       width: 38px;
       height: 38px;
       border-radius: 50%;
       font-size: 16px;
+      font-weight: 700;
       display: flex;
       align-items: center;
       justify-content: center;
       flex-shrink: 0;
       cursor: pointer;
+      animation: popScale 0.16s cubic-bezier(0.22, 1, 0.36, 1);
     }
-    .send-btn:active { background: var(--btn-gray-active); }
+    @keyframes popScale {
+      from { transform: scale(0.7); }
+      to { transform: scale(1); }
+    }
 
-    /* Экран «Инфо» контакта (серые кнопки Звонок, Видео, Звук, Ещё) */
+    /* Экран «Инфо» контакта — белые кнопки Звонок, Видео, Звук, Ещё */
     .peer-hero {
       display: flex;
       flex-direction: column;
@@ -489,21 +588,20 @@
       padding: 8px 16px;
     }
     .peer-tile-btn {
-      background: var(--btn-gray);
-      border: 1px solid var(--border);
+      background: var(--btn-white);
+      border: 1px solid #d1d5db;
       border-radius: 14px;
       padding: 12px 6px;
       display: flex;
       flex-direction: column;
       align-items: center;
       gap: 6px;
-      color: var(--text);
+      color: var(--btn-white-text);
       font-size: 12px;
       font-weight: 600;
       cursor: pointer;
     }
-    .peer-tile-btn:active { background: var(--btn-gray-active); }
-    .peer-tile-icon { font-size: 20px; color: var(--text-muted); }
+    .peer-tile-icon { font-size: 19px; font-weight: 700; color: var(--btn-white-text); }
 
     .info-field-box {
       background: var(--surface);
@@ -532,13 +630,13 @@
       font-weight: 600;
       cursor: pointer;
     }
-    .subtab-btn.active { color: var(--text); border-bottom-color: var(--text-muted); }
+    .subtab-btn.active { color: var(--text); border-bottom-color: var(--text); }
 
     .media-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 3px; padding: 6px; }
     .media-grid img { width: 100%; aspect-ratio: 1 / 1; object-fit: cover; border-radius: 4px; }
     .archive-item { padding: 12px 16px; border-bottom: 1px solid var(--border); font-size: 14px; }
 
-    /* Настройки MAX */
+    /* Настройки */
     .settings-section { padding: 8px 16px 20px; display: flex; flex-direction: column; gap: 12px; }
     .profile-banner {
       display: flex;
@@ -564,13 +662,11 @@
       width: 100%;
     }
     .menu-row:last-child { border-bottom: none; }
-    .menu-row:active { background: var(--surface-hover); }
     .menu-row-left { display: flex; align-items: center; gap: 12px; }
     .menu-row-right { color: var(--text-muted); font-size: 14px; display: flex; align-items: center; gap: 6px; }
 
     /* Тумблеры */
     .switch {
-      position: relative;
       display: inline-block;
       width: 46px;
       height: 26px;
@@ -592,18 +688,18 @@
       width: 20px;
       left: 3px;
       bottom: 3px;
-      background-color: white;
+      background-color: #ffffff;
       transition: 0.2s;
       border-radius: 50%;
     }
-    input:checked + .slider { background-color: #5c6270; }
+    input:checked + .slider { background-color: #9ca3af; }
     input:checked + .slider:before { transform: translateX(20px); }
 
-    /* Звонок WebRTC */
+    /* Звонок WebRTC — все кнопки белые без разных цветов */
     .call-screen {
       position: fixed;
       inset: 0;
-      background: radial-gradient(circle at top, #1e293b, #090d16);
+      background: #121316;
       z-index: 100;
       display: none;
       flex-direction: column;
@@ -613,7 +709,17 @@
     }
     .call-screen.active { display: flex; }
     .call-peer-box { display: flex; flex-direction: column; align-items: center; gap: 12px; z-index: 2; }
-    .call-peer-box .avatar { width: 104px; height: 104px; font-size: 38px; box-shadow: 0 0 0 8px rgba(255,255,255,0.12); }
+    .call-peer-box .avatar {
+      width: 104px;
+      height: 104px;
+      font-size: 38px;
+      animation: ringPulse 1.6s infinite ease-in-out;
+    }
+    @keyframes ringPulse {
+      0% { box-shadow: 0 0 0 0 rgba(255,255,255,0.28); }
+      70% { box-shadow: 0 0 0 22px rgba(255,255,255,0); }
+      100% { box-shadow: 0 0 0 0 rgba(255,255,255,0); }
+    }
     .call-name { font-size: 24px; font-weight: 700; color: #fff; }
     .call-status { font-size: 15px; color: #9ca3af; }
     .call-videos { position: absolute; inset: 0; background: #000; display: none; z-index: 1; }
@@ -634,17 +740,16 @@
       width: 64px;
       height: 64px;
       border-radius: 50%;
-      border: none;
-      font-size: 26px;
+      border: 1px solid #d1d5db;
+      font-size: 20px;
+      font-weight: 700;
       display: flex;
       align-items: center;
       justify-content: center;
       cursor: pointer;
-      color: #fff;
+      background: var(--btn-white);
+      color: var(--btn-white-text);
     }
-    .call-accept { background: #22c55e; }
-    .call-hangup { background: #ef4444; }
-    .call-mute { background: rgba(255,255,255,0.16); }
 
     /* Модалки */
     .modal-backdrop {
@@ -670,14 +775,20 @@
       gap: 8px;
       max-height: 82vh;
       overflow-y: auto;
+      animation: modalUp 0.2s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    @keyframes modalUp {
+      from { opacity: 0; transform: translateY(16px) scale(0.96); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
     }
     .menu-action-btn {
-      background: var(--btn-gray);
-      color: var(--text);
-      border: none;
+      background: var(--btn-white);
+      color: var(--btn-white-text);
+      border: 1px solid #d1d5db;
       border-radius: 12px;
       padding: 13px 14px;
       font-size: 15px;
+      font-weight: 600;
       text-align: left;
       cursor: pointer;
       width: 100%;
@@ -685,14 +796,12 @@
       align-items: center;
       gap: 10px;
     }
-    .menu-action-btn:active { background: var(--btn-gray-active); }
-    .menu-action-btn.danger { color: var(--danger); }
   </style>
 </head>
 <body>
 
   <!-- 1. ВХОД ПО ПОЧТЕ -->
-  <div id="authScreen" class="screen active">
+  <div id="authScreen" class="screen">
     <div class="auth-container">
       <div class="logo-box">N</div>
       <div class="auth-title">NoxCool</div>
@@ -782,9 +891,7 @@
       <button id="testRingtoneBtn" class="btn-small">🔔 Рингтон iPhone</button>
     </div>
     <div style="padding: 6px 16px;">
-      <button type="button" id="createGroupCallHintBtn" class="menu-row" style="background:var(--btn-gray); border-radius:14px;">
-        <span class="menu-row-left" style="font-weight:600;"><span>🔗</span><span>Создать групповой звонок</span></span>
-      </button>
+      <button type="button" id="createGroupCallHintBtn" class="btn-small" style="width:100%; text-align:left;">🔗 Создать групповой звонок</button>
     </div>
     <div class="filter-chips" style="display:flex; gap:8px; padding:6px 16px 8px;">
       <button type="button" class="folder-tab active" id="callsTabAll">Все</button>
@@ -816,11 +923,7 @@
           <span style="color:var(--text-muted); font-size:18px;">›</span>
         </div>
 
-        <div class="menu-card">
-          <button type="button" id="inviteFriendsRow" class="menu-row">
-            <span class="menu-row-left" style="font-weight:600;"><span>🔗</span><span>Пригласить друзей</span></span>
-          </button>
-        </div>
+        <button type="button" id="inviteFriendsRow" class="btn">🔗 Пригласить друзей</button>
 
         <div class="menu-card">
           <button type="button" data-sub="notifications" class="menu-row sub-nav-trigger">
@@ -887,7 +990,7 @@
         <input type="file" id="editAvatarFile" accept="image/*" style="display:none;" />
         <div id="editPickAvatarBtn" style="position:relative; cursor:pointer; margin:8px 0;">
           <div id="editAvatarPreview" class="avatar-preview" style="width:92px; height:92px; font-size:34px;">N</div>
-          <div style="position:absolute; right:0; bottom:0; width:28px; height:28px; border-radius:50%; background:var(--btn-gray); border:1px solid var(--border); color:var(--text); display:flex; align-items:center; justify-content:center; font-size:14px;">📷</div>
+          <div style="position:absolute; right:0; bottom:0; width:28px; height:28px; border-radius:50%; background:var(--btn-white); border:1px solid #d1d5db; color:var(--btn-white-text); display:flex; align-items:center; justify-content:center; font-size:14px;">📷</div>
         </div>
 
         <div style="width:100%; display:flex; flex-direction:column; gap:10px;">
@@ -896,9 +999,7 @@
           <input type="text" id="editUsernameInput" placeholder="@username" maxlength="24" autocapitalize="none" />
           <textarea id="editBioInput" rows="3" placeholder="О себе" maxlength="400"></textarea>
 
-          <button type="button" id="logoutProfileBtn" class="menu-row" style="background:var(--btn-gray); border-radius:14px; font-weight:600;">
-            <span>Выйти из профиля</span>
-          </button>
+          <button type="button" id="logoutProfileBtn" class="btn">Выйти из профиля</button>
         </div>
 
         <div id="editProfileStatus" class="ok-text"></div>
@@ -1009,9 +1110,7 @@
         <input type="text" id="contactAliasFirstInput" placeholder="Имя" />
         <input type="text" id="contactAliasLastInput" placeholder="Фамилия" />
         <button type="button" id="saveContactAliasBtn" class="btn">Сохранить</button>
-        <button type="button" id="deleteContactRowBtn" class="menu-row" style="background:var(--btn-gray); border-radius:14px; color:var(--danger); font-weight:600;">
-          <span class="menu-row-left"><span>🗑</span><span>Удалить контакт</span></span>
-        </button>
+        <button type="button" id="deleteContactRowBtn" class="btn">🗑 Удалить контакт</button>
       </div>
     </div>
   </div>
@@ -1032,9 +1131,9 @@
     <audio id="remoteAudio" autoplay playsinline></audio>
 
     <div class="call-controls">
-      <button type="button" id="toggleMicCallBtn" class="call-circle-btn call-mute" title="Микрофон">🎤</button>
-      <button type="button" id="acceptCallBtn" class="call-circle-btn call-accept" style="display:none;" title="Ответить">📞</button>
-      <button type="button" id="hangupCallBtn" class="call-circle-btn call-hangup" title="Сбросить">📵</button>
+      <button type="button" id="toggleMicCallBtn" class="call-circle-btn" title="Микрофон">🎤</button>
+      <button type="button" id="acceptCallBtn" class="call-circle-btn" style="display:none;" title="Ответить">📞</button>
+      <button type="button" id="hangupCallBtn" class="call-circle-btn" title="Сбросить">📵</button>
     </div>
   </div>
 
@@ -1067,7 +1166,7 @@
       <button type="button" id="copyMsgBtn" class="menu-action-btn">📋 Копировать</button>
       <button type="button" id="favMsgBtn" class="menu-action-btn">🔖 В избранное</button>
       <button type="button" id="forwardMsgBtn" class="menu-action-btn">↪ Переслать</button>
-      <button type="button" id="deleteMsgBtn" class="menu-action-btn danger">🗑 Удалить</button>
+      <button type="button" id="deleteMsgBtn" class="menu-action-btn">🗑 Удалить</button>
       <button type="button" id="closeMsgMenuBtn" class="btn-ghost">Отмена</button>
     </div>
   </div>
@@ -1087,8 +1186,8 @@
       <button type="button" id="shareContactBtn" class="menu-action-btn">↪ Поделиться контактом</button>
       <button type="button" id="addToFolderFromInfoBtn" class="menu-action-btn">📁 Добавить в папку</button>
       <button type="button" id="clearHistoryBtn" class="menu-action-btn">🧹 Стереть переписку</button>
-      <button type="button" id="blockPeerBtn" class="menu-action-btn danger">🚫 Заблокировать</button>
-      <button type="button" id="deleteChatFromInfoBtn" class="menu-action-btn danger">🗑 Удалить чат</button>
+      <button type="button" id="blockPeerBtn" class="menu-action-btn">🚫 Заблокировать</button>
+      <button type="button" id="deleteChatFromInfoBtn" class="menu-action-btn">🗑 Удалить чат</button>
       <button type="button" id="closePeerMoreBtn" class="btn-ghost">Отмена</button>
     </div>
   </div>
@@ -1101,8 +1200,8 @@
       <button type="button" id="ctxUnreadBtn" class="menu-action-btn">💬 Отметить непрочитанным</button>
       <button type="button" id="ctxMuteBtn" class="menu-action-btn">🔕 Отключить уведомления</button>
       <button type="button" id="ctxClearBtn" class="menu-action-btn">🧹 Стереть переписку</button>
-      <button type="button" id="ctxBlockBtn" class="menu-action-btn danger">🚫 Заблокировать</button>
-      <button type="button" id="ctxDeleteBtn" class="menu-action-btn danger">🗑 Удалить чат</button>
+      <button type="button" id="ctxBlockBtn" class="menu-action-btn">🚫 Заблокировать</button>
+      <button type="button" id="ctxDeleteBtn" class="menu-action-btn">🗑 Удалить чат</button>
       <button type="button" id="closeChatCtxBtn" class="btn-ghost">Отмена</button>
     </div>
   </div>
@@ -1112,6 +1211,7 @@
     import {
       getAuth,
       setPersistence,
+      indexedDBLocalPersistence,
       browserLocalPersistence,
       signInWithEmailAndPassword,
       createUserWithEmailAndPassword,
@@ -1150,7 +1250,11 @@
     const app = initializeApp(firebaseConfig);
     const auth = getAuth(app);
     auth.languageCode = "ru";
-    setPersistence(auth, browserLocalPersistence).catch(() => {});
+
+    // Максимально надёжное сохранение сессии (IndexedDB -> LocalStorage)
+    setPersistence(auth, indexedDBLocalPersistence)
+      .catch(() => setPersistence(auth, browserLocalPersistence))
+      .catch(() => {});
 
     const db = initializeFirestore(app, {
       localCache: persistentLocalCache({ tabManager: persistentMultipleTabManager() })
@@ -1160,29 +1264,66 @@
       navigator.serviceWorker.register("./sw.js").catch(() => {});
     }
 
-    // Рингтон iPhone (Opening / Marimba)
-    class IPhoneRingtoneEngine {
-      constructor() { this.ctx = null; this.timer = null; }
+    // Волна-блик при нажатии на любую кнопку или сообщение
+    document.addEventListener("pointerdown", (e) => {
+      const target = e.target.closest("button, .msg, .list-row, .menu-row, .profile-banner, .switch");
+      if (!target) return;
+      const ripple = document.createElement("span");
+      ripple.className = "tap-ripple";
+      ripple.style.left = `${e.clientX}px`;
+      ripple.style.top = `${e.clientY}px`;
+      document.body.appendChild(ripple);
+      setTimeout(() => ripple.remove(), 460);
+    }, { passive: true });
+
+    // ==================== ЗВУКИ СООБЩЕНИЙ И РИНГТОН IPHONE ====================
+    class SoundEngine {
+      constructor() {
+        this.ctx = null;
+        this.timer = null;
+        this.vibTimer = null;
+      }
       ensureCtx() {
         if (!this.ctx) {
           const AudioCtx = window.AudioContext || window.webkitAudioContext;
           this.ctx = new AudioCtx();
         }
-        if (this.ctx.state === "suspended") this.ctx.resume();
+        if (this.ctx.state === "suspended") this.ctx.resume().catch(() => {});
       }
-      playNote(freq, startTime, duration, vol = 0.22) {
-        const osc = this.ctx.createOscillator();
-        const gain = this.ctx.createGain();
-        osc.type = "triangle";
-        osc.frequency.setValueAtTime(freq, startTime);
-        gain.gain.setValueAtTime(0.001, startTime);
-        gain.gain.exponentialRampToValueAtTime(vol, startTime + 0.015);
-        gain.gain.exponentialRampToValueAtTime(0.0001, startTime + duration);
-        osc.connect(gain);
-        gain.connect(this.ctx.destination);
-        osc.start(startTime);
-        osc.stop(startTime + duration + 0.02);
+      playNote(freq, startTime, duration, vol = 0.22, type = "triangle") {
+        try {
+          this.ensureCtx();
+          const osc = this.ctx.createOscillator();
+          const gain = this.ctx.createGain();
+          osc.type = type;
+          osc.frequency.setValueAtTime(freq, startTime);
+          gain.gain.setValueAtTime(0.001, startTime);
+          gain.gain.exponentialRampToValueAtTime(vol, startTime + 0.015);
+          gain.gain.exponentialRampToValueAtTime(0.0001, startTime + duration);
+          osc.connect(gain);
+          gain.connect(this.ctx.destination);
+          osc.start(startTime);
+          osc.stop(startTime + duration + 0.02);
+        } catch (_) {}
       }
+      // Звук отправки сообщения
+      playSentMessageSound() {
+        if (!appPrefs.notifSound) return;
+        this.ensureCtx();
+        const now = this.ctx.currentTime + 0.01;
+        this.playNote(587.33, now, 0.09, 0.14, "sine");
+        this.playNote(880.00, now + 0.055, 0.13, 0.16, "sine");
+      }
+      // Звук входящего сообщения
+      playIncomingMessageSound() {
+        if (!appPrefs.notifSound) return;
+        this.ensureCtx();
+        const now = this.ctx.currentTime + 0.01;
+        this.playNote(783.99, now, 0.14, 0.22, "sine");
+        this.playNote(1046.50, now + 0.11, 0.24, 0.24, "sine");
+        if (navigator.vibrate) navigator.vibrate([120, 60, 120]);
+      }
+      // Рингтон iPhone (Opening)
       playIncomingBurst() {
         this.ensureCtx();
         const now = this.ctx.currentTime + 0.02;
@@ -1190,25 +1331,37 @@
           [659.25, 0.00, 0.22], [523.25, 0.16, 0.22], [587.33, 0.32, 0.22], [392.00, 0.48, 0.36],
           [392.00, 0.84, 0.22], [587.33, 1.00, 0.22], [659.25, 1.16, 0.22], [523.25, 1.32, 0.42]
         ];
-        notes.forEach(([f, offset, dur]) => this.playNote(f, now + offset, dur));
+        notes.forEach(([f, offset, dur]) => this.playNote(f, now + offset, dur, 0.26, "triangle"));
       }
       startIncomingRingtone() {
         this.stop();
         this.playIncomingBurst();
-        this.timer = setInterval(() => this.playIncomingBurst(), 2800);
+        if (navigator.vibrate) navigator.vibrate([600, 300, 600, 300, 800]);
+        this.timer = setInterval(() => this.playIncomingBurst(), 2700);
+        this.vibTimer = setInterval(() => {
+          if (navigator.vibrate) navigator.vibrate([600, 300, 600, 300, 800]);
+        }, 2700);
       }
       startOutgoingRingback() {
         this.stop();
         const burst = () => {
           this.ensureCtx();
-          this.playNote(425, this.ctx.currentTime + 0.02, 0.95, 0.12);
+          this.playNote(425, this.ctx.currentTime + 0.02, 0.95, 0.12, "sine");
         };
         burst();
         this.timer = setInterval(burst, 3200);
       }
-      stop() { if (this.timer) { clearInterval(this.timer); this.timer = null; } }
+      stop() {
+        if (this.timer) { clearInterval(this.timer); this.timer = null; }
+        if (this.vibTimer) { clearInterval(this.vibTimer); this.vibTimer = null; }
+        if (navigator.vibrate) navigator.vibrate(0);
+      }
     }
-    const ringtone = new IPhoneRingtoneEngine();
+    const soundFX = new SoundEngine();
+
+    // Разблокировка аудио на первом касании экрана (для iPhone/Safari)
+    document.addEventListener("touchstart", () => soundFX.ensureCtx(), { once: true, passive: true });
+    document.addEventListener("click", () => soundFX.ensureCtx(), { once: true, passive: true });
 
     const FAV_FLAG_SVG = `<svg class="fav-flag-svg" viewBox="0 0 24 24" fill="#ffffff" xmlns="http://www.w3.org/2000/svg"><path d="M6 3C4.89543 3 4 3.89543 4 5V21L12 16.5L20 21V5C20 3.89543 19.1046 3 18 3H6Z"/></svg>`;
 
@@ -1316,6 +1469,8 @@
     let unsubMessages = null;
     let unsubIncomingCalls = null;
     let lastKnownMsgIds = new Set();
+    let initialChatSnapshotDone = false;
+    let initialMsgSnapshotDone = false;
 
     let setupAvatarData = "";
     let editAvatarData = "";
@@ -1325,6 +1480,16 @@
     let callsFilter = "all";
 
     function isProfileComplete(p) { return Boolean(p && p.nickname && p.username); }
+
+    // Мгновенно открываем чаты по сохранённому профилю, чтобы не было мигания окна входа
+    if (currentProfile && currentProfile.uid && isProfileComplete(currentProfile)) {
+      renderSettingsBanner();
+      renderFolderTabs();
+      renderChatsList();
+      showScreen("chats");
+    } else {
+      showScreen("auth");
+    }
 
     async function requestAllPermissions() {
       try { if ("Notification" in window && Notification.permission === "default") await Notification.requestPermission(); } catch (_) {}
@@ -1336,16 +1501,17 @@
       } catch (_) {}
     }
 
-    async function pushSystemNotification(title, body, tag = "noxcool-msg") {
-      if (!appPrefs.notifAll) return;
+    async function pushSystemNotification(title, body, tag = "noxcool-msg", isCall = false) {
+      if (!appPrefs.notifAll && !isCall) return;
       if (!("Notification" in window) || Notification.permission !== "granted") return;
-      const text = appPrefs.notifPreview ? body : "Новое сообщение";
+      const text = (appPrefs.notifPreview || isCall) ? body : "Новое сообщение";
       try {
         const reg = await navigator.serviceWorker.ready;
         await reg.showNotification(title, {
           body: text,
           icon: "https://cdn-icons-png.flaticon.com/512/1041/1041916.png",
-          vibrate: appPrefs.notifSound ? [200, 100, 200] : [],
+          vibrate: isCall ? [600, 300, 600, 300, 800] : (appPrefs.notifSound ? [200, 100, 200] : []),
+          requireInteraction: isCall,
           tag,
           renotify: true
         });
@@ -1379,7 +1545,7 @@
       emailAuthBtn.disabled = true;
       emailAuthBtn.textContent = "Входим...";
       try {
-        await setPersistence(auth, browserLocalPersistence);
+        await setPersistence(auth, indexedDBLocalPersistence).catch(() => setPersistence(auth, browserLocalPersistence));
         await signInWithEmailAndPassword(auth, email, pass);
         await requestAllPermissions();
       } catch (err) {
@@ -1460,13 +1626,6 @@
     onAuthStateChanged(auth, async (user) => {
       if (user) {
         currentUser = user;
-        if (currentProfile && currentProfile.uid === user.uid && isProfileComplete(currentProfile)) {
-          renderSettingsBanner();
-          renderFolderTabs();
-          renderChatsList();
-          showScreen("chats");
-        }
-
         const snap = await getDoc(doc(db, "users", user.uid)).catch(() => null);
         const profile = snap && snap.exists() ? snap.data() : (currentProfile || {});
         currentProfile = { ...profile, uid: user.uid, email: user.email };
@@ -1486,6 +1645,12 @@
           listenIncomingCalls();
         }
       } else {
+        // Если пользователь НЕ нажимал «Выйти», не выкидываем его при временном сбое сети
+        const explicitLogout = sessionStorage.getItem("noxcool_explicit_logout") === "1";
+        if (!explicitLogout && currentProfile && currentProfile.uid && isProfileComplete(currentProfile)) {
+          return;
+        }
+        sessionStorage.removeItem("noxcool_explicit_logout");
         currentUser = null;
         currentProfile = null;
         localStorage.removeItem("noxcool_cached_profile");
@@ -1545,7 +1710,16 @@
       statusEl.textContent = "Сохранено";
       setTimeout(() => showScreen("settings"), 400);
     };
-    document.getElementById("logoutProfileBtn").onclick = () => signOut(auth);
+
+    // Выход только когда сам нажал «Выйти из профиля»
+    document.getElementById("logoutProfileBtn").onclick = async () => {
+      sessionStorage.setItem("noxcool_explicit_logout", "1");
+      localStorage.removeItem("noxcool_cached_profile");
+      localStorage.removeItem("noxcool_cached_chats");
+      currentProfile = null;
+      await signOut(auth).catch(() => {});
+      showScreen("auth");
+    };
 
     document.getElementById("inviteFriendsRow").onclick = async () => {
       const shareText = `Напиши мне в NoxCool! Мой юзернейм: @${currentProfile?.username || ""} — ${window.location.href}`;
@@ -1557,7 +1731,6 @@
       savePrefs();
     };
 
-    // Подразделы настроек
     document.querySelectorAll(".sub-nav-trigger").forEach(btn => {
       btn.onclick = () => openSubSettings(btn.dataset.sub);
     });
@@ -1581,11 +1754,11 @@
                 <label class="switch"><input type="checkbox" id="chkNotifPrev" ${appPrefs.notifPreview ? "checked" : ""}><span class="slider"></span></label>
               </div>
               <div class="menu-row">
-                <span>Звук</span>
+                <span>Звук сообщений</span>
                 <label class="switch"><input type="checkbox" id="chkNotifSound" ${appPrefs.notifSound ? "checked" : ""}><span class="slider"></span></label>
               </div>
             </div>
-            <button type="button" id="reqPushPermBtn" class="btn-small">Разрешить уведомления в браузере</button>
+            <button type="button" id="reqPushPermBtn" class="btn">Разрешить уведомления на телефон</button>
           </div>
         `;
         bodyEl.querySelector("#chkNotifAll").onchange = e => { appPrefs.notifAll = e.target.checked; savePrefs(); };
@@ -1610,7 +1783,7 @@
         bodyEl.innerHTML = `
           <div class="settings-section">
             <div class="menu-card">
-              <div class="menu-row"><span>🔑 Почта входа</span><span class="menu-row-right">${escapeHtml(currentUser?.email || "")}</span></div>
+              <div class="menu-row"><span>🔑 Почта входа</span><span class="menu-row-right">${escapeHtml(currentUser?.email || currentProfile?.email || "")}</span></div>
               <button type="button" id="secFindBtn" class="menu-row"><span>Найти меня по юзернейму</span><span class="menu-row-right">${appPrefs.securityFind} ›</span></button>
               <button type="button" id="secCallBtn" class="menu-row"><span>Позвонить</span><span class="menu-row-right">${appPrefs.securityCall} ›</span></button>
               <button type="button" id="secInviteBtn" class="menu-row"><span>Пригласить в чат</span><span class="menu-row-right">${appPrefs.securityInvite} ›</span></button>
@@ -1631,8 +1804,8 @@
             <div class="menu-card">
               <div class="menu-row">
                 <div>
-                  <div class="row-title">Текущее устройство (NoxCool Web)</div>
-                  <div class="row-sub">${escapeHtml(navigator.platform || "Браузер")} • В сети</div>
+                  <div class="row-title">Текущее устройство (NoxCool)</div>
+                  <div class="row-sub">${escapeHtml(navigator.platform || "Браузер")} • Вход сохранён</div>
                 </div>
               </div>
             </div>
@@ -1652,7 +1825,7 @@
               ${appPrefs.folders.map((f, idx) => `
                 <div class="menu-row">
                   <span>📁 ${escapeHtml(f)}</span>
-                  <button type="button" data-del-folder="${idx}" class="btn-ghost" style="color:var(--danger); padding:4px 8px;">Удалить</button>
+                  <button type="button" data-del-folder="${idx}" class="btn-small">Удалить</button>
                 </div>
               `).join("")}
             </div>
@@ -1698,8 +1871,8 @@
         bodyEl.innerHTML = `
           <div class="settings-section">
             <div class="menu-card">
-              <div class="menu-row"><span>NoxCool Messenger</span><span class="menu-row-right">v2.0</span></div>
-              <div class="menu-row"><span>Локальное кэширование</span><span class="menu-row-right" style="color:var(--success);">Активно</span></div>
+              <div class="menu-row"><span>NoxCool Messenger</span><span class="menu-row-right">v2.1</span></div>
+              <div class="menu-row"><span>Автоматический вход</span><span class="menu-row-right" style="color:var(--success);">Включён</span></div>
             </div>
           </div>
         `;
@@ -1724,6 +1897,7 @@
 
     function listenMyChats() {
       if (unsubChats) unsubChats();
+      initialChatSnapshotDone = false;
       const q = query(collection(db, "chats"), where("participants", "array-contains", currentUser.uid));
 
       unsubChats = onSnapshot(q, (snapshot) => {
@@ -1768,17 +1942,23 @@
         localStorage.setItem("noxcool_cached_chats", JSON.stringify(cachedChats));
 
         otherChats.forEach(chat => {
-          if (chat.lastSenderId && chat.lastSenderId !== currentUser.uid && chat.lastMsgId && !lastKnownMsgIds.has(chat.lastMsgId)) {
+          if (chat.lastMsgId && !lastKnownMsgIds.has(chat.lastMsgId)) {
             lastKnownMsgIds.add(chat.lastMsgId);
-            if (!appPrefs.mutedChats[chat.id]) {
-              appPrefs.unreadChats[chat.id] = (appPrefs.unreadChats[chat.id] || 0) + 1;
-              savePrefs();
-              if (document.hidden || currentChatId !== chat.id) {
-                pushSystemNotification(chat.title, chat.lastMessage || "Новое сообщение", `msg-${chat.id}`);
+            if (initialChatSnapshotDone && chat.lastSenderId && chat.lastSenderId !== currentUser.uid) {
+              if (!appPrefs.mutedChats[chat.id]) {
+                soundFX.playIncomingMessageSound();
+                if (currentChatId !== chat.id) {
+                  appPrefs.unreadChats[chat.id] = (appPrefs.unreadChats[chat.id] || 0) + 1;
+                  savePrefs();
+                }
+                if (document.hidden || currentChatId !== chat.id) {
+                  pushSystemNotification(chat.title, chat.lastMessage || "Новое сообщение", `msg-${chat.id}`, false);
+                }
               }
             }
           }
         });
+        initialChatSnapshotDone = true;
 
         renderFolderTabs();
         renderChatsList();
@@ -1940,7 +2120,7 @@
       await navigator.clipboard.writeText(link).catch(() => {});
       alert("Ссылка на комнату звонка скопирована!");
     };
-    document.getElementById("testRingtoneBtn").onclick = () => ringtone.playIncomingBurst();
+    document.getElementById("testRingtoneBtn").onclick = () => soundFX.playIncomingBurst();
 
     function addCallLog(peerName, direction, isVideo) {
       callLogs.unshift({
@@ -2018,7 +2198,7 @@
       });
     };
 
-    // ==================== ЗВОНКИ WEBRTC + РИНГТОН IPHONE ====================
+    // ==================== ЗВОНКИ WEBRTC + ЗВОНОК НА ТЕЛЕФОН СОБЕСЕДНИКУ ====================
     const rtcServers = { iceServers: [{ urls: ["stun:stun1.l.google.com:19302", "stun:stun2.l.google.com:19302"] }] };
     let pc = null;
     let localStream = null;
@@ -2054,8 +2234,14 @@
       callVideosBox.classList.remove("active");
       callScreen.classList.add("active");
 
-      ringtone.startIncomingRingtone();
-      pushSystemNotification(`Звонок от ${callData.callerName || "NoxCool"}`, callData.isVideo ? "Видеозвонок" : "Аудиозвонок", "noxcool-call");
+      // Запуск рингтона iPhone + вибрация телефона + системное уведомление о звонке
+      soundFX.startIncomingRingtone();
+      pushSystemNotification(
+        `📞 Звонит ${callData.callerName || "NoxCool"}`,
+        callData.isVideo ? "Входящий видеозвонок — нажми, чтобы ответить" : "Входящий аудиозвонок — нажми, чтобы ответить",
+        "noxcool-call",
+        true
+      );
       addCallLog(callData.callerName || "Пользователь", "in", Boolean(callData.isVideo));
 
       if (unsubActiveCall) unsubActiveCall();
@@ -2066,7 +2252,7 @@
 
     async function startCall(isVideo) {
       if (!currentChatInfo || currentChatInfo.isFavorites || !currentChatInfo.peerUid) return;
-      ringtone.ensureCtx();
+      soundFX.ensureCtx();
       try {
         localStream = await navigator.mediaDevices.getUserMedia({ audio: true, video: isVideo });
       } catch (err) {
@@ -2104,13 +2290,22 @@
         createdAt: serverTimestamp()
       });
 
+      // Также отправляем сигнал в чат собеседника, чтобы телефон точно разбудил уведомление о звонке
+      const chatId = [currentUser.uid, currentChatInfo.peerUid].sort().join("_");
+      await setDoc(doc(db, "chats", chatId), {
+        lastMessage: isVideo ? "📹 Входящий видеозвонок..." : "📞 Входящий звонок...",
+        lastSenderId: currentUser.uid,
+        lastMsgId: `call_${callRef.id}`,
+        updatedAt: serverTimestamp()
+      }, { merge: true }).catch(() => {});
+
       document.getElementById("callPeerName").textContent = currentChatInfo.title;
-      document.getElementById("callStatusText").textContent = "Вызов...";
+      document.getElementById("callStatusText").textContent = "Звоним на телефон...";
       renderAvatarEl(document.getElementById("callPeerAvatar"), currentChatInfo.avatar, currentChatInfo.title);
       acceptCallBtn.style.display = "none";
       callScreen.classList.add("active");
 
-      ringtone.startOutgoingRingback();
+      soundFX.startOutgoingRingback();
       addCallLog(currentChatInfo.title, "out", isVideo);
 
       if (unsubActiveCall) unsubActiveCall();
@@ -2119,7 +2314,7 @@
         if (!data) return;
         if (data.status === "ended") { cleanupCall(); return; }
         if (!pc.currentRemoteDescription && data.answer) {
-          ringtone.stop();
+          soundFX.stop();
           document.getElementById("callStatusText").textContent = "Разговор идёт";
           await pc.setRemoteDescription(new RTCSessionDescription(data.answer));
         }
@@ -2134,7 +2329,7 @@
 
     acceptCallBtn.onclick = async () => {
       if (!activeCallDocId) return;
-      ringtone.stop();
+      soundFX.stop();
       acceptCallBtn.style.display = "none";
       document.getElementById("callStatusText").textContent = "Подключение...";
 
@@ -2188,7 +2383,7 @@
     }
 
     function cleanupCall() {
-      ringtone.stop();
+      soundFX.stop();
       if (unsubActiveCall) { unsubActiveCall(); unsubActiveCall = null; }
       if (pc) { pc.close(); pc = null; }
       if (localStream) { localStream.getTracks().forEach(t => t.stop()); localStream = null; }
@@ -2213,7 +2408,7 @@
       document.getElementById("toggleMicCallBtn").style.opacity = isMicMuted ? "0.4" : "1";
     };
 
-    // ==================== ЧАТ, ВЛОЖЕНИЯ, ДВОЙНОЙ ТАП ====================
+    // ==================== ЧАТ, ВЛОЖЕНИЯ, ЗВУК И АНИМАЦИЯ СООБЩЕНИЙ ====================
     const messageInput = document.getElementById("messageInput");
     const sendBtn = document.getElementById("sendBtn");
     const micBtn = document.getElementById("micBtn");
@@ -2299,6 +2494,7 @@
     }
 
     async function sendMessageToChat(targetChatId, payload, previewText) {
+      soundFX.playSentMessageSound();
       const msgRef = await addDoc(collection(db, "chats", targetChatId, "messages"), {
         senderId: currentUser.uid,
         ...payload,
@@ -2381,6 +2577,7 @@
     function openChat(chatId, chatInfo) {
       currentChatId = chatId;
       currentChatInfo = chatInfo;
+      initialMsgSnapshotDone = false;
       delete appPrefs.unreadChats[chatId];
       savePrefs();
       renderChatsList();
@@ -2400,6 +2597,15 @@
       const msgQ = query(collection(db, "chats", chatId, "messages"), orderBy("createdAt", "asc"));
 
       unsubMessages = onSnapshot(msgQ, (snap) => {
+        if (initialMsgSnapshotDone) {
+          snap.docChanges().forEach(ch => {
+            if (ch.type === "added" && ch.doc.data().senderId !== currentUser.uid) {
+              soundFX.playIncomingMessageSound();
+            }
+          });
+        }
+        initialMsgSnapshotDone = true;
+
         const list = [];
         snap.forEach(mDoc => {
           const d = mDoc.data();
